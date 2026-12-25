@@ -18,6 +18,7 @@
     bestQuiz: 0,
     mastered: [],
     masteredLetters: [],
+    masteredGrammar: [],
     slowAudio: false,
     showTranslit: true,
     activeNav: 'home',
@@ -37,6 +38,7 @@
         ...p,
         mastered: Array.isArray(p.mastered) ? p.mastered : [],
         masteredLetters: Array.isArray(p.masteredLetters) ? p.masteredLetters : [],
+        masteredGrammar: Array.isArray(p.masteredGrammar) ? p.masteredGrammar : [],
         messages: Array.isArray(p.messages) ? p.messages.slice(-40) : []
       };
     } catch {
@@ -52,6 +54,7 @@
   let VOCAB = [];
   let STAGES = [];
   let SENTENCES = [];
+  let GRAMMAR = [];
   let AUDIO_META = null;
 
   // ---- Helpers ----
@@ -363,6 +366,25 @@
     if (aBar) aBar.style.width = `${aPct}%`;
     if (aTxt) aTxt.textContent = `${state.masteredLetters.length}/${ALPHABET.length}`;
 
+    const gPct = GRAMMAR.length ? Math.round((state.masteredGrammar.length / GRAMMAR.length) * 100) : 0;
+    const gBar = document.getElementById('grammar-progress-bar');
+    const gTxt = document.getElementById('grammar-progress-text');
+    if (gBar) gBar.style.width = `${gPct}%`;
+    if (gTxt) gTxt.textContent = `${state.masteredGrammar.length}/${GRAMMAR.length}`;
+
+    const mAlpha = document.getElementById('metric-alpha');
+    const mVocab = document.getElementById('metric-vocab');
+    const mClips = document.getElementById('metric-clips');
+    const mGram = document.getElementById('metric-grammar');
+    const dClips = document.getElementById('deploy-clip-count');
+    if (mAlpha && ALPHABET.length) mAlpha.textContent = ALPHABET.length;
+    if (mVocab && VOCAB.length) mVocab.textContent = VOCAB.length;
+    if (mGram && GRAMMAR.length) mGram.textContent = GRAMMAR.length;
+    if (AUDIO_META && AUDIO_META.clips) {
+      if (mClips) mClips.textContent = AUDIO_META.clips;
+      if (dClips) dClips.textContent = AUDIO_META.clips;
+    }
+
     document.querySelectorAll('.mode-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.mode === state.mode);
     });
@@ -377,7 +399,7 @@
     if (view !== 'alpha' && playAllRunning) stopAllAlphabet();
     state.activeNav = view;
     saveState();
-    ['home', 'alpha', 'path', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
+    ['home', 'alpha', 'path', 'grammar', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
       const el = document.getElementById(`view-${v}`);
       if (el) el.classList.toggle('hidden', v !== view);
     });
@@ -390,6 +412,7 @@
     if (view === 'home') renderHome();
     if (view === 'alpha') { renderAlphabet(); if (preloadedLettersCount === 0) preloadAlphabetAudio(); }
     if (view === 'path') renderPath();
+    if (view === 'grammar') renderGrammar();
     if (view === 'chat') { renderQuickChips(); renderChat(); }
     if (view === 'cards') renderCards();
     if (view === 'quiz') updateQuizStats();
@@ -676,7 +699,7 @@
                 <p class="word-tip" style="margin-top:8px;">💡 ${esc(w.tip)}</p>
               </div>
               <div class="word-ex">
-                <button class="btn btn-xs" data-speak-ex="${w.id}" type="button" title="Hear example sentence">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span></button>
+                ${w.exPs ? `<button class="btn btn-xs" data-speak-ex="${w.id}" type="button" title="Hear example sentence">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span></button>` : `<span style="font-size:0.76rem; color:var(--ink-muted);">📜 Traditional proverb (متل)</span>`}
                 <button class="btn btn-xs ${learned ? 'btn-done' : ''}" data-learn-id="${w.id}" type="button">${learned ? '✓ Learned' : 'Got it (+10)'}</button>
               </div>
             </article>
@@ -685,6 +708,171 @@
       </div>
     `;
     document.getElementById('back-to-path').onclick = renderPath;
+  }
+
+  // ============================================================
+  // 3B. INTERACTIVE GRAMMAR HUB
+  // ============================================================
+  let grammarFilter = 'All';
+
+  function markGrammarMastered(id, pts = true) {
+    if (!state.masteredGrammar.includes(id)) {
+      state.masteredGrammar.push(id);
+      if (pts) addXP(12);
+      else saveState();
+      updateHeader();
+    }
+  }
+
+  function renderGrammar() {
+    updateHeader();
+    const listEl = document.getElementById('grammar-list');
+    const detailEl = document.getElementById('grammar-detail');
+    const filtersEl = document.getElementById('grammar-filters');
+    if (!listEl || !detailEl || !filtersEl) return;
+
+    listEl.classList.remove('hidden');
+    filtersEl.classList.remove('hidden');
+    detailEl.classList.add('hidden');
+
+    const levels = ['All', 'Beginner', 'Intermediate', 'Advanced'];
+    filtersEl.innerHTML = levels.map((lv) => {
+      const count = lv === 'All' ? GRAMMAR.length : GRAMMAR.filter((g) => g.level === lv).length;
+      return `<button class="chip ${grammarFilter === lv ? 'active' : ''}" type="button" data-gram-filter="${lv}">${lv} (${count})</button>`;
+    }).join('');
+
+    const items = grammarFilter === 'All' ? GRAMMAR : GRAMMAR.filter((g) => g.level === grammarFilter);
+    listEl.innerHTML = items.map((g) => {
+      const done = state.masteredGrammar.includes(g.id);
+      const lvCls = g.level.toLowerCase();
+      return `
+        <article class="card grammar-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span class="level-pill ${lvCls}">${esc(g.level)}</span>
+              ${done ? '<span class="stage-badge" style="background:var(--success-soft); color:var(--success);">✓ Completed</span>' : `<span class="mono" style="font-size:0.74rem; color:var(--ink-subtle);">Lesson ${g.order}/${GRAMMAR.length}</span>`}
+            </div>
+            <h3>${g.icon} ${esc(g.title)} <span class="ps" style="font-size:0.95rem; color:var(--primary); font-weight:600;" lang="ps">(${esc(g.psTag)})</span></h3>
+            <p>${esc(g.summary)}</p>
+          </div>
+          <div class="stage-actions">
+            <button class="btn btn-sm btn-primary" type="button" data-open-gram="${esc(g.id)}">Study Lesson →</button>
+            <span style="font-size:0.76rem; color:var(--ink-muted);">🔊 ${g.examples.length} audio examples</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function openGrammarLesson(id) {
+    const g = GRAMMAR.find((x) => x.id === id);
+    if (!g) return;
+    document.getElementById('grammar-list').classList.add('hidden');
+    document.getElementById('grammar-filters').classList.add('hidden');
+    const detailEl = document.getElementById('grammar-detail');
+    detailEl.classList.remove('hidden');
+
+    const idx = GRAMMAR.findIndex((x) => x.id === id);
+    const prev = idx > 0 ? GRAMMAR[idx - 1] : null;
+    const next = idx < GRAMMAR.length - 1 ? GRAMMAR[idx + 1] : null;
+    const done = state.masteredGrammar.includes(g.id);
+    const lvCls = g.level.toLowerCase();
+
+    detailEl.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <button class="btn btn-sm" id="back-to-grammar" type="button">← All Grammar Lessons</button>
+        <button class="btn btn-sm ${done ? 'btn-done' : 'btn-primary'}" id="gram-complete-btn" type="button">${done ? '✓ Lesson Completed' : 'Mark Lesson Done (+12 XP)'}</button>
+      </div>
+      <article class="card grammar-lesson">
+        <div>
+          <span class="level-pill ${lvCls}">${esc(g.level)} · Lesson ${g.order}/${GRAMMAR.length}</span>
+          <h3 style="margin:8px 0 4px; font-size:1.45rem; font-weight:800;">${g.icon} ${esc(g.title)} <span class="ps" style="color:var(--primary); font-size:1.2rem;" lang="ps">(${esc(g.psTag)})</span></h3>
+          <p style="margin:0; color:var(--ink-muted); font-size:0.95rem;">${esc(g.summary)}</p>
+        </div>
+
+        <div>
+          <h4 style="margin:0 0 8px; font-size:0.92rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted);">Key Rules</h4>
+          <ul class="grammar-rules">
+            ${g.rules.map((r) => `<li>${esc(r)}</li>`).join('')}
+          </ul>
+        </div>
+
+        ${g.table ? `
+          <div>
+            <h4 style="margin:0 0 8px; font-size:0.92rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted);">Quick Reference Table</h4>
+            <div class="grammar-table-wrap">
+              <table class="grammar-table">
+                <thead><tr>${g.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${g.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        <div>
+          <h4 style="margin:0 0 8px; font-size:0.92rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted);">Native Audio Examples</h4>
+          <div class="grammar-examples">
+            ${g.examples.map((ex) => `
+              <div class="grammar-ex-card">
+                <div class="grammar-ex-top">
+                  <div>
+                    <div class="ps" style="font-size:1.35rem; font-weight:700;" lang="ps">${esc(ex.ps)}</div>
+                    <div class="mono word-tr" style="font-size:0.78rem;">${esc(state.dialect === 'hard' ? (ex.hard || ex.soft) : ex.soft)}</div>
+                  </div>
+                  <button class="btn btn-xs btn-primary" type="button" data-play-url="${esc(ex.audio)}" data-play-label="${esc('🔊 ' + ex.ps)}">🔊 Hear</button>
+                </div>
+                <div style="font-size:0.86rem; font-weight:700;">${esc(ex.en)}</div>
+                <div style="font-size:0.76rem; color:var(--ink-muted);">💡 ${esc(ex.note)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${g.quiz ? `
+          <div class="grammar-quiz-box">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.04em;">Quick Self-Check</div>
+            <div style="font-size:0.95rem; font-weight:700;">${esc(g.quiz.prompt)}</div>
+            <div class="grammar-quiz-opts">
+              ${g.quiz.options.map((opt, i) => `<button class="choice-btn" type="button" data-gram-ans="${i}">${esc(opt)}</button>`).join('')}
+            </div>
+            <div id="gram-quiz-fb" class="hidden"></div>
+          </div>
+        ` : ''}
+
+        <div class="spot-nav" style="margin-top:4px;">
+          ${prev ? `<button class="btn btn-xs" type="button" data-open-gram="${esc(prev.id)}">← ${esc(prev.title)}</button>` : '<span></span>'}
+          ${next ? `<button class="btn btn-xs btn-primary" type="button" data-open-gram="${esc(next.id)}">Next: ${esc(next.title)} →</button>` : `<button class="btn btn-xs btn-primary" type="button" data-nav="quiz">Try Sentence Quiz →</button>`}
+        </div>
+      </article>
+    `;
+
+    document.getElementById('back-to-grammar').onclick = renderGrammar;
+    document.getElementById('gram-complete-btn').onclick = () => {
+      markGrammarMastered(g.id, true);
+      playChime('good');
+      openGrammarLesson(g.id);
+    };
+    if (g.quiz) {
+      detailEl.querySelectorAll('[data-gram-ans]').forEach((btn) => {
+        btn.onclick = () => {
+          const picked = Number(btn.dataset.gramAns);
+          const ok = picked === g.quiz.answerIndex;
+          detailEl.querySelectorAll('[data-gram-ans]').forEach((b) => {
+            b.disabled = true;
+            if (Number(b.dataset.gramAns) === g.quiz.answerIndex) b.classList.add('correct');
+            else if (b === btn && !ok) b.classList.add('wrong');
+          });
+          if (ok) { markGrammarMastered(g.id, false); addXP(15); state.streak++; playChime('good'); }
+          else playChime('oops');
+          const fb = document.getElementById('gram-quiz-fb');
+          fb.className = `feedback-bar ${ok ? 'ok' : 'miss'}`;
+          fb.innerHTML = `<span><strong>${ok ? (state.dialect === 'hard' ? '🎉 Ḍēr kha!' : '🎉 Ḍēr ṣha!') : '🌱 Good try!'}</strong> ${esc(g.quiz.explain)}</span>`;
+        };
+      });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ============================================================
@@ -850,10 +1038,10 @@
       return pushBot({ text: '👨‍👩‍👧‍👦 **Family words:**', extraHtml: `<div class="words-grid" style="margin-top:8px;">${items.map((w) => `<button class="btn btn-sm" style="justify-content:space-between;" data-speak-id="${w.id}" type="button"><span>${w.emoji} ${esc(w.en.split('/')[0])}</span><span class="ps" lang="ps">${esc(w.ps)}</span></button>`).join('')}</div>` });
     }
     if (/(past tense|ergative)/.test(low)) {
-      return pushBot({ text: '🧠 **Past Tense Secret (Split Ergativity):**\nIn past tense with an object, **زه → ما** ("by me"), and the verb matches the **object**!\n• *ما مڼه وخوړه* = By me, the apple (fem.) was eaten.\n• *ما کتاب ولوست* = By me, the book (masc.) was read.', cardId: 'g-ergative', compact: true });
+      return pushBot({ text: '🧠 **Past Tense Secret (Split Ergativity):**\nIn past tense with an object, **زه → ما** ("by me"), and the verb matches the **object**!\n• *ما مڼه وخوړه* = By me, the apple (fem.) was eaten.\n• *ما کتاب ولوست* = By me, the book (masc.) was read.', cardId: 'g-ergative', compact: true, extraHtml: '<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-open-gram="gram-ergative" type="button">Open Past Tense Grammar Lesson →</button></div>' });
     }
-    if (/(sov|word order|grammar)/.test(low)) {
-      return pushBot({ text: '🧩 **Pashto Order = Subject + Object + Verb**\nVerb always comes at the end!\n• **زه** (I) + **اوبه** (water) + **څښم** (drink)!', cardId: 'g-drink', compact: true });
+    if (/(sov|word order|grammar|pronoun|gender|plural|future|postposition|verb)/.test(low)) {
+      return pushBot({ text: '🧩 **Pashto Grammar Hub** covers Gender & Plurals, Pronouns, Present Tense, SOV Questions, Split Ergativity, Future `به`, and Sandwich Phrases!', cardId: 'g-drink', compact: true, extraHtml: '<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-nav="grammar" type="button">Open Grammar Guide (7 Lessons) →</button></div>' });
     }
     if (/(dialect|soft|hard|kandahar|peshawar|pakhto)/.test(low)) {
       return pushBot({ text: '🗺️ **Soft (Paṣhtō) vs Hard (Pakhtō):**\n• **ښ** → Soft: **ṣh** (*Paṣhtō*) · Hard: **kh** (*Pakhtō*)\n• **ږ** → Soft: **ž** (*shpaž*) · Hard: **g** (*shpag*)\nToggle anytime in the top bar! (Audio clips use Afghan standard `ps-AF-LatifaNeural`.)', cardId: 'w-kha', compact: true });
@@ -878,7 +1066,7 @@
       addXP(3);
       return pushBot({ text: `Here is **${hit.en}** in Pashto:`, cardId: hit.id });
     }
-    pushBot({ text: `I know 65 words, all 44 letters, grammar secrets, and proverbs! Try **"Start Toddler Lesson 1"**, **"Teach me the alphabet"**, **"How do I say water?"**, or **"Quiz me!"**` });
+    pushBot({ text: `I know ${VOCAB.length} spoken words, phrases & proverbs, all ${ALPHABET.length} letters, and ${GRAMMAR.length} grammar lessons! Try **"Start Toddler Lesson 1"**, **"Teach me the alphabet"**, **"Explain grammar"**, **"Tell me a proverb"**, or **"Quiz me!"**` });
   }
 
   // ============================================================
@@ -1104,7 +1292,8 @@
   function renderDeploy() {
     const items = [
       { file: 'data/alphabet.json', desc: `${ALPHABET.length} letters + shapes + MP3 paths` },
-      { file: 'data/vocab.json', desc: `${VOCAB.length} words + examples + dialect tips` },
+      { file: 'data/vocab.json', desc: `${VOCAB.length} words, phrases & proverbs` },
+      { file: 'data/grammar.json', desc: `${GRAMMAR.length} grammar lessons + MP3 paths` },
       { file: 'data/stages.json', desc: `${STAGES.length} curriculum stages` },
       { file: 'data/sentences.json', desc: `${SENTENCES.length} SOV builder sentences` }
     ];
@@ -1134,6 +1323,27 @@
       e.stopPropagation();
       const l = ALPHABET.find((x) => x.char === speakL.dataset.speakLetter);
       if (l) speakLetter(l);
+      return;
+    }
+
+    const playUrlBtn = e.target.closest('[data-play-url]');
+    if (playUrlBtn) {
+      e.stopPropagation();
+      playClip(playUrlBtn.dataset.playUrl, { rate: state.slowAudio ? 0.78 : 1.0, label: playUrlBtn.dataset.playLabel || '' });
+      return;
+    }
+
+    const gramFilterBtn = e.target.closest('[data-gram-filter]');
+    if (gramFilterBtn) {
+      grammarFilter = gramFilterBtn.dataset.gramFilter;
+      renderGrammar();
+      return;
+    }
+
+    const openGramBtn = e.target.closest('[data-open-gram]');
+    if (openGramBtn) {
+      if (state.activeNav !== 'grammar') navigate('grammar');
+      openGrammarLesson(openGramBtn.dataset.openGram);
       return;
     }
 
@@ -1203,6 +1413,7 @@
     state.dialect = state.dialect === 'soft' ? 'hard' : 'soft';
     saveState(); updateHeader();
     if (state.activeNav === 'alpha') renderAlphabet();
+    if (state.activeNav === 'grammar') renderGrammar();
     if (state.activeNav === 'chat') renderChat();
     if (state.activeNav === 'cards') renderFlashcard();
     showToast(state.dialect === 'hard' ? 'Dialect: Hard · Pakhtō (kh/g)' : 'Dialect: Soft · Paṣhtō (ṣh/ž)');
@@ -1243,18 +1454,19 @@
   async function boot() {
     applyTheme();
     try {
-      const [alpha, vocab, stages, sentences, meta] = await Promise.all([
+      const [alpha, vocab, stages, sentences, grammar, meta] = await Promise.all([
         fetch('data/alphabet.json').then((r) => r.json()),
         fetch('data/vocab.json').then((r) => r.json()),
         fetch('data/stages.json').then((r) => r.json()),
         fetch('data/sentences.json').then((r) => r.json()),
+        fetch('data/grammar.json').then((r) => r.json()),
         fetch('data/audio-manifest.json').then((r) => r.json()).catch(() => null)
       ]);
-      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences; AUDIO_META = meta;
+      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences; GRAMMAR = grammar; AUDIO_META = meta;
       cardDeck = [...VOCAB];
       updateHeader();
       navigate(state.activeNav || 'home');
-      // Quietly pre-warm the 44 tiny letter MP3s (~180KB!) so even the very first tap is instant!
+      // Quietly pre-warm the 44 tiny letter MP3s (~196KB!) so even the very first tap is instant!
       setTimeout(() => preloadAlphabetAudio(), 400);
     } catch (err) {
       document.getElementById('home-soundboard').innerHTML = `<div class="card card-pad" style="grid-column:1/-1;">Please open this site through an HTTP server (e.g. <code>npx serve .</code> or Netlify/Vercel) so JSON data and instant MP3 audio load cleanly.</div>`;

@@ -139,6 +139,8 @@ async def main() -> None:
     alphabet = json.loads((DATA_DIR / "alphabet.json").read_text(encoding="utf-8"))
     vocab = json.loads((DATA_DIR / "vocab.json").read_text(encoding="utf-8"))
     sentences = json.loads((DATA_DIR / "sentences.json").read_text(encoding="utf-8"))
+    grammar_path = DATA_DIR / "grammar.json"
+    grammar = json.loads(grammar_path.read_text(encoding="utf-8")) if grammar_path.exists() else []
 
     jobs: list[tuple[str, pathlib.Path, str]] = []
     for l in alphabet:
@@ -154,6 +156,11 @@ async def main() -> None:
     for s in sentences:
         text = " ".join(tok["ps"] for tok in s["tokens"])
         jobs.append((text, ROOT / s["audioSentence"], "-8%"))
+
+    for g in grammar:
+        for ex in g.get("examples", []):
+            if ex.get("ps") and ex.get("audio"):
+                jobs.append((ex["ps"], ROOT / ex["audio"], "-8%"))
 
     sem = asyncio.Semaphore(args.concurrency)
     tasks = [synth_one(sem, text, dst, args.voice, rate, has_ffmpeg, args.force) for text, dst, rate in jobs]

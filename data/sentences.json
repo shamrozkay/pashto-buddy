@@ -174,5 +174,193 @@
     ],
     "id": "sent-05",
     "audioSentence": "audio/examples/sent-05.mp3"
+  },
+  {
+    "id": "sent-06",
+    "en": "Good morning, brother!",
+    "hint": "Morning + polite your + in goodness + brother",
+    "tokens": [
+      {
+        "ps": "سهار",
+        "soft": "sahār",
+        "hard": "sahār",
+        "en": "morning"
+      },
+      {
+        "ps": "مو",
+        "soft": "mō",
+        "hard": "mō",
+        "en": "your"
+      },
+      {
+        "ps": "په خیر",
+        "soft": "pa khayr",
+        "hard": "pa khayr",
+        "en": "in goodness"
+      },
+      {
+        "ps": "وروره",
+        "soft": "wrōra",
+        "hard": "wrōra",
+        "en": "brother"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "شپه",
+        "soft": "shpa",
+        "hard": "shpa",
+        "en": "night"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-06.mp3"
+  },
+  {
+    "id": "sent-07",
+    "en": "I read a book (Past Ergative!)",
+    "hint": "Past tense: ما (by me) + book + read (masc.)",
+    "tokens": [
+      {
+        "ps": "ما",
+        "soft": "mā",
+        "hard": "mā",
+        "en": "I (erg.)"
+      },
+      {
+        "ps": "کتاب",
+        "soft": "kitāb",
+        "hard": "kitāb",
+        "en": "book"
+      },
+      {
+        "ps": "ولوست",
+        "soft": "wulwast",
+        "hard": "wulwast",
+        "en": "read"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I (pres.)"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-07.mp3"
+  },
+  {
+    "id": "sent-08",
+    "en": "We drink green tea",
+    "hint": "Subject موږ (we) → verb ends in -و!",
+    "tokens": [
+      {
+        "ps": "موږ",
+        "soft": "mūž",
+        "hard": "mūg",
+        "en": "we"
+      },
+      {
+        "ps": "شنه چای",
+        "soft": "shna chāy",
+        "hard": "shna chāy",
+        "en": "green tea"
+      },
+      {
+        "ps": "څښو",
+        "soft": "tsəṣhū",
+        "hard": "tsəkhū",
+        "en": "drink (we)"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "څښم",
+        "soft": "tsəṣham",
+        "hard": "tsəkham",
+        "en": "drink (I)"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-08.mp3"
+  },
+  {
+    "id": "sent-09",
+    "en": "Where are you from?",
+    "hint": "له ... څخه wraps \"which place\"",
+    "tokens": [
+      {
+        "ps": "ته",
+        "soft": "tə",
+        "hard": "tə",
+        "en": "you"
+      },
+      {
+        "ps": "له کوم ځای",
+        "soft": "lə kūm dzāy",
+        "hard": "lə kūm dzāy",
+        "en": "from which place"
+      },
+      {
+        "ps": "څخه",
+        "soft": "tsəkha",
+        "hard": "tsəkha",
+        "en": "from"
+      },
+      {
+        "ps": "یې؟",
+        "soft": "yē?",
+        "hard": "yē?",
+        "en": "are?"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "یم",
+        "soft": "yam",
+        "hard": "yam",
+        "en": "am"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-09.mp3"
+  },
+  {
+    "id": "sent-10",
+    "en": "My book is inside the house",
+    "hint": "Sandwich phrase: په کور کې = in the house!",
+    "tokens": [
+      {
+        "ps": "زما",
+        "soft": "zmā",
+        "hard": "zmā",
+        "en": "my"
+      },
+      {
+        "ps": "کتاب",
+        "soft": "kitāb",
+        "hard": "kitāb",
+        "en": "book"
+      },
+      {
+        "ps": "په کور کې",
+        "soft": "pa kōr kē",
+        "hard": "pa kōr kē",
+        "en": "in the house"
+      },
+      {
+        "ps": "دی",
+        "soft": "day",
+        "hard": "day",
+        "en": "is"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "ده",
+        "soft": "da",
+        "hard": "da",
+        "en": "is (fem.)"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-10.mp3"
   }
 ]

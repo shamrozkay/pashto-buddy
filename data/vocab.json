@@ -1653,5 +1653,1637 @@
     "exEn": "I practice, therefore I make progress.",
     "audioWord": "audio/words/a-therefore.mp3",
     "audioExample": "audio/examples/a-therefore.mp3"
+  },
+  {
+    "id": "w-lmar",
+    "stage": 2,
+    "cat": "Nature & Weather",
+    "emoji": "☀️",
+    "ps": "لمر",
+    "soft": "lmar",
+    "hard": "lmar",
+    "sylSoft": [
+      "LMAR"
+    ],
+    "sylHard": [
+      "LMAR"
+    ],
+    "en": "Sun",
+    "tip": "Say \"lmar\" quickly — the bright golden sun!",
+    "exPs": "لمر تود دی",
+    "exSoft": "lmar tōd day",
+    "exHard": "lmar tōd day",
+    "exEn": "The sun is warm.",
+    "audioWord": "audio/words/w-lmar.mp3",
+    "audioExample": "audio/examples/w-lmar.mp3"
+  },
+  {
+    "id": "w-spogmai",
+    "stage": 2,
+    "cat": "Nature & Weather",
+    "emoji": "🌙",
+    "ps": "سپوږمۍ",
+    "soft": "spōžməi",
+    "hard": "spōgməi",
+    "sylSoft": [
+      "spōž",
+      "MƏI"
+    ],
+    "sylHard": [
+      "spōg",
+      "MƏI"
+    ],
+    "en": "Moon",
+    "tip": "Lovely feminine word ending in -ۍ! Soft: spōžməi · Hard: spōgməi.",
+    "exPs": "سپوږمۍ ښکلې ده",
+    "exSoft": "spōžməi ṣhkulē da",
+    "exHard": "spōgməi khkulē da",
+    "exEn": "The moon is beautiful.",
+    "audioWord": "audio/words/w-spogmai.mp3",
+    "audioExample": "audio/examples/w-spogmai.mp3"
+  },
+  {
+    "id": "w-stori",
+    "stage": 2,
+    "cat": "Nature & Weather",
+    "emoji": "⭐",
+    "ps": "ستوری",
+    "soft": "stōray",
+    "hard": "stōray",
+    "sylSoft": [
+      "STŌ",
+      "ray"
+    ],
+    "sylHard": [
+      "STŌ",
+      "ray"
+    ],
+    "en": "Star",
+    "tip": "Sounds almost like English \"story\" — stars tell stories at night!",
+    "exPs": "ستوري ځلېږي",
+    "exSoft": "stōrī dzalēžī",
+    "exHard": "stōrī dzalēgī",
+    "exEn": "The stars are shining.",
+    "audioWord": "audio/words/w-stori.mp3",
+    "audioExample": "audio/examples/w-stori.mp3"
+  },
+  {
+    "id": "w-baran",
+    "stage": 2,
+    "cat": "Nature & Weather",
+    "emoji": "🌧️",
+    "ps": "باران",
+    "soft": "bārān",
+    "hard": "bārān",
+    "sylSoft": [
+      "bā",
+      "RĀN"
+    ],
+    "sylHard": [
+      "bā",
+      "RĀN"
+    ],
+    "en": "Rain",
+    "tip": "Shared across Persian, Urdu, and Pashto — music on the roof!",
+    "exPs": "نن باران اوري",
+    "exSoft": "nan bārān ōrī",
+    "exHard": "nan bārān ōrī",
+    "exEn": "It is raining today.",
+    "audioWord": "audio/words/w-baran.mp3",
+    "audioExample": "audio/examples/w-baran.mp3"
+  },
+  {
+    "id": "w-garm",
+    "stage": 2,
+    "cat": "Nature & Weather",
+    "emoji": "🔥",
+    "ps": "ګرم",
+    "soft": "garm",
+    "hard": "garm",
+    "sylSoft": [
+      "GARM"
+    ],
+    "sylHard": [
+      "GARM"
+    ],
+    "en": "Hot / Warm",
+    "tip": "Hard ګ sound like \"go\". Opposite of سوړ (cold)!",
+    "exPs": "هوا ګرمه ده",
+    "exSoft": "hawā garma da",
+    "exHard": "hawā garma da",
+    "exEn": "The weather is hot.",
+    "audioWord": "audio/words/w-garm.mp3",
+    "audioExample": "audio/examples/w-garm.mp3"
+  },
+  {
+    "id": "w-sor",
+    "stage": 2,
+    "cat": "Nature & Weather",
+    "emoji": "❄️",
+    "ps": "سوړ",
+    "soft": "sōṛ",
+    "hard": "sōṛ",
+    "sylSoft": [
+      "SŌṚ"
+    ],
+    "sylHard": [
+      "SŌṚ"
+    ],
+    "en": "Cold",
+    "tip": "Ends in curled-tongue ړ! (Fem: سړه saṛa).",
+    "exPs": "اوبه سړې دي",
+    "exSoft": "ōbə saṛē dī",
+    "exHard": "ōbə saṛē dī",
+    "exEn": "The water is cold.",
+    "audioWord": "audio/words/w-sor.mp3",
+    "audioExample": "audio/examples/w-sor.mp3"
+  },
+  {
+    "id": "w-khush",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "😊",
+    "ps": "خوښ",
+    "soft": "khwaṣh",
+    "hard": "khwakh",
+    "sylSoft": [
+      "KHWAṢH"
+    ],
+    "sylHard": [
+      "KHWAKH"
+    ],
+    "en": "Happy / Pleased",
+    "tip": "Shows the famous ښ sound! Soft: khwaṣh · Hard: khwakh.",
+    "exPs": "زه ډېر خوښ یم",
+    "exSoft": "zə ḍēr khwaṣh yam",
+    "exHard": "zə ḍēr khwakh yam",
+    "exEn": "I am very happy.",
+    "audioWord": "audio/words/w-khush.mp3",
+    "audioExample": "audio/examples/w-khush.mp3"
+  },
+  {
+    "id": "w-stary",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "😴",
+    "ps": "ستړی",
+    "soft": "stəṛay",
+    "hard": "stəṛay",
+    "sylSoft": [
+      "STƏ",
+      "ṛay"
+    ],
+    "sylHard": [
+      "STƏ",
+      "ṛay"
+    ],
+    "en": "Tired",
+    "tip": "Now you know why ستړی مه شې means \"May you not be tired!\"",
+    "exPs": "زه نن ستړی یم",
+    "exSoft": "zə nan stəṛay yam",
+    "exHard": "zə nan stəṛay yam",
+    "exEn": "I am tired today.",
+    "audioWord": "audio/words/w-stary.mp3",
+    "audioExample": "audio/examples/w-stary.mp3"
+  },
+  {
+    "id": "w-kor",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "🏠",
+    "ps": "کور",
+    "soft": "kōr",
+    "hard": "kōr",
+    "sylSoft": [
+      "KŌR"
+    ],
+    "sylHard": [
+      "KŌR"
+    ],
+    "en": "House / Home",
+    "tip": "One of the warmest words in Pashto — family and hearth!",
+    "exPs": "زموږ کور لوی دی",
+    "exSoft": "zmūž kōr lōy day",
+    "exHard": "zmūg kōr lōy day",
+    "exEn": "Our house is big.",
+    "audioWord": "audio/words/w-kor.mp3",
+    "audioExample": "audio/examples/w-kor.mp3"
+  },
+  {
+    "id": "w-kitab",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "📘",
+    "ps": "کتاب",
+    "soft": "kitāb",
+    "hard": "kitāb",
+    "sylSoft": [
+      "ki",
+      "TĀB"
+    ],
+    "sylHard": [
+      "ki",
+      "TĀB"
+    ],
+    "en": "Book",
+    "tip": "Plural is کتابونه (kitābūna = books)!",
+    "exPs": "دا ښه کتاب دی",
+    "exSoft": "dā ṣha kitāb day",
+    "exHard": "dā kha kitāb day",
+    "exEn": "This is a good book.",
+    "audioWord": "audio/words/w-kitab.mp3",
+    "audioExample": "audio/examples/w-kitab.mp3"
+  },
+  {
+    "id": "w-school",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "🏫",
+    "ps": "ښوونځی",
+    "soft": "ṣhōwandzay",
+    "hard": "khōwandzay",
+    "sylSoft": [
+      "ṣhō-wan",
+      "DZAY"
+    ],
+    "sylHard": [
+      "khō-wan",
+      "DZAY"
+    ],
+    "en": "School",
+    "tip": "Combines ښ (sound!) + ځ (dz) + ی (-ay) — a great reading workout!",
+    "exPs": "زه ښوونځي ته ځم",
+    "exSoft": "zə ṣhōwandzī ta dzəm",
+    "exHard": "zə khōwandzī ta dzəm",
+    "exEn": "I am going to school.",
+    "audioWord": "audio/words/w-school.mp3",
+    "audioExample": "audio/examples/w-school.mp3"
+  },
+  {
+    "id": "w-malgaray",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "🤝",
+    "ps": "ملګری",
+    "soft": "malgaray",
+    "hard": "malgaray",
+    "sylSoft": [
+      "mal",
+      "GA-ray"
+    ],
+    "sylHard": [
+      "mal",
+      "GA-ray"
+    ],
+    "en": "Friend",
+    "tip": "Feminine: ملګرې (malgarē). Literally \"companion\"!",
+    "exPs": "ته زما ښه ملګری یې",
+    "exSoft": "tə zmā ṣha malgaray yē",
+    "exHard": "tə zmā kha malgaray yē",
+    "exEn": "You are my good friend.",
+    "audioWord": "audio/words/w-malgaray.mp3",
+    "audioExample": "audio/examples/w-malgaray.mp3"
+  },
+  {
+    "id": "w-meena",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "💖",
+    "ps": "مینه",
+    "soft": "mīna",
+    "hard": "mīna",
+    "sylSoft": [
+      "MĪ",
+      "na"
+    ],
+    "sylHard": [
+      "MĪ",
+      "na"
+    ],
+    "en": "Love / Affection",
+    "tip": "One of the most cherished words in Pashto poetry and songs!",
+    "exPs": "زه له تا سره مینه لرم",
+    "exSoft": "zə lə tā sara mīna laram",
+    "exHard": "zə lə tā sara mīna laram",
+    "exEn": "I love you.",
+    "audioWord": "audio/words/w-meena.mp3",
+    "audioExample": "audio/examples/w-meena.mp3"
+  },
+  {
+    "id": "w-sola",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "🕊️",
+    "ps": "سوله",
+    "soft": "sōla",
+    "hard": "sōla",
+    "sylSoft": [
+      "SŌ",
+      "la"
+    ],
+    "sylHard": [
+      "SŌ",
+      "la"
+    ],
+    "en": "Peace / Harmony",
+    "tip": "Smooth and gentle: \"SOH-la\".",
+    "exPs": "موږ سوله غواړو",
+    "exSoft": "mūž sōla ghwāṛū",
+    "exHard": "mūg sōla ghwāṛū",
+    "exEn": "We want peace.",
+    "audioWord": "audio/words/w-sola.mp3",
+    "audioExample": "audio/examples/w-sola.mp3"
+  },
+  {
+    "id": "w-lara",
+    "stage": 2,
+    "cat": "Home & Feelings",
+    "emoji": "🛣️",
+    "ps": "لاره",
+    "soft": "lāra",
+    "hard": "lāra",
+    "sylSoft": [
+      "LĀ",
+      "ra"
+    ],
+    "sylHard": [
+      "LĀ",
+      "ra"
+    ],
+    "en": "Road / Way / Path",
+    "tip": "Think of a journey: \"LAA-ra\".",
+    "exPs": "دا لاره سمه ده",
+    "exSoft": "dā lāra sama da",
+    "exHard": "dā lāra sama da",
+    "exEn": "This road is straight/right.",
+    "audioWord": "audio/words/w-lara.mp3",
+    "audioExample": "audio/examples/w-lara.mp3"
+  },
+  {
+    "id": "p-sahar",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🌅",
+    "ps": "سهار مو په خیر",
+    "soft": "sahār mō pa khayr",
+    "hard": "sahār mō pa khayr",
+    "sylSoft": [
+      "sa-HĀR",
+      "mō",
+      "pa",
+      "KHAYR"
+    ],
+    "sylHard": [
+      "sa-HĀR",
+      "mō",
+      "pa",
+      "KHAYR"
+    ],
+    "en": "Good morning",
+    "tip": "Literally: \"May your morning be in goodness!\"",
+    "exPs": "سلام، سهار مو په خیر!",
+    "exSoft": "salām, sahār mō pa khayr!",
+    "exHard": "salām, sahār mō pa khayr!",
+    "exEn": "Hello, good morning!",
+    "audioWord": "audio/words/p-sahar.mp3",
+    "audioExample": "audio/examples/p-sahar.mp3"
+  },
+  {
+    "id": "p-wradz",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "☀️",
+    "ps": "ورځ مو په خیر",
+    "soft": "wradz mō pa khayr",
+    "hard": "wradz mō pa khayr",
+    "sylSoft": [
+      "WRADZ",
+      "mō",
+      "pa",
+      "KHAYR"
+    ],
+    "sylHard": [
+      "WRADZ",
+      "mō",
+      "pa",
+      "KHAYR"
+    ],
+    "en": "Good afternoon / Good day",
+    "tip": "ورځ (wradz) means \"day\". Notice ځ = dz!",
+    "exPs": "ورځ مو په خیر وروره!",
+    "exSoft": "wradz mō pa khayr wrōra!",
+    "exHard": "wradz mō pa khayr wrōra!",
+    "exEn": "Have a good day, brother!",
+    "audioWord": "audio/words/p-wradz.mp3",
+    "audioExample": "audio/examples/p-wradz.mp3"
+  },
+  {
+    "id": "p-makham",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🌆",
+    "ps": "ماښام مو په خیر",
+    "soft": "māṣhām mō pa khayr",
+    "hard": "mākhām mō pa khayr",
+    "sylSoft": [
+      "mā-ṢHĀM",
+      "mō",
+      "pa",
+      "KHAYR"
+    ],
+    "sylHard": [
+      "mā-KHĀM",
+      "mō",
+      "pa",
+      "KHAYR"
+    ],
+    "en": "Good evening",
+    "tip": "Great dialect practice for ښ! Soft: māṣhām · Hard: mākhām.",
+    "exPs": "ماښام مو په خیر، څنګه یاست؟",
+    "exSoft": "māṣhām mō pa khayr, tsanga yāst?",
+    "exHard": "mākhām mō pa khayr, tsanga yāst?",
+    "exEn": "Good evening, how are you?",
+    "audioWord": "audio/words/p-makham.mp3",
+    "audioExample": "audio/examples/p-makham.mp3"
+  },
+  {
+    "id": "p-shpa",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🌙",
+    "ps": "شپه مو په خیر",
+    "soft": "shpa mō pa khayr",
+    "hard": "shpa mō pa khayr",
+    "sylSoft": [
+      "SHPA",
+      "mō",
+      "pa",
+      "KHAYR"
+    ],
+    "sylHard": [
+      "SHPA",
+      "mō",
+      "pa",
+      "KHAYR"
+    ],
+    "en": "Good night",
+    "tip": "شپه (shpa) means \"night\" — cozy bedtime wish!",
+    "exPs": "شپه مو په خیر، سبا به ګورو",
+    "exSoft": "shpa mō pa khayr, sabā ba gōrū",
+    "exHard": "shpa mō pa khayr, sabā ba gōrū",
+    "exEn": "Good night, see you tomorrow.",
+    "audioWord": "audio/words/p-shpa.mp3",
+    "audioExample": "audio/examples/p-shpa.mp3"
+  },
+  {
+    "id": "p-raghlay",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🏡",
+    "ps": "په خیر راغلئ",
+    "soft": "pa khayr rāghləi",
+    "hard": "pa khayr rāghləi",
+    "sylSoft": [
+      "pa",
+      "KHAYR",
+      "rāgh-ləi"
+    ],
+    "sylHard": [
+      "pa",
+      "KHAYR",
+      "rāgh-ləi"
+    ],
+    "en": "Welcome!",
+    "tip": "Literally: \"You came in goodness!\" Used for every guest.",
+    "exPs": "زموږ کور ته په خیر راغلئ!",
+    "exSoft": "zmūž kōr ta pa khayr rāghləi!",
+    "exHard": "zmūg kōr ta pa khayr rāghləi!",
+    "exEn": "Welcome to our home!",
+    "audioWord": "audio/words/p-raghlay.mp3",
+    "audioExample": "audio/examples/p-raghlay.mp3"
+  },
+  {
+    "id": "p-khoday",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🤲",
+    "ps": "د خدای په امان",
+    "soft": "da khudāy pa amān",
+    "hard": "da khudāy pa amān",
+    "sylSoft": [
+      "da",
+      "khu-DĀY",
+      "pa",
+      "a-MĀN"
+    ],
+    "sylHard": [
+      "da",
+      "khu-DĀY",
+      "pa",
+      "a-MĀN"
+    ],
+    "en": "Goodbye (In God's protection)",
+    "tip": "Warm, classic farewell heard everywhere in Afghanistan and KP!",
+    "exPs": "د خدای په امان، روغ اوسې",
+    "exSoft": "da khudāy pa amān, rōgh ōsē",
+    "exHard": "da khudāy pa amān, rōgh ōsē",
+    "exEn": "Goodbye, stay well.",
+    "audioWord": "audio/words/p-khoday.mp3",
+    "audioExample": "audio/examples/p-khoday.mp3"
+  },
+  {
+    "id": "p-jor-rogh",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "💪",
+    "ps": "جوړ او روغ اوسې",
+    "soft": "jōṛ aw rōgh ōsē",
+    "hard": "jōṛ aw rōgh ōsē",
+    "sylSoft": [
+      "JŌṚ",
+      "aw",
+      "RŌGH",
+      "ō-sē"
+    ],
+    "sylHard": [
+      "JŌṚ",
+      "aw",
+      "RŌGH",
+      "ō-sē"
+    ],
+    "en": "May you be well and healthy",
+    "tip": "Heartfelt blessing often said with greetings or goodbyes.",
+    "exPs": "تل جوړ او روغ اوسې!",
+    "exSoft": "tal jōṛ aw rōgh ōsē!",
+    "exHard": "tal jōṛ aw rōgh ōsē!",
+    "exEn": "May you always stay well and healthy!",
+    "audioWord": "audio/words/p-jor-rogh.mp3",
+    "audioExample": "audio/examples/p-jor-rogh.mp3"
+  },
+  {
+    "id": "p-har-kala",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🚪",
+    "ps": "هر کله راشئ",
+    "soft": "har kala rāshəi",
+    "hard": "har kala rāshəi",
+    "sylSoft": [
+      "har",
+      "KA-la",
+      "rā-SHƏI"
+    ],
+    "sylHard": [
+      "har",
+      "KA-la",
+      "rā-SHƏI"
+    ],
+    "en": "Come anytime! (Reply to \"Thank you\")",
+    "tip": "One of the sweetest hospitality expressions in the world!",
+    "exPs": "مننه وروره! — هر کله راشئ!",
+    "exSoft": "manana wrōra! — har kala rāshəi!",
+    "exHard": "manana wrōra! — har kala rāshəi!",
+    "exEn": "Thanks brother! — Come anytime!",
+    "audioWord": "audio/words/p-har-kala.mp3",
+    "audioExample": "audio/examples/p-har-kala.mp3"
+  },
+  {
+    "id": "p-lido",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "😊",
+    "ps": "په لیدو دې خوښ شوم",
+    "soft": "pa līdō dē khwaṣh shum",
+    "hard": "pa līdō dē khwakh shum",
+    "sylSoft": [
+      "pa",
+      "LĪ-dō",
+      "dē",
+      "khwaṣh",
+      "shum"
+    ],
+    "sylHard": [
+      "pa",
+      "LĪ-dō",
+      "dē",
+      "khwakh",
+      "shum"
+    ],
+    "en": "Nice to meet you!",
+    "tip": "Say خوښه شوم (khwaṣha / khwakha) if you are female!",
+    "exPs": "سلام، په لیدو دې ډېر خوښ شوم",
+    "exSoft": "salām, pa līdō dē ḍēr khwaṣh shum",
+    "exHard": "salām, pa līdō dē ḍēr khwakh shum",
+    "exEn": "Hello, very nice to meet you.",
+    "audioWord": "audio/words/p-lido.mp3",
+    "audioExample": "audio/examples/p-lido.mp3"
+  },
+  {
+    "id": "p-slowly",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🐢",
+    "ps": "ورو ورو خبرې کوه",
+    "soft": "wrō wrō khabarē kawa",
+    "hard": "wrō wrō khabarē kawa",
+    "sylSoft": [
+      "WRŌ",
+      "wrō",
+      "kha-BA-rē",
+      "ka-wa"
+    ],
+    "sylHard": [
+      "WRŌ",
+      "wrō",
+      "kha-BA-rē",
+      "ka-wa"
+    ],
+    "en": "Speak slowly, please",
+    "tip": "Lifesaver phrase for every language learner!",
+    "exPs": "مهرباني، ورو ورو خبرې کوه",
+    "exSoft": "mihrabānī, wrō wrō khabarē kawa",
+    "exHard": "mihrabānī, wrō wrō khabarē kawa",
+    "exEn": "Please, speak slowly.",
+    "audioWord": "audio/words/p-slowly.mp3",
+    "audioExample": "audio/examples/p-slowly.mp3"
+  },
+  {
+    "id": "p-repeat",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🔁",
+    "ps": "بیا یې ووایه",
+    "soft": "byā yē wuwāya",
+    "hard": "byā yē wuwāya",
+    "sylSoft": [
+      "BYĀ",
+      "yē",
+      "wu-WĀ-ya"
+    ],
+    "sylHard": [
+      "BYĀ",
+      "yē",
+      "wu-WĀ-ya"
+    ],
+    "en": "Please say that again",
+    "tip": "بیا (byā) means \"again\"! So handy in daily chats.",
+    "exPs": "بښنه غواړم، بیا یې ووایه",
+    "exSoft": "baṣhana ghwāṛam, byā yē wuwāya",
+    "exHard": "bakhana ghwāṛam, byā yē wuwāya",
+    "exEn": "Excuse me, please say it again.",
+    "audioWord": "audio/words/p-repeat.mp3",
+    "audioExample": "audio/examples/p-repeat.mp3"
+  },
+  {
+    "id": "p-from",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🌍",
+    "ps": "ته له کوم ځای څخه یې؟",
+    "soft": "tə lə kūm dzāy tsəkha yē?",
+    "hard": "tə lə kūm dzāy tsəkha yē?",
+    "sylSoft": [
+      "tə",
+      "lə",
+      "KŪM",
+      "dzāy",
+      "tsə-kha",
+      "yē?"
+    ],
+    "sylHard": [
+      "tə",
+      "lə",
+      "KŪM",
+      "dzāy",
+      "tsə-kha",
+      "yē?"
+    ],
+    "en": "Where are you from?",
+    "tip": "Reply: زه له ... څخه یم (zə lə ... tsəkha yam).",
+    "exPs": "زه له کابل څخه یم",
+    "exSoft": "zə lə Kābul tsəkha yam",
+    "exHard": "zə lə Kābul tsəkha yam",
+    "exEn": "I am from Kabul.",
+    "audioWord": "audio/words/p-from.mp3",
+    "audioExample": "audio/examples/p-from.mp3"
+  },
+  {
+    "id": "p-speak-ps",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🗣️",
+    "ps": "آیا ته پښتو خبرې کوې؟",
+    "soft": "āyā tə paṣhtō khabarē kawē?",
+    "hard": "āyā tə pakhtō khabarē kawē?",
+    "sylSoft": [
+      "ā-YĀ",
+      "tə",
+      "paṣh-TŌ",
+      "kha-BA-rē",
+      "ka-wē?"
+    ],
+    "sylHard": [
+      "ā-YĀ",
+      "tə",
+      "pakh-TŌ",
+      "kha-BA-rē",
+      "ka-wē?"
+    ],
+    "en": "Do you speak Pashto?",
+    "tip": "Literally: \"Do you Pashto words do?\"",
+    "exPs": "هو، زه لږ لږ پښتو خبرې کوم",
+    "exSoft": "hō, zə ləž ləž paṣhtō khabarē kawəm",
+    "exHard": "hō, zə ləg ləg pakhtō khabarē kawəm",
+    "exEn": "Yes, I speak a little Pashto.",
+    "audioWord": "audio/words/p-speak-ps.mp3",
+    "audioExample": "audio/examples/p-speak-ps.mp3"
+  },
+  {
+    "id": "p-khwand",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "😋",
+    "ps": "ډېر خوندور دی!",
+    "soft": "ḍēr khwandawar day!",
+    "hard": "ḍēr khwandawar day!",
+    "sylSoft": [
+      "ḌĒR",
+      "khwan-da-WAR",
+      "day!"
+    ],
+    "sylHard": [
+      "ḌĒR",
+      "khwan-da-WAR",
+      "day!"
+    ],
+    "en": "It is very delicious!",
+    "tip": "Say this at dinner to earn instant smiles from any host!",
+    "exPs": "دا ډوډۍ ډېره خوندوره ده",
+    "exSoft": "dā ḍōḍəi ḍēra khwandawara da",
+    "exHard": "dā ḍōḍəi ḍēra khwandawara da",
+    "exEn": "This meal is very delicious.",
+    "audioWord": "audio/words/p-khwand.mp3",
+    "audioExample": "audio/examples/p-khwand.mp3"
+  },
+  {
+    "id": "p-marasta",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🆘",
+    "ps": "مرسته غواړم!",
+    "soft": "marasta ghwāṛam!",
+    "hard": "marasta ghwāṛam!",
+    "sylSoft": [
+      "ma-RAS-ta",
+      "GHWĀ-ṛam!"
+    ],
+    "sylHard": [
+      "ma-RAS-ta",
+      "GHWĀ-ṛam!"
+    ],
+    "en": "I need help!",
+    "tip": "مرسته (marasta) = help. Essential safety phrase!",
+    "exPs": "مهرباني، ما سره مرسته وکړه",
+    "exSoft": "mihrabānī, mā sara marasta wukṛa",
+    "exHard": "mihrabānī, mā sara marasta wukṛa",
+    "exEn": "Please help me.",
+    "audioWord": "audio/words/p-marasta.mp3",
+    "audioExample": "audio/examples/p-marasta.mp3"
+  },
+  {
+    "id": "p-kushal",
+    "stage": 3,
+    "cat": "Daily Phrases",
+    "emoji": "🎉",
+    "ps": "مبارک شه!",
+    "soft": "mubārak sha!",
+    "hard": "mubārak sha!",
+    "sylSoft": [
+      "mu-BĀ-rak",
+      "sha!"
+    ],
+    "sylHard": [
+      "mu-BĀ-rak",
+      "sha!"
+    ],
+    "en": "Congratulations!",
+    "tip": "Heard at Eid (اختر), weddings, birthdays, and milestones!",
+    "exPs": "اختر مو مبارک شه!",
+    "exSoft": "akhtar mō mubārak sha!",
+    "exHard": "akhtar mō mubārak sha!",
+    "exEn": "Happy Eid!",
+    "audioWord": "audio/words/p-kushal.mp3",
+    "audioExample": "audio/examples/p-kushal.mp3"
+  },
+  {
+    "id": "t-nan",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "📅",
+    "ps": "نن",
+    "soft": "nan",
+    "hard": "nan",
+    "sylSoft": [
+      "NAN"
+    ],
+    "sylHard": [
+      "NAN"
+    ],
+    "en": "Today",
+    "tip": "Super short everyday word: \"nan\"!",
+    "exPs": "نن ډېره ښکلې ورځ ده",
+    "exSoft": "nan ḍēra ṣhkulē wradz da",
+    "exHard": "nan ḍēra khkulē wradz da",
+    "exEn": "Today is a very beautiful day.",
+    "audioWord": "audio/words/t-nan.mp3",
+    "audioExample": "audio/examples/t-nan.mp3"
+  },
+  {
+    "id": "t-saba",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "➡️",
+    "ps": "سبا",
+    "soft": "sabā",
+    "hard": "sabā",
+    "sylSoft": [
+      "sa",
+      "BĀ"
+    ],
+    "sylHard": [
+      "sa",
+      "BĀ"
+    ],
+    "en": "Tomorrow",
+    "tip": "Used with به (ba) for future plans!",
+    "exPs": "سبا به ووینو",
+    "exSoft": "sabā ba wuwīnū",
+    "exHard": "sabā ba wuwīnū",
+    "exEn": "We will see tomorrow.",
+    "audioWord": "audio/words/t-saba.mp3",
+    "audioExample": "audio/examples/t-saba.mp3"
+  },
+  {
+    "id": "t-parun",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "⬅️",
+    "ps": "پرون",
+    "soft": "parūn",
+    "hard": "parūn",
+    "sylSoft": [
+      "pa",
+      "RŪN"
+    ],
+    "sylHard": [
+      "pa",
+      "RŪN"
+    ],
+    "en": "Yesterday",
+    "tip": "Signals past tense — watch for ergative ما/تا!",
+    "exPs": "پرون ما کتاب ولوست",
+    "exSoft": "parūn mā kitāb wulwast",
+    "exHard": "parūn mā kitāb wulwast",
+    "exEn": "Yesterday I read a book.",
+    "audioWord": "audio/words/t-parun.mp3",
+    "audioExample": "audio/examples/t-parun.mp3"
+  },
+  {
+    "id": "t-wakht",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "⏰",
+    "ps": "وخت",
+    "soft": "wakht",
+    "hard": "wakht",
+    "sylSoft": [
+      "WAKHT"
+    ],
+    "sylHard": [
+      "WAKHT"
+    ],
+    "en": "Time",
+    "tip": "You'll see وخت inside many famous Pashto proverbs!",
+    "exPs": "څو بجې دي؟ وخت څه دی؟",
+    "exSoft": "tsō bajē dī? wakht tsə day?",
+    "exHard": "tsō bajē dī? wakht tsə day?",
+    "exEn": "What time is it?",
+    "audioWord": "audio/words/t-wakht.mp3",
+    "audioExample": "audio/examples/t-wakht.mp3"
+  },
+  {
+    "id": "pr-za",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "☝️",
+    "ps": "زه / ما",
+    "soft": "zə / mā",
+    "hard": "zə / mā",
+    "sylSoft": [
+      "ZƏ",
+      "MĀ"
+    ],
+    "sylHard": [
+      "ZƏ",
+      "MĀ"
+    ],
+    "en": "I / Me (past ergative)",
+    "tip": "Use زه in present/future, ما when doing a past-tense action on an object.",
+    "exPs": "زه دلته یم",
+    "exSoft": "zə dalta yam",
+    "exHard": "zə dalta yam",
+    "exEn": "I am here.",
+    "audioWord": "audio/words/pr-za.mp3",
+    "audioExample": "audio/examples/pr-za.mp3"
+  },
+  {
+    "id": "pr-ta",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "👉",
+    "ps": "ته / تا",
+    "soft": "tə / tā",
+    "hard": "tə / tā",
+    "sylSoft": [
+      "TƏ",
+      "TĀ"
+    ],
+    "sylHard": [
+      "TƏ",
+      "TĀ"
+    ],
+    "en": "You (singular)",
+    "tip": "Informal \"you\" for friends, kids, and siblings.",
+    "exPs": "ته څنګه یې؟",
+    "exSoft": "tə tsanga yē?",
+    "exHard": "tə tsanga yē?",
+    "exEn": "How are you?",
+    "audioWord": "audio/words/pr-ta.mp3",
+    "audioExample": "audio/examples/pr-ta.mp3"
+  },
+  {
+    "id": "pr-muzh",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "👨‍👩‍👧‍👦",
+    "ps": "موږ",
+    "soft": "mūž",
+    "hard": "mūg",
+    "sylSoft": [
+      "MŪŽ"
+    ],
+    "sylHard": [
+      "MŪG"
+    ],
+    "en": "We / Us",
+    "tip": "Classic ږ dialect marker! Soft: mūž · Hard: mūg.",
+    "exPs": "موږ پښتو زده کوو",
+    "exSoft": "mūž paṣhtō zdə kawū",
+    "exHard": "mūg pakhtō zdə kawū",
+    "exEn": "We are learning Pashto.",
+    "audioWord": "audio/words/pr-muzh.mp3",
+    "audioExample": "audio/examples/pr-muzh.mp3"
+  },
+  {
+    "id": "pr-tasu",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "🙏",
+    "ps": "تاسو",
+    "soft": "tāsū",
+    "hard": "tāsū",
+    "sylSoft": [
+      "tā",
+      "SŪ"
+    ],
+    "sylHard": [
+      "tā",
+      "SŪ"
+    ],
+    "en": "You (plural / polite)",
+    "tip": "Always use تاسو when speaking to elders or strangers!",
+    "exPs": "تاسو چېرته یاست؟",
+    "exSoft": "tāsū chērta yāst?",
+    "exHard": "tāsū chērta yāst?",
+    "exEn": "Where are you (polite)?",
+    "audioWord": "audio/words/pr-tasu.mp3",
+    "audioExample": "audio/examples/pr-tasu.mp3"
+  },
+  {
+    "id": "pr-duy",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "👥",
+    "ps": "دوی",
+    "soft": "dūy",
+    "hard": "dūy",
+    "sylSoft": [
+      "DŪY"
+    ],
+    "sylHard": [
+      "DŪY"
+    ],
+    "en": "They",
+    "tip": "Pronounced \"doo-ee\" — quick and clear!",
+    "exPs": "دوی زما ملګري دي",
+    "exSoft": "dūy zmā malgarī dī",
+    "exHard": "dūy zmā malgarī dī",
+    "exEn": "They are my friends.",
+    "audioWord": "audio/words/pr-duy.mp3",
+    "audioExample": "audio/examples/pr-duy.mp3"
+  },
+  {
+    "id": "v-khoral",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "🍽️",
+    "ps": "خوړل",
+    "soft": "khoṛal",
+    "hard": "khoṛal",
+    "sylSoft": [
+      "KHO",
+      "ṛal"
+    ],
+    "sylHard": [
+      "KHO",
+      "ṛal"
+    ],
+    "en": "To eat",
+    "tip": "Present stem: خور- (I eat = زه خورم).",
+    "exPs": "موږ ډوډۍ خورو",
+    "exSoft": "mūž ḍōḍəi khōrū",
+    "exHard": "mūg ḍōḍəi khōrū",
+    "exEn": "We eat bread/dinner.",
+    "audioWord": "audio/words/v-khoral.mp3",
+    "audioExample": "audio/examples/v-khoral.mp3"
+  },
+  {
+    "id": "v-tsakhal",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "🥤",
+    "ps": "څښل",
+    "soft": "tsəṣhal",
+    "hard": "tsəkhal",
+    "sylSoft": [
+      "TSƏ",
+      "ṣhal"
+    ],
+    "sylHard": [
+      "TSƏ",
+      "khal"
+    ],
+    "en": "To drink",
+    "tip": "Combines څ + ښ! I drink = زه څښم.",
+    "exPs": "زه چای څښم",
+    "exSoft": "zə chāy tsəṣham",
+    "exHard": "zə chāy tsəkham",
+    "exEn": "I drink tea.",
+    "audioWord": "audio/words/v-tsakhal.mp3",
+    "audioExample": "audio/examples/v-tsakhal.mp3"
+  },
+  {
+    "id": "v-tlal",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "🚶",
+    "ps": "تلل",
+    "soft": "tlal",
+    "hard": "tlal",
+    "sylSoft": [
+      "TLAL"
+    ],
+    "sylHard": [
+      "TLAL"
+    ],
+    "en": "To go",
+    "tip": "Present: زه ځم (I go). Past: زه لاړم (I went).",
+    "exPs": "زه بازار ته ځم",
+    "exSoft": "zə bāzār ta dzəm",
+    "exHard": "zə bāzār ta dzəm",
+    "exEn": "I am going to the market.",
+    "audioWord": "audio/words/v-tlal.mp3",
+    "audioExample": "audio/examples/v-tlal.mp3"
+  },
+  {
+    "id": "v-lidal",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "👀",
+    "ps": "لیدل",
+    "soft": "līdal",
+    "hard": "līdal",
+    "sylSoft": [
+      "LĪ",
+      "dal"
+    ],
+    "sylHard": [
+      "LĪ",
+      "dal"
+    ],
+    "en": "To see",
+    "tip": "Present: زه ګورم / وینم (I see/look).",
+    "exPs": "ما ته ولیده",
+    "exSoft": "mā tə wulīdē",
+    "exHard": "mā tə wulīdē",
+    "exEn": "I saw you.",
+    "audioWord": "audio/words/v-lidal.mp3",
+    "audioExample": "audio/examples/v-lidal.mp3"
+  },
+  {
+    "id": "v-awredal",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "👂",
+    "ps": "اورېدل",
+    "soft": "awrēdal",
+    "hard": "awrēdal",
+    "sylSoft": [
+      "aw-RĒ",
+      "dal"
+    ],
+    "sylHard": [
+      "aw-RĒ",
+      "dal"
+    ],
+    "en": "To hear / listen",
+    "tip": "Key word for learning Pashto by ear!",
+    "exPs": "زه پښتو اورم",
+    "exSoft": "zə paṣhtō āwram",
+    "exHard": "zə pakhtō āwram",
+    "exEn": "I hear/listen to Pashto.",
+    "audioWord": "audio/words/v-awredal.mp3",
+    "audioExample": "audio/examples/v-awredal.mp3"
+  },
+  {
+    "id": "v-wayal",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "💬",
+    "ps": "ویل",
+    "soft": "wayal",
+    "hard": "wayal",
+    "sylSoft": [
+      "WA",
+      "yal"
+    ],
+    "sylHard": [
+      "WA",
+      "yal"
+    ],
+    "en": "To say / speak",
+    "tip": "Present: زه وایم (I say).",
+    "exPs": "ته څه وایې؟",
+    "exSoft": "tə tsə wāyē?",
+    "exHard": "tə tsə wāyē?",
+    "exEn": "What are you saying?",
+    "audioWord": "audio/words/v-wayal.mp3",
+    "audioExample": "audio/examples/v-wayal.mp3"
+  },
+  {
+    "id": "v-likal",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "✍️",
+    "ps": "لیکل",
+    "soft": "līkal",
+    "hard": "līkal",
+    "sylSoft": [
+      "LĪ",
+      "kal"
+    ],
+    "sylHard": [
+      "LĪ",
+      "kal"
+    ],
+    "en": "To write",
+    "tip": "Present: زه لیکم (I write).",
+    "exPs": "زه یو لیک لیکم",
+    "exSoft": "zə yaw līk līkam",
+    "exHard": "zə yaw līk līkam",
+    "exEn": "I am writing a letter.",
+    "audioWord": "audio/words/v-likal.mp3",
+    "audioExample": "audio/examples/v-likal.mp3"
+  },
+  {
+    "id": "v-lwastal",
+    "stage": 5,
+    "cat": "Time & Verbs",
+    "emoji": "📖",
+    "ps": "لوستل",
+    "soft": "lwastal",
+    "hard": "lwastal",
+    "sylSoft": [
+      "LWAS",
+      "tal"
+    ],
+    "sylHard": [
+      "LWAS",
+      "tal"
+    ],
+    "en": "To read / study",
+    "tip": "Present: زه لولم (I read). Past: ما ولوست.",
+    "exPs": "زه کتاب لولم",
+    "exSoft": "zə kitāb lwalam",
+    "exHard": "zə kitāb lwalam",
+    "exEn": "I am reading a book.",
+    "audioWord": "audio/words/v-lwastal.mp3",
+    "audioExample": "audio/examples/v-lwastal.mp3"
+  },
+  {
+    "id": "a-wakht-dawa",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "⏳",
+    "ps": "وخت د هر غم دوا دی",
+    "soft": "wakht da har gham dawā day",
+    "hard": "wakht da har gham dawā day",
+    "sylSoft": [
+      "WAKHT",
+      "da",
+      "har",
+      "gham",
+      "da-WĀ",
+      "day"
+    ],
+    "sylHard": [
+      "WAKHT",
+      "da",
+      "har",
+      "gham",
+      "da-WĀ",
+      "day"
+    ],
+    "en": "Time is the medicine for every sorrow",
+    "tip": "Classic proverb (متل) comforting anyone going through hard days.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-wakht-dawa.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-ter-wakht",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🕰️",
+    "ps": "تېر وخت بېرته نه راځي",
+    "soft": "tēr wakht bērta na rādzī",
+    "hard": "tēr wakht bērta na rādzī",
+    "sylSoft": [
+      "TĒR",
+      "wakht",
+      "BĒR-ta",
+      "na",
+      "rā-DZĪ"
+    ],
+    "sylHard": [
+      "TĒR",
+      "wakht",
+      "BĒR-ta",
+      "na",
+      "rā-DZĪ"
+    ],
+    "en": "Passed time never comes back",
+    "tip": "A timeless reminder to treasure today and learn a little each day!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-ter-wakht.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-kar-kawalo",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🔨",
+    "ps": "کار په کولو کېږي",
+    "soft": "kār pa kawalō kēžī",
+    "hard": "kār pa kawalō kēgī",
+    "sylSoft": [
+      "KĀR",
+      "pa",
+      "ka-wa-LŌ",
+      "kē-žī"
+    ],
+    "sylHard": [
+      "KĀR",
+      "pa",
+      "ka-wa-LŌ",
+      "kē-gī"
+    ],
+    "en": "Work gets done by doing it",
+    "tip": "Action beats wishing! Great proverb for motivating practice.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-kar-kawalo.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-maharat",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🎯",
+    "ps": "د طاقت نه مهارت ښه دی",
+    "soft": "da tāqat na mahārat ṣha day",
+    "hard": "da tāqat na mahārat kha day",
+    "sylSoft": [
+      "da",
+      "tā-QAT",
+      "na",
+      "ma-hā-RAT",
+      "ṣha",
+      "day"
+    ],
+    "sylHard": [
+      "da",
+      "tā-QAT",
+      "na",
+      "ma-hā-RAT",
+      "kha",
+      "day"
+    ],
+    "en": "Skill is better than brute strength",
+    "tip": "Classic wisdom: working smart beats working only hard.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-maharat.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-izzat",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "👑",
+    "ps": "عزت کوه، عزت به دې کېږي",
+    "soft": "izzat kawa, izzat ba dē kēžī",
+    "hard": "izzat kawa, izzat ba dē kēgī",
+    "sylSoft": [
+      "iz-ZAT",
+      "ka-wa",
+      "iz-ZAT",
+      "ba",
+      "dē",
+      "kē-žī"
+    ],
+    "sylHard": [
+      "iz-ZAT",
+      "ka-wa",
+      "iz-ZAT",
+      "ba",
+      "dē",
+      "kē-gī"
+    ],
+    "en": "Give respect, and you will be respected",
+    "tip": "Deeply rooted in Pashtunwali culture and everyday manners.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-izzat.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-dost",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🫂",
+    "ps": "دوست هغه دی چې په کار راشي",
+    "soft": "dōst hagha day chē pa kār rāshī",
+    "hard": "dōst hagha day chē pa kār rāshī",
+    "sylSoft": [
+      "DŌST",
+      "ha-gha",
+      "day",
+      "chē",
+      "pa",
+      "kār",
+      "rā-shī"
+    ],
+    "sylHard": [
+      "DŌST",
+      "ha-gha",
+      "day",
+      "chē",
+      "pa",
+      "kār",
+      "rā-shī"
+    ],
+    "en": "A true friend is the one who shows up when needed",
+    "tip": "Pashto version of \"A friend in need is a friend indeed!\"",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-dost.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-oba-dang",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "💦",
+    "ps": "اوبه په ډانګ نه بېلېږي",
+    "soft": "ōbə pa ḍāng na bēlēžī",
+    "hard": "ōbə pa ḍāng na bēlēgī",
+    "sylSoft": [
+      "Ō-bə",
+      "pa",
+      "ḌĀNG",
+      "na",
+      "bē-lē-žī"
+    ],
+    "sylHard": [
+      "Ō-bə",
+      "pa",
+      "ḌĀNG",
+      "na",
+      "bē-lē-gī"
+    ],
+    "en": "Water cannot be separated with a stick",
+    "tip": "Spoken about family and deep friendships — strong bonds can't be split!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-oba-dang.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-khole",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🗣️",
+    "ps": "څومره چې خولې، هومره خبرې",
+    "soft": "tsōmra chē khōlē, hōmra khabarē",
+    "hard": "tsōmra chē khōlē, hōmra khabarē",
+    "sylSoft": [
+      "TSŌM-ra",
+      "chē",
+      "khō-lē",
+      "HŌM-ra",
+      "kha-BA-rē"
+    ],
+    "sylHard": [
+      "TSŌM-ra",
+      "chē",
+      "khō-lē",
+      "HŌM-ra",
+      "kha-BA-rē"
+    ],
+    "en": "As many mouths, so many opinions",
+    "tip": "Super witty everyday proverb when everyone has a different view!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-khole.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-kor-gata",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🏡",
+    "ps": "د کور ګټه تر لاهور ګټې ښه ده",
+    "soft": "da kōr gaṭa tar Lāhōr gaṭē ṣha da",
+    "hard": "da kōr gaṭa tar Lāhōr gaṭē kha da",
+    "sylSoft": [
+      "da",
+      "KŌR",
+      "ga-ṭa",
+      "tar",
+      "Lā-HŌR",
+      "ga-ṭē",
+      "ṣha",
+      "da"
+    ],
+    "sylHard": [
+      "da",
+      "KŌR",
+      "ga-ṭa",
+      "tar",
+      "Lā-HŌR",
+      "ga-ṭē",
+      "kha",
+      "da"
+    ],
+    "en": "Peaceful earnings at home beat distant riches",
+    "tip": "Beloved proverb reminding us of the value of home and family.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-kor-gata.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-mor-dua",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🌷",
+    "ps": "د مور دعا تر ټولو لوی نعمت دی",
+    "soft": "da mōr duā tar ṭōlō lōy ni'mat day",
+    "hard": "da mōr duā tar ṭōlō lōy ni'mat day",
+    "sylSoft": [
+      "da",
+      "MŌR",
+      "du-Ā",
+      "tar",
+      "ṭō-lō",
+      "lōy",
+      "ni-mat",
+      "day"
+    ],
+    "sylHard": [
+      "da",
+      "MŌR",
+      "du-Ā",
+      "tar",
+      "ṭō-lō",
+      "lōy",
+      "ni-mat",
+      "day"
+    ],
+    "en": "A mother's prayer is the greatest blessing",
+    "tip": "One of the most loved sayings shared online by Pashto speakers!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-mor-dua.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-sweet-tongue",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🍯",
+    "ps": "خوږه ژبه مار له سوري راوباسي",
+    "soft": "khōža žaba mār lə sūrī rāwubāsī",
+    "hard": "khōga žaba mār lə sūrī rāwubāsī",
+    "sylSoft": [
+      "KHŌ-ža",
+      "ža-ba",
+      "MĀR",
+      "lə",
+      "sū-rī",
+      "rā-wu-bā-sī"
+    ],
+    "sylHard": [
+      "KHŌ-ga",
+      "ža-ba",
+      "MĀR",
+      "lə",
+      "sū-rī",
+      "rā-wu-bā-sī"
+    ],
+    "en": "A sweet tongue draws even a snake from its hole",
+    "tip": "Kindness and gentle speech open doors that force never could!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-sweet-tongue.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "a-khairat",
+    "stage": 6,
+    "cat": "Proverbs & Fluency",
+    "emoji": "🤲",
+    "ps": "خیرات له کور څخه پیل کېږي",
+    "soft": "khayrāt lə kōr tsəkha payl kēžī",
+    "hard": "khayrāt lə kōr tsəkha payl kēgī",
+    "sylSoft": [
+      "khay-RĀT",
+      "lə",
+      "KŌR",
+      "tsə-kha",
+      "payl",
+      "kē-žī"
+    ],
+    "sylHard": [
+      "khay-RĀT",
+      "lə",
+      "KŌR",
+      "tsə-kha",
+      "payl",
+      "kē-gī"
+    ],
+    "en": "Charity begins at home",
+    "tip": "Take care of your family and loved ones first.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/a-khairat.mp3",
+    "audioExample": null
   }
 ]

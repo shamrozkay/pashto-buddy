@@ -1,0 +1,255 @@
+[
+  {
+    "id": "gram-gender",
+    "order": 1,
+    "icon": "🎭",
+    "level": "Beginner",
+    "title": "Nouns, Gender & Plurals",
+    "psTag": "نومونه او جنس",
+    "summary": "Every Pashto noun is masculine or feminine — and the last letter usually gives you a big clue!",
+    "rules": [
+      "Masculine nouns often end in a consonant (کور kōr = house), -ای/-ی (-ay: سپی spay = dog), or -ه (-ə).",
+      "Feminine nouns often end in -ه (-a: مڼه maṇa = apple), -ې (-ē), or the special tail letter -ۍ (-əi: ډوډۍ ḍōḍəi = bread).",
+      "Adjectives come BEFORE the noun and match its gender: سور ګل (red flower, masc.) vs. سره مڼه (red apple, fem.).",
+      "Common plural ending for masculine nouns is -ونه (-ūna): کور → کورونه (houses), کتاب → کتابونه (books)."
+    ],
+    "table": {
+      "headers": ["Pattern", "Singular", "Plural / Fem.", "Meaning"],
+      "rows": [
+        ["Consonant (masc.)", "کتاب (kitāb)", "کتابونه (kitābūna)", "book → books"],
+        ["-ی (-ay, masc.)", "سپی (spay)", "سپي (spī)", "dog → dogs"],
+        ["-ه (-a, fem.)", "مڼه (maṇa)", "مڼې (maṇē)", "apple → apples"],
+        ["-ۍ (-əi, fem.)", "ډوډۍ (ḍōḍəi)", "ډوډۍ (ḍōḍəi)", "bread (same shape!)"]
+      ]
+    },
+    "examples": [
+      { "id": "gr-g1", "ps": "لوی کور", "soft": "lōy kōr", "hard": "lōy kōr", "en": "A big house (masc.)", "note": "لوی stays masculine", "audio": "audio/grammar/gr-g1.mp3" },
+      { "id": "gr-g2", "ps": "لویه مڼه", "soft": "lōya maṇa", "hard": "lōya maṇa", "en": "A big apple (fem.)", "note": "لوی adds -ه → لویه", "audio": "audio/grammar/gr-g2.mp3" },
+      { "id": "gr-g3", "ps": "زما کتابونه", "soft": "zmā kitābūna", "hard": "zmā kitābūna", "en": "My books (plural)", "note": "-ونه marks plural", "audio": "audio/grammar/gr-g3.mp3" }
+    ],
+    "quiz": {
+      "prompt": "Which phrase correctly says \"a white apple\" (مڼه is feminine)?",
+      "options": ["سپین مڼه", "سپینه مڼه", "سپینې کور"],
+      "answerIndex": 1,
+      "explain": "Because مڼه (apple) is feminine, سپین (white) adds -ه to become سپینه!"
+    }
+  },
+  {
+    "id": "gram-pronouns",
+    "order": 2,
+    "icon": "👥",
+    "level": "Beginner",
+    "title": "Pronouns & Possessives",
+    "psTag": "ضمیرونه",
+    "summary": "Learn who is speaking (I, you, we, they) and how to say \"my\", \"your\", and \"our\".",
+    "rules": [
+      "Subject pronouns are short and easy: زه (I), ته (you sg.), موږ (we), تاسو (you pl./polite), دوی (they).",
+      "In the present tense use زه (I) and ته (you); in past-tense transitive sentences they flip to ما and تا!",
+      "Possessives go BEFORE the noun: زما کتاب (my book), ستا کور (your house), زموږ ژبه (our language).",
+      "Use تاسو (tāsū) with elders, teachers, or groups to show warm Pashtun respect."
+    ],
+    "table": {
+      "headers": ["English", "Direct (Pres.)", "Oblique (Past)", "Possessive"],
+      "rows": [
+        ["I", "زه (zə)", "ما (mā)", "زما (zmā) — my"],
+        ["You (sg.)", "ته (tə)", "تا (tā)", "ستا (stā) — your"],
+        ["He / It (m.)", "دی / هغه", "ده / هغه", "د هغه — his"],
+        ["She / It (f.)", "دا / هغه", "دې / هغې", "د هغې — her"],
+        ["We", "موږ (mūž/mūg)", "موږ (mūž/mūg)", "زموږ — our"],
+        ["You (pl./polite)", "تاسو (tāsū)", "تاسو (tāsū)", "ستاسو — your"],
+        ["They", "دوی (dūy)", "دوی (dūy)", "د دوی — their"]
+      ]
+    },
+    "examples": [
+      { "id": "gr-p1", "ps": "دا زما کور دی", "soft": "dā zmā kōr day", "hard": "dā zmā kōr day", "en": "This is my house", "note": "زما = my", "audio": "audio/grammar/gr-p1.mp3" },
+      { "id": "gr-p2", "ps": "ستا نوم څه دی؟", "soft": "stā nūm tsə day?", "hard": "stā nūm tsə day?", "en": "What is your name?", "note": "ستا = your (casual)", "audio": "audio/grammar/gr-p2.mp3" },
+      { "id": "gr-p3", "ps": "زموږ ژبه خوږه ده", "soft": "zmūž žaba khōža da", "hard": "zmūg žaba khōga da", "en": "Our language is sweet", "note": "ژبه (fem.) → ده", "audio": "audio/grammar/gr-p3.mp3" }
+    ],
+    "quiz": {
+      "prompt": "How do you say \"our house\" in Pashto?",
+      "options": ["زما کور", "زموږ کور", "ستا کور"],
+      "answerIndex": 1,
+      "explain": "زموږ (zmūž / zmūg) means \"our\", so زموږ کور = our house."
+    }
+  },
+  {
+    "id": "gram-present",
+    "order": 3,
+    "icon": "⚡",
+    "level": "Beginner",
+    "title": "Present Tense & \"To Be\"",
+    "psTag": "اوسمهاله فعل",
+    "summary": "The endings -م, -ې, -ي, -و, -ئ stay almost the same for every verb in Pashto!",
+    "rules": [
+      "The magic verb endings: I = -م (-am/-əm), you sg. = -ې (-ē), he/she/they = -ي (-ī), we = -و (-ū), you pl./polite = -ئ (-əi).",
+      "For \"to be\" (am/is/are): زه یم (I am), ته یې (you are), دی/ده (he/she is), موږ یو (we are), تاسو یاست (you are polite), دوی دي (they are).",
+      "Notice the \"to be\" verb goes right at the END of the sentence."
+    ],
+    "table": {
+      "headers": ["Subject", "\"To Be\" (یم...)", "Eat (خوړل)", "Drink (څښل)"],
+      "rows": [
+        ["زه (I)", "یم (yam)", "خورم (khōram)", "څښم (tsəṣham/tsəkham)"],
+        ["ته (You sg.)", "یې (yē)", "خورې (khōrē)", "څښې (tsəṣhē/tsəkhē)"],
+        ["دی / هغه (He/She)", "دی / ده (day/da)", "خوري (khōrī)", "څښي (tsəṣhī/tsəkhī)"],
+        ["موږ (We)", "یو (yū)", "خورو (khōrū)", "څښو (tsəṣhū/tsəkhū)"],
+        ["تاسو (You pl.)", "یاست (yāst)", "خورئ (khōrəi)", "څښئ (tsəṣhəi/tsəkhəi)"],
+        ["دوی (They)", "دي (dī)", "خوري (khōrī)", "څښي (tsəṣhī/tsəkhī)"]
+      ]
+    },
+    "examples": [
+      { "id": "gr-v1", "ps": "زه ډوډۍ خورم", "soft": "zə ḍōḍəi khōram", "hard": "zə ḍōḍəi khōram", "en": "I eat bread", "note": "-م ending matches زه", "audio": "audio/grammar/gr-v1.mp3" },
+      { "id": "gr-v2", "ps": "موږ شنه چای څښو", "soft": "mūž shna chāy tsəṣhū", "hard": "mūg shna chāy tsəkhū", "en": "We drink green tea", "note": "-و ending matches موږ", "audio": "audio/grammar/gr-v2.mp3" },
+      { "id": "gr-v3", "ps": "تاسو ډېر ښه یاست", "soft": "tāsū ḍēr ṣha yāst", "hard": "tāsū ḍēr kha yāst", "en": "You (polite) are very good", "note": "یاست is polite plural", "audio": "audio/grammar/gr-v3.mp3" }
+    ],
+    "quiz": {
+      "prompt": "Pick the correct verb ending for \"موږ اوبه ___\" (We drink water).",
+      "options": ["څښم", "څښو", "څښې"],
+      "answerIndex": 1,
+      "explain": "موږ (we) always pairs with the -و (-ū) verb ending: څښو!"
+    }
+  },
+  {
+    "id": "gram-sov-questions",
+    "order": 4,
+    "icon": "❓",
+    "level": "Beginner",
+    "title": "SOV Word Order & Questions",
+    "psTag": "د جملې ترتیب او پوښتنې",
+    "summary": "Pashto saves the action verb for the very end — and question words pop right in front of it.",
+    "rules": [
+      "Golden word order: Subject + Object + Verb (زه کتاب لولم = I book read).",
+      "Yes/no questions keep the exact same order — just raise your voice or optionally start with آیا (āyā).",
+      "Question words start with څ or ک: څوک (who), څه (what), چېرته (where), کله (when), ولې (why), څنګه (how), څو (how many/much)."
+    ],
+    "table": {
+      "headers": ["Pashto", "Soft / Hard", "English"],
+      "rows": [
+        ["څوک", "tsōk", "Who?"],
+        ["څه", "tsə", "What?"],
+        ["چېرته", "chērta", "Where?"],
+        ["کله", "kala", "When?"],
+        ["ولې", "walē", "Why?"],
+        ["څنګه", "tsanga", "How?"],
+        ["څو / څومره", "tsō / tsōmra", "How many / How much?"]
+      ]
+    },
+    "examples": [
+      { "id": "gr-q1", "ps": "ته چېرته ځې؟", "soft": "tə chērta dzē?", "hard": "tə chērta dzē?", "en": "Where are you going?", "note": "چېرته = where", "audio": "audio/grammar/gr-q1.mp3" },
+      { "id": "gr-q2", "ps": "دا کتاب کله لولې؟", "soft": "dā kitāb kala lwalē?", "hard": "dā kitāb kala lwalē?", "en": "When are you reading this book?", "note": "کله = when", "audio": "audio/grammar/gr-q2.mp3" },
+      { "id": "gr-q3", "ps": "ولې ناوخته راغلې؟", "soft": "walē nāwakhta rāghlē?", "hard": "walē nāwakhta rāghlē?", "en": "Why did you come late?", "note": "ولې = why", "audio": "audio/grammar/gr-q3.mp3" }
+    ],
+    "quiz": {
+      "prompt": "Which question word means \"Where\"?",
+      "options": ["کله", "چېرته", "څوک"],
+      "answerIndex": 1,
+      "explain": "چېرته (chērta) = Where, کله (kala) = When, څوک (tsōk) = Who."
+    }
+  },
+  {
+    "id": "gram-ergative",
+    "order": 5,
+    "icon": "🧠",
+    "level": "Intermediate",
+    "title": "Past Tense & Split Ergativity",
+    "psTag": "تېرمهال",
+    "summary": "Pashto's coolest superpower: in the past tense with an object, the verb matches the THING, not the person!",
+    "rules": [
+      "Intransitive verbs (go, come, sleep — no object) act normal: زه راغلم (I came).",
+      "Transitive verbs (eat, drink, read, see — WITH an object) switch the subject to Oblique: زه → ما (by me), ته → تا (by you).",
+      "Then the past verb agrees with the OBJECT's gender & number!",
+      "Many perfective past verbs add the prefix و- (wu-/wə-): لوستل → ولوست (read)."
+    ],
+    "table": {
+      "headers": ["Object Gender", "Past Sentence", "Transliteration", "Verb Agrees With"],
+      "rows": [
+        ["Masc. sg.", "ما کتاب ولوست", "mā kitāb wulwast", "کتاب (masc. sg.)"],
+        ["Fem. sg.", "ما مڼه وخوړه", "mā maṇa wəkhoṛa", "مڼه (-a fem. sg.)"],
+        ["Fem. pl.", "ما اوبه وڅښلې", "mā ōbə wutsəṣhlē / wutsəkhlē", "اوبه (pl. -ē)"],
+        ["Intransitive", "زه کور ته لاړم", "zə kōr ta lāṛam", "زه (stays direct!)"]
+      ]
+    },
+    "examples": [
+      { "id": "gr-e1", "ps": "ما مڼه وخوړه", "soft": "mā maṇa wəkhoṛa", "hard": "mā maṇa wəkhoṛa", "en": "I ate an apple", "note": "Literally: by-me apple was-eaten", "audio": "audio/grammar/gr-e1.mp3" },
+      { "id": "gr-e2", "ps": "ما کتاب ولوست", "soft": "mā kitāb wulwast", "hard": "mā kitāb wulwast", "en": "I read a book", "note": "کتاب is masculine", "audio": "audio/grammar/gr-e2.mp3" },
+      { "id": "gr-e3", "ps": "زه پرون کور ته لاړم", "soft": "zə parūn kōr ta lāṛam", "hard": "zə parūn kōr ta lāṛam", "en": "I went home yesterday", "note": "Intransitive → keeps زه!", "audio": "audio/grammar/gr-e3.mp3" }
+    ],
+    "quiz": {
+      "prompt": "In \"I read a book\" (past tense), which pronoun starts the sentence?",
+      "options": ["زه", "ما", "زما"],
+      "answerIndex": 1,
+      "explain": "Because reading a book has an object in past tense, زه flips to oblique ما (mā)!"
+    }
+  },
+  {
+    "id": "gram-future-neg",
+    "order": 6,
+    "icon": "🔮",
+    "level": "Intermediate",
+    "title": "Future به, Negation & Commands",
+    "psTag": "راتلونکی او نفي",
+    "summary": "One tiny word — به (ba) — unlocks the future tense. Two tiny words — نه and مه — say \"not\" and \"don't\"!",
+    "rules": [
+      "Future tense: just place به (ba = will) after the subject (usually 2nd position in the sentence): زه به سبا راشم (I will come tomorrow).",
+      "Negation: put نه (na = not) directly before the verb: زه نه پوهېږم (I don't understand).",
+      "Negative commands (\"don't!\"): use مه (ma) instead of نه: ستړی مه شې! (May you not be tired!).",
+      "Polite commands end in -ئ (-əi): راځه (come, friend) → راځئ (come, everyone/elder!)."
+    ],
+    "table": {
+      "headers": ["Meaning", "Marker", "Example", "Translation"],
+      "rows": [
+        ["Will (Future)", "به (ba)", "زه به پښتو زده کړم", "I will learn Pashto"],
+        ["Not (Present/Past)", "نه (na)", "زه نه پوهېږم", "I don't understand"],
+        ["Don't / May not", "مه (ma)", "اندېښنه مه کوه", "Don't worry"],
+        ["Polite command", "-ئ (-əi)", "مهرباني، کښېنئ", "Please have a seat"]
+      ]
+    },
+    "examples": [
+      { "id": "gr-f1", "ps": "زه به سبا راشم", "soft": "zə ba sabā rāsham", "hard": "zə ba sabā rāsham", "en": "I will come tomorrow", "note": "به triggers future", "audio": "audio/grammar/gr-f1.mp3" },
+      { "id": "gr-f2", "ps": "زه نه پوهېږم", "soft": "zə na pōhēžəm", "hard": "zə na pōhēgəm", "en": "I don't understand", "note": "نه before verb", "audio": "audio/grammar/gr-f2.mp3" },
+      { "id": "gr-f3", "ps": "اندېښنه مه کوه", "soft": "andēṣhna ma kawa", "hard": "andēkhna ma kawa", "en": "Don't worry", "note": "مه for commands", "audio": "audio/grammar/gr-f3.mp3" }
+    ],
+    "quiz": {
+      "prompt": "Which particle turns a sentence into the FUTURE tense?",
+      "options": ["نه (na)", "به (ba)", "مه (ma)"],
+      "answerIndex": 1,
+      "explain": "به (ba) is the future particle: زه به راشم = I will come!"
+    }
+  },
+  {
+    "id": "gram-postpositions",
+    "order": 7,
+    "icon": "🥪",
+    "level": "Advanced",
+    "title": "Sandwich Words (Pre/Postpositions)",
+    "psTag": "ادوات او اړیکې",
+    "summary": "Pashto wraps little helper words around the noun like a sandwich: \"in [house] inside\"!",
+    "rules": [
+      "English says \"in the house\". Pashto wraps it: په کور کې (pa kōr kē — literally \"at house inside\").",
+      "\"With\" wraps too: له ملګري سره (lə malgarī sara — literally \"from friend with\").",
+      "\"For\" wraps with د ... لپاره: د مور لپاره (da mōr lapāra — for Mama).",
+      "\"From\" uses له ... څخه or د ... نه: له کندهار څخه (from Kandahar)."
+    ],
+    "table": {
+      "headers": ["Meaning", "Wrapper Pattern", "Example", "Translation"],
+      "rows": [
+        ["In / Inside", "په ___ کې", "په کور کې", "inside the house"],
+        ["With", "له ___ سره", "له ما سره", "with me"],
+        ["For", "د ___ لپاره", "د تا لپاره", "for you"],
+        ["From", "له ___ څخه", "له کابل څخه", "from Kabul"],
+        ["On / On top", "په ___ باندې", "په مېز باندې", "on the table"],
+        ["To / Toward", "___ ته", "کور ته", "to home"]
+      ]
+    },
+    "examples": [
+      { "id": "gr-s1", "ps": "زما کتاب په کور کې دی", "soft": "zmā kitāb pa kōr kē day", "hard": "zmā kitāb pa kōr kē day", "en": "My book is inside the house", "note": "په ... کې = in", "audio": "audio/grammar/gr-s1.mp3" },
+      { "id": "gr-s2", "ps": "له ما سره راځه", "soft": "lə mā sara rādzə", "hard": "lə mā sara rādzə", "en": "Come with me", "note": "له ... سره = with", "audio": "audio/grammar/gr-s2.mp3" },
+      { "id": "gr-s3", "ps": "دا د تا لپاره دی", "soft": "dā da tā lapāra day", "hard": "dā da tā lapāra day", "en": "This is for you", "note": "د ... لپاره = for", "audio": "audio/grammar/gr-s3.mp3" }
+    ],
+    "quiz": {
+      "prompt": "How do you wrap \"school\" (ښوونځی) to say \"in school\"?",
+      "options": ["له ښوونځي سره", "په ښوونځي کې", "د ښوونځي لپاره"],
+      "answerIndex": 1,
+      "explain": "په ... کې (pa ... kē) means \"in / inside\"!"
+    }
+  }
+]

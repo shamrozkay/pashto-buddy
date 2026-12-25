@@ -25,7 +25,7 @@
   {
     "id": 2,
     "badge": "🧸 Stage 2 · Age 3",
-    "title": "My World: Family, Animals, Food, Colors & Numbers",
+    "title": "My World: Family, Nature, Food, Colors & Numbers",
     "desc": "Point at everything around you and name it in Pashto — count 1 to 10 and paint with colors!",
     "wordIds": [
       "w-wror",
@@ -58,14 +58,29 @@
       "w-zarghun",
       "w-zhir",
       "w-spin",
-      "w-tor"
+      "w-tor",
+      "w-lmar",
+      "w-spogmai",
+      "w-stori",
+      "w-baran",
+      "w-garm",
+      "w-sor",
+      "w-khush",
+      "w-stary",
+      "w-kor",
+      "w-kitab",
+      "w-school",
+      "w-malgaray",
+      "w-meena",
+      "w-sola",
+      "w-lara"
     ],
     "chatTrigger": "Teach me Stage 2"
   },
   {
     "id": 3,
     "badge": "🗣️ Stage 3 · Age 4–5",
-    "title": "Little Sentences & Polite Talk",
+    "title": "Everyday Spoken Phrases & Hospitality",
     "desc": "Put 2–4 words together to greet warmly, ask \"What is this?\", share your name, and say please!",
     "wordIds": [
       "p-stary",
@@ -76,7 +91,23 @@
       "p-bakhana",
       "p-da-tse",
       "p-learn",
-      "p-not-understand"
+      "p-not-understand",
+      "p-sahar",
+      "p-wradz",
+      "p-makham",
+      "p-shpa",
+      "p-raghlay",
+      "p-khoday",
+      "p-jor-rogh",
+      "p-har-kala",
+      "p-lido",
+      "p-slowly",
+      "p-repeat",
+      "p-from",
+      "p-speak-ps",
+      "p-khwand",
+      "p-marasta",
+      "p-kushal"
     ],
     "chatTrigger": "Teach me Stage 3"
   },
@@ -92,21 +123,38 @@
   {
     "id": 5,
     "badge": "💬 Stage 5 · Explorer",
-    "title": "Real Conversations & Simple Grammar",
+    "title": "Daily Verbs, Time, Pronouns & Conversations",
     "desc": "Unlock SOV sentence order, present vs past ergative (\"by me, the apple was eaten!\"), and future به (ba).",
     "wordIds": [
       "g-drink",
       "g-ergative",
       "g-future",
       "g-market",
-      "g-where"
+      "g-where",
+      "t-nan",
+      "t-saba",
+      "t-parun",
+      "t-wakht",
+      "pr-za",
+      "pr-ta",
+      "pr-muzh",
+      "pr-tasu",
+      "pr-duy",
+      "v-khoral",
+      "v-tsakhal",
+      "v-tlal",
+      "v-lidal",
+      "v-awredal",
+      "v-wayal",
+      "v-likal",
+      "v-lwastal"
     ],
     "chatTrigger": "Explain past tense simply"
   },
   {
     "id": 6,
     "badge": "📜 Stage 6 · Fluent & Poetic",
-    "title": "Proverbs, Connectors & Tappa Spirit",
+    "title": "Famous Proverbs (متلونه) & Connectors",
     "desc": "Sound wise and natural with traditional Pashto proverbs (متلونه) and elegant linking phrases.",
     "wordIds": [
       "a-sabr",
@@ -114,7 +162,19 @@
       "a-clap",
       "a-lang",
       "a-even-though",
-      "a-therefore"
+      "a-therefore",
+      "a-wakht-dawa",
+      "a-ter-wakht",
+      "a-kar-kawalo",
+      "a-maharat",
+      "a-izzat",
+      "a-dost",
+      "a-oba-dang",
+      "a-khole",
+      "a-kor-gata",
+      "a-mor-dua",
+      "a-sweet-tongue",
+      "a-khairat"
     ],
     "chatTrigger": "Tell me a Pashto proverb"
   }
