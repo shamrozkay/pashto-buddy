@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pashto-buddy-v2';
+const CACHE_NAME = 'pashto-buddy-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const CORE_ASSETS = [
   './data/vocab.json',
   './data/stages.json',
   './data/sentences.json',
-  './data/grammar.json'
+  './data/grammar.json',
+  './data/dialogues.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -38,7 +39,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== location.origin) return;
 
   // Audio & data files: cache-first for instant zero-delay offline playback!
-  if (url.pathname.includes('/audio/') || url.pathname.includes('/assets/') || url.pathname.includes('/data/')) {
+  if (url.pathname.includes('/audio/') || url.pathname.includes('/audio_male/') || url.pathname.includes('/assets/') || url.pathname.includes('/data/')) {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;

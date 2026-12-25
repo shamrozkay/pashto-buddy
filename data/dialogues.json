@@ -1,0 +1,146 @@
+[
+  {
+    "id": "dlg-elders",
+    "order": 1,
+    "icon": "🙏",
+    "level": "Beginner",
+    "title": "Meeting Elders & Warm Greetings",
+    "psTitle": "د مشرانو سره روغبړ",
+    "setting": "Greeting an elder neighbor warmly outside your home.",
+    "tip": "With elders, always use polite تاسو (tāsū) and یاست (yāst), and reply هر کله راشئ (come anytime!) to thank-yous.",
+    "lines": [
+      { "id": "d1-1", "speaker": "Ahmad", "voice": "male", "ps": "سلام علیکم کاکا! ستړی مه شئ!", "soft": "salām alaykum kākā! stəṛay ma shəi!", "hard": "salām alaykum kākā! stəṛay ma shəi!", "en": "Peace be upon you, Uncle! May you not be tired!", "audio": "audio/dialogues/d1-1.mp3" },
+      { "id": "d1-2", "speaker": "Grandmother", "voice": "female", "ps": "وعلیکم سلام زویه! په خیر راغلې!", "soft": "wa alaykum salām zōya! pa khayr rāghlē!", "hard": "wa alaykum salām zōya! pa khayr rāghlē!", "en": "And upon you peace, son! Welcome!", "audio": "audio/dialogues/d1-2.mp3" },
+      { "id": "d1-3", "speaker": "Ahmad", "voice": "male", "ps": "تاسو څنګه یاست؟ روغ صحت لرئ؟", "soft": "tāsū tsanga yāst? rōgh siḥat larəi?", "hard": "tāsū tsanga yāst? rōgh siḥat larəi?", "en": "How are you? Are you in good health?", "audio": "audio/dialogues/d1-3.mp3" },
+      { "id": "d1-4", "speaker": "Grandmother", "voice": "female", "ps": "شکر دی، زه ښه یم. ستاسو کور څنګه دی؟", "soft": "shukr day, zə ṣha yam. stāsū kōr tsanga day?", "hard": "shukr day, zə kha yam. stāsū kōr tsanga day?", "en": "Thank God, I am well. How is your family?", "audio": "audio/dialogues/d1-4.mp3" },
+      { "id": "d1-5", "speaker": "Ahmad", "voice": "male", "ps": "ټول ښه دي، مننه! د خدای په امان.", "soft": "ṭōl ṣha dī, manana! da khudāy pa amān.", "hard": "ṭōl kha dī, manana! da khudāy pa amān.", "en": "Everyone is well, thank you! Goodbye.", "audio": "audio/dialogues/d1-5.mp3" },
+      { "id": "d1-6", "speaker": "Grandmother", "voice": "female", "ps": "هر کله راشئ! جوړ او روغ اوسې.", "soft": "har kala rāshəi! jōṛ aw rōgh ōsē.", "hard": "har kala rāshəi! jōṛ aw rōgh ōsē.", "en": "Come anytime! Stay well and healthy.", "audio": "audio/dialogues/d1-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "Why does Ahmad say تاسو څنګه یاست instead of ته څنګه یې?",
+      "options": ["He is talking to a cat", "To show respect to an elder", "To make it past tense"],
+      "answerIndex": 1,
+      "explain": "تاسو (tāsū) and یاست (yāst) are the respectful/polite forms used for elders and groups!"
+    }
+  },
+  {
+    "id": "dlg-bazaar",
+    "order": 2,
+    "icon": "🛍️",
+    "level": "Beginner",
+    "title": "At the Bazaar",
+    "psTitle": "په بازار کې",
+    "setting": "Buying sweet apples and fresh bread at a sunny market stall.",
+    "tip": "Say په څو دی (pa tsō day?) for masculine/singular items and په څو دي (dī?) for plural items like apples (مڼې)!",
+    "lines": [
+      { "id": "d2-1", "speaker": "Customer", "voice": "female", "ps": "سلام وروره! دا مڼې په څو دي؟", "soft": "salām wrōra! dā maṇē pa tsō dī?", "hard": "salām wrōra! dā maṇē pa tsō dī?", "en": "Hello brother! How much are these apples?", "audio": "audio/dialogues/d2-1.mp3" },
+      { "id": "d2-2", "speaker": "Shopkeeper", "voice": "male", "ps": "سلام خورې! یوه کیلو په سل افغانۍ ده.", "soft": "salām khōrē! yawa kīlō pa sal afghānəi da.", "hard": "salām khōrē! yawa kīlō pa sal afghānəi da.", "en": "Hello sister! One kilo is one hundred afghanis.", "audio": "audio/dialogues/d2-2.mp3" },
+      { "id": "d2-3", "speaker": "Customer", "voice": "female", "ps": "آیا دا مڼې خوږې دي؟", "soft": "āyā dā maṇē khōžē dī?", "hard": "āyā dā maṇē khōgē dī?", "en": "Are these apples sweet?", "audio": "audio/dialogues/d2-3.mp3" },
+      { "id": "d2-4", "speaker": "Shopkeeper", "voice": "male", "ps": "هو، ډېرې تازه او خوږې دي!", "soft": "hō, ḍērē tāza aw khōžē dī!", "hard": "hō, ḍērē tāza aw khōgē dī!", "en": "Yes, they are very fresh and sweet!", "audio": "audio/dialogues/d2-4.mp3" },
+      { "id": "d2-5", "speaker": "Customer", "voice": "female", "ps": "ښه ده، مهرباني دوه کیلو راکړه.", "soft": "ṣha da, mihrabānī dwa kīlō rākṛa.", "hard": "kha da, mihrabānī dwa kīlō rākṛa.", "en": "Okay, please give me two kilos.", "audio": "audio/dialogues/d2-5.mp3" },
+      { "id": "d2-6", "speaker": "Shopkeeper", "voice": "male", "ps": "په سترګو! دا واخلئ. ډېره مننه!", "soft": "pa stargō! dā wākhləi. ḍēra manana!", "hard": "pa stargō! dā wākhləi. ḍēra manana!", "en": "With pleasure (lit. upon my eyes)! Here you go. Thank you very much!", "audio": "audio/dialogues/d2-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "What does په سترګو (pa stargō) mean in the market reply?",
+      "options": ["Go away", "With pleasure / Gladly!", "I have no apples"],
+      "answerIndex": 1,
+      "explain": "Literally \"upon my eyes!\" — one of the warmest polite ways to say \"gladly / of course!\""
+    }
+  },
+  {
+    "id": "dlg-chaikhana",
+    "order": 3,
+    "icon": "🍵",
+    "level": "Beginner",
+    "title": "At the Chaikhana (Tea House)",
+    "psTitle": "په چایخانه کې",
+    "setting": "Ordering warm green tea, rice, and bread with a friend.",
+    "tip": "Pashto famously calls green tea شنه چای (shna chāy — using شین, sky-blue/green!).",
+    "lines": [
+      { "id": "d3-1", "speaker": "Host", "voice": "male", "ps": "په خیر راغلئ! مهرباني، دلته کښېنئ.", "soft": "pa khayr rāghləi! mihrabānī, dalta kṣhēnəi.", "hard": "pa khayr rāghləi! mihrabānī, dalta kēnəi.", "en": "Welcome! Please sit right here.", "audio": "audio/dialogues/d3-1.mp3" },
+      { "id": "d3-2", "speaker": "Guest", "voice": "female", "ps": "مننه! یوه پیاله شنه چای غواړم.", "soft": "manana! yawa pyāla shna chāy ghwāṛam.", "hard": "manana! yawa pyāla shna chāy ghwāṛam.", "en": "Thank you! I would like one cup of green tea.", "audio": "audio/dialogues/d3-2.mp3" },
+      { "id": "d3-3", "speaker": "Host", "voice": "male", "ps": "بل څه شی غواړئ؟ وریژې او ډوډۍ شته.", "soft": "bal tsə shay ghwāṛəi? wrīžē aw ḍōḍəi shta.", "hard": "bal tsə shay ghwāṛəi? wrīžē aw ḍōḍəi shta.", "en": "What else would you like? We have rice and bread.", "audio": "audio/dialogues/d3-3.mp3" },
+      { "id": "d3-4", "speaker": "Guest", "voice": "female", "ps": "هو، لږ وریژې او ګرمه ډوډۍ هم راوړئ.", "soft": "hō, ləž wrīžē aw garma ḍōḍəi ham rāwṛəi.", "hard": "hō, ləg wrīžē aw garma ḍōḍəi ham rāwṛəi.", "en": "Yes, please also bring some rice and warm bread.", "audio": "audio/dialogues/d3-4.mp3" },
+      { "id": "d3-5", "speaker": "Host", "voice": "male", "ps": "نوش جان! که نور څه غواړئ، راته ووایاست.", "soft": "nōsh-e jān! ka nūr tsə ghwāṛəi, rāta wuwāyāst.", "hard": "nōsh-e jān! ka nūr tsə ghwāṛəi, rāta wuwāyāst.", "en": "Enjoy your meal! If you want anything else, tell me.", "audio": "audio/dialogues/d3-5.mp3" },
+      { "id": "d3-6", "speaker": "Guest", "voice": "female", "ps": "واه، ډوډۍ ډېره خوندوره ده! مننه.", "soft": "wāh, ḍōḍəi ḍēra khwandawara da! manana.", "hard": "wāh, ḍōḍəi ḍēra khwandawara da! manana.", "en": "Wow, the meal is very delicious! Thank you.", "audio": "audio/dialogues/d3-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "How do you ask for \"one cup of green tea\"?",
+      "options": ["یوه پیاله شنه چای غواړم", "یو کتاب غواړم", "اوبه سړې دي"],
+      "answerIndex": 0,
+      "explain": "یوه پیاله (one cup) + شنه چای (green tea) + غواړم (I want)!"
+    }
+  },
+  {
+    "id": "dlg-new-friend",
+    "order": 4,
+    "icon": "🤝",
+    "level": "Intermediate",
+    "title": "Meeting a New Friend",
+    "psTitle": "د نوي ملګري سره پېژندګلوي",
+    "setting": "Introducing yourself, sharing where you're from, and practicing Pashto.",
+    "tip": "When someone hears you learning Pashto (زه پښتو زده کوم), they will almost always praise you warmly!",
+    "lines": [
+      { "id": "d4-1", "speaker": "Laila", "voice": "female", "ps": "سلام! زما نوم لیلا دی. ستا نوم څه دی؟", "soft": "salām! zmā nūm Laylā day. stā nūm tsə day?", "hard": "salām! zmā nūm Laylā day. stā nūm tsə day?", "en": "Hello! My name is Laila. What is your name?", "audio": "audio/dialogues/d4-1.mp3" },
+      { "id": "d4-2", "speaker": "Omar", "voice": "male", "ps": "زما نوم عمر دی. په لیدو دې خوښ شوم!", "soft": "zmā nūm Umar day. pa līdō dē khwaṣh shum!", "hard": "zmā nūm Umar day. pa līdō dē khwakh shum!", "en": "My name is Omar. Nice to meet you!", "audio": "audio/dialogues/d4-2.mp3" },
+      { "id": "d4-3", "speaker": "Laila", "voice": "female", "ps": "ته له کوم ځای څخه یې؟", "soft": "tə lə kūm dzāy tsəkha yē?", "hard": "tə lə kūm dzāy tsəkha yē?", "en": "Where are you from?", "audio": "audio/dialogues/d4-3.mp3" },
+      { "id": "d4-4", "speaker": "Omar", "voice": "male", "ps": "زه له هند څخه یم، خو زه پښتو زده کوم.", "soft": "zə lə Hind tsəkha yam, khō zə paṣhtō zdə kawəm.", "hard": "zə lə Hind tsəkha yam, khō zə pakhtō zdə kawəm.", "en": "I am from India, and I am learning Pashto.", "audio": "audio/dialogues/d4-4.mp3" },
+      { "id": "d4-5", "speaker": "Laila", "voice": "female", "ps": "ډېر ښه! ته ډېره ښکلې پښتو وایې.", "soft": "ḍēr ṣha! tə ḍēra ṣhkulē paṣhtō wāyē.", "hard": "ḍēr kha! tə ḍēra khkulē pakhtō wāyē.", "en": "Very good! You speak very nice Pashto.", "audio": "audio/dialogues/d4-5.mp3" },
+      { "id": "d4-6", "speaker": "Omar", "voice": "male", "ps": "مهرباني! که تېزې خبرې وکړې، زه نه پوهېږم. ورو ورو ووایه.", "soft": "mihrabānī! ka tēzē khabarē wukṛē, zə na pōhēžəm. wrō wrō wuwāya.", "hard": "mihrabānī! ka tēzē khabarē wukṛē, zə na pōhēgəm. wrō wrō wuwāya.", "en": "Thank you! If you speak fast, I don't understand. Please say it slowly.", "audio": "audio/dialogues/d4-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "What does Omar ask Laila to do in the last line?",
+      "options": ["Leave the room", "Speak slowly", "Count to ten"],
+      "answerIndex": 1,
+      "explain": "ورو ورو ووایه (wrō wrō wuwāya) = Please speak slowly!"
+    }
+  },
+  {
+    "id": "dlg-directions",
+    "order": 5,
+    "icon": "🧭",
+    "level": "Intermediate",
+    "title": "Asking for Directions",
+    "psTitle": "د لارې پوښتنه",
+    "setting": "Finding the way to the school and market in town.",
+    "tip": "Direct = نیغه (nīgha), Right = ښي لاس (ṣhī lās / khī lās), Left = کیڼ لاس (kīṇ lās — with retroflex ڼ!).",
+    "lines": [
+      { "id": "d5-1", "speaker": "Traveler", "voice": "male", "ps": "بښنه غواړم، ښوونځی چېرته دی؟", "soft": "baṣhana ghwāṛam, ṣhōwandzay chērta day?", "hard": "bakhana ghwāṛam, khōwandzay chērta day?", "en": "Excuse me, where is the school?", "audio": "audio/dialogues/d5-1.mp3" },
+      { "id": "d5-2", "speaker": "Local", "voice": "female", "ps": "لږ وړاندې لاړ شه، دا لاره نیغه ده.", "soft": "ləž wṛāndē lāṛ sha, dā lāra nīgha da.", "hard": "ləg wṛāndē lāṛ sha, dā lāra nīgha da.", "en": "Go a little ahead, this road goes straight.", "audio": "audio/dialogues/d5-2.mp3" },
+      { "id": "d5-3", "speaker": "Traveler", "voice": "male", "ps": "بیا ښي لاس ته وګرځم که کیڼ لاس ته؟", "soft": "byā ṣhī lās ta wugardzam ka kīṇ lās ta?", "hard": "byā khī lās ta wugardzam ka kīṇ lās ta?", "en": "Then should I turn right or left?", "audio": "audio/dialogues/d5-3.mp3" },
+      { "id": "d5-4", "speaker": "Local", "voice": "female", "ps": "ښي لاس ته وګرځه، د لوی باغ تر څنګ دی.", "soft": "ṣhī lās ta wugardza, da lōy bāgh tar tsang day.", "hard": "khī lās ta wugardza, da lōy bāgh tar tsang day.", "en": "Turn right, it is next to the big garden.", "audio": "audio/dialogues/d5-4.mp3" },
+      { "id": "d5-5", "speaker": "Traveler", "voice": "male", "ps": "آیا له دې ځایه لرې دی؟", "soft": "āyā lə dē dzāya larē day?", "hard": "āyā lə dē dzāya larē day?", "en": "Is it far from here?", "audio": "audio/dialogues/d5-5.mp3" },
+      { "id": "d5-6", "speaker": "Local", "voice": "female", "ps": "نه، ډېر نږدې دی! یوازې پنځه دقیقې مزل دی.", "soft": "na, ḍēr nəždē day! yawāzē pindzə daqīqē mazal day.", "hard": "na, ḍēr nəgdē day! yawāzē pindzə daqīqē mazal day.", "en": "No, it's very close! Just a five-minute walk.", "audio": "audio/dialogues/d5-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "Which phrase means \"right hand / turn right\"?",
+      "options": ["کیڼ لاس ته", "ښي لاس ته", "له باغ سره"],
+      "answerIndex": 1,
+      "explain": "ښي لاس (ṣhī / khī lās) = right side; کیڼ لاس (kīṇ lās) = left side!"
+    }
+  },
+  {
+    "id": "dlg-dinner",
+    "order": 6,
+    "icon": "🏡",
+    "level": "Intermediate",
+    "title": "Family Dinner & Proverb",
+    "psTitle": "د کورنۍ مېلمستیا",
+    "setting": "Warm evening meal at home, ending with a mother's blessing proverb.",
+    "tip": "Proverbs flow naturally in everyday Pashto family conversation — try dropping one at the end of a story!",
+    "lines": [
+      { "id": "d6-1", "speaker": "Mother", "voice": "female", "ps": "ماښام مو په خیر! راځئ ډوډۍ تیاره ده.", "soft": "māṣhām mō pa khayr! rādzəi ḍōḍəi tayāra da.", "hard": "mākhām mō pa khayr! rādzəi ḍōḍəi tayāra da.", "en": "Good evening! Come everyone, dinner is ready.", "audio": "audio/dialogues/d6-1.mp3" },
+      { "id": "d6-2", "speaker": "Son", "voice": "male", "ps": "مورې، ما پرون کتاب ولوست او نن هم تمرین کوم.", "soft": "mōrē, mā parūn kitāb wulwast aw nan ham tamrīn kawəm.", "hard": "mōrē, mā parūn kitāb wulwast aw nan ham tamrīn kawəm.", "en": "Mama, yesterday I read a book and today I'm practicing too.", "audio": "audio/dialogues/d6-2.mp3" },
+      { "id": "d6-3", "speaker": "Mother", "voice": "female", "ps": "ډېر ښه! څاڅکی څاڅکی دریاب کېږي.", "soft": "ḍēr ṣha! tsātskay tsātskay daryāb kēžī.", "hard": "ḍēr kha! tsātskay tsātskay daryāb kēgī.", "en": "Very good! Drop by drop becomes a river.", "audio": "audio/dialogues/d6-3.mp3" },
+      { "id": "d6-4", "speaker": "Son", "voice": "male", "ps": "رښتیا ده مورې! ستا دعا زموږ لپاره تر ټولو لوی نعمت دی.", "soft": "riṣhtyā da mōrē! stā duā zmūž lapāra tar ṭōlō lōy ni'mat day.", "hard": "rikhtyā da mōrē! stā duā zmūg lapāra tar ṭōlō lōy ni'mat day.", "en": "That's true, Mama! Your prayer is the greatest blessing for us.", "audio": "audio/dialogues/d6-4.mp3" },
+      { "id": "d6-5", "speaker": "Mother", "voice": "female", "ps": "الله دې روغ لره زما زړه! اوس ډوډۍ وخوره.", "soft": "Allāh dē rōgh lara zmā zṛə! ōs ḍōḍəi wukhōra.", "hard": "Allāh dē rōgh lara zmā zṛə! ōs ḍōḍəi wukhōra.", "en": "May God keep you healthy, my heart! Now eat your dinner.", "audio": "audio/dialogues/d6-5.mp3" },
+      { "id": "d6-6", "speaker": "Son", "voice": "male", "ps": "مننه مورې، شپه مو په خیر!", "soft": "manana mōrē, shpa mō pa khayr!", "hard": "manana mōrē, shpa mō pa khayr!", "en": "Thank you Mama, good night!", "audio": "audio/dialogues/d6-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "Which proverb did the mother quote to encourage daily practice?",
+      "options": ["څاڅکی څاڅکی دریاب کېږي", "اوبه سړې دي", "زه بازار ته ځم"],
+      "answerIndex": 0,
+      "explain": "څاڅکی څاڅکی دریاب کېږي = \"Drop by drop becomes a river!\""
+    }
+  }
+]

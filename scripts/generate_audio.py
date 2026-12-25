@@ -126,44 +126,50 @@ async def synth_one(sem, text: str, dst: pathlib.Path, voice: str, rate: str, ha
         return (str(dst.relative_to(ROOT)), False, last_err or "empty output")
 
 
-async def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Pashto Buddy MP3 audio assets")
-    parser.add_argument("--voice", default="ps-AF-LatifaNeural", help="Edge TTS Pashto voice name")
-    parser.add_argument("--concurrency", type=int, default=6)
-    parser.add_argument("--force", action="store_true", help="Regenerate even if MP3 already exists")
-    args = parser.parse_args()
-
+async def run_pack(voice: str, out_root: pathlib.Path, concurrency: int, force: bool, include_dialogues: bool) -> tuple[int, int]:
     has_ffmpeg = shutil.which("ffmpeg") is not None
-    print(f"Voice: {args.voice} | ffmpeg silence-trim: {has_ffmpeg}")
+    print(f"Voice: {voice} | Out: {out_root.name}/ | ffmpeg silence-trim: {has_ffmpeg}")
 
     alphabet = json.loads((DATA_DIR / "alphabet.json").read_text(encoding="utf-8"))
     vocab = json.loads((DATA_DIR / "vocab.json").read_text(encoding="utf-8"))
     sentences = json.loads((DATA_DIR / "sentences.json").read_text(encoding="utf-8"))
     grammar_path = DATA_DIR / "grammar.json"
     grammar = json.loads(grammar_path.read_text(encoding="utf-8")) if grammar_path.exists() else []
+    dialogues_path = DATA_DIR / "dialogues.json"
+    dialogues = json.loads(dialogues_path.read_text(encoding="utf-8")) if (include_dialogues and dialogues_path.exists()) else []
 
-    jobs: list[tuple[str, pathlib.Path, str]] = []
+    jobs: list[tuple[str, pathlib.Path, str, str]] = []
+    def map_dst(rel_path: str) -> pathlib.Path:
+        # rel_path starts with "audio/"
+        sub = rel_path.split("/", 1)[1] if rel_path.startswith("audio/") else rel_path
+        return out_root / sub
+
     for l in alphabet:
         letter_text = LETTER_TTS_OVERRIDES.get(l["char"], l["namePs"])
-        jobs.append((letter_text, ROOT / l["audioLetter"], "-12%"))
-        jobs.append((l["word"], ROOT / l["audioWord"], "-10%"))
+        jobs.append((letter_text, map_dst(l["audioLetter"]), "-12%", voice))
+        jobs.append((l["word"], map_dst(l["audioWord"]), "-10%", voice))
 
     for v in vocab:
-        jobs.append((v["ps"], ROOT / v["audioWord"], "-10%"))
+        jobs.append((v["ps"], map_dst(v["audioWord"]), "-10%", voice))
         if v.get("exPs") and v.get("audioExample"):
-            jobs.append((v["exPs"], ROOT / v["audioExample"], "-8%"))
+            jobs.append((v["exPs"], map_dst(v["audioExample"]), "-8%", voice))
 
     for s in sentences:
         text = " ".join(tok["ps"] for tok in s["tokens"])
-        jobs.append((text, ROOT / s["audioSentence"], "-8%"))
+        jobs.append((text, map_dst(s["audioSentence"]), "-8%", voice))
 
     for g in grammar:
         for ex in g.get("examples", []):
             if ex.get("ps") and ex.get("audio"):
-                jobs.append((ex["ps"], ROOT / ex["audio"], "-8%"))
+                jobs.append((ex["ps"], map_dst(ex["audio"]), "-8%", voice))
 
-    sem = asyncio.Semaphore(args.concurrency)
-    tasks = [synth_one(sem, text, dst, args.voice, rate, has_ffmpeg, args.force) for text, dst, rate in jobs]
+    for d in dialogues:
+        for line in d.get("lines", []):
+            spk_voice = "ps-AF-GulNawazNeural" if line.get("voice") == "male" else "ps-AF-LatifaNeural"
+            jobs.append((line["ps"], map_dst(line["audio"]), "-6%", spk_voice))
+
+    sem = asyncio.Semaphore(concurrency)
+    tasks = [synth_one(sem, text, dst, vname, rate, has_ffmpeg, force) for text, dst, rate, vname in jobs]
     results = await asyncio.gather(*tasks)
 
     ok_count = sum(1 for _, ok, _ in results if ok)
@@ -171,21 +177,47 @@ async def main() -> None:
     total_bytes = sum((ROOT / p).stat().st_size for p, ok, _ in results if ok and (ROOT / p).exists())
     shutil.rmtree(TMP_DIR, ignore_errors=True)
 
-    print(f"Done: {ok_count}/{len(results)} clips ready | Total audio size: {total_bytes / 1024 / 1024:.2f} MB")
+    print(f"Done ({out_root.name}/): {ok_count}/{len(results)} clips | {total_bytes / 1024 / 1024:.2f} MB")
     if fail:
         print("FAILED CLIPS:")
         for p, msg in fail:
             print(f"  - {p}: {msg}")
         sys.exit(1)
+    return ok_count, total_bytes
 
-    # Save manifest metadata so web/mobile apps know voice & counts
-    manifest_meta = {
-        "voice": args.voice,
-        "language": "ps-AF",
-        "clips": len(results),
-        "totalBytes": total_bytes,
-    }
-    (DATA_DIR / "audio-manifest.json").write_text(json.dumps(manifest_meta, indent=2), encoding="utf-8")
+
+async def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate Pashto Buddy MP3 audio assets")
+    parser.add_argument("--voice", default="ps-AF-LatifaNeural", help="Edge TTS Pashto voice name")
+    parser.add_argument("--out-dir", default="audio", help="Output folder relative to project root")
+    parser.add_argument("--both-voices", action="store_true", help="Generate female (audio/) + male (audio_male/) packs")
+    parser.add_argument("--concurrency", type=int, default=8)
+    parser.add_argument("--force", action="store_true", help="Regenerate even if MP3 already exists")
+    args = parser.parse_args()
+
+    if args.both_voices:
+        c_f, b_f = await run_pack("ps-AF-LatifaNeural", ROOT / "audio", args.concurrency, args.force, include_dialogues=True)
+        c_m, b_m = await run_pack("ps-AF-GulNawazNeural", ROOT / "audio_male", args.concurrency, args.force, include_dialogues=False)
+        manifest_meta = {
+            "voice": "ps-AF-LatifaNeural",
+            "maleVoice": "ps-AF-GulNawazNeural",
+            "voices": ["female", "male"],
+            "language": "ps-AF",
+            "clips": c_f,
+            "maleClips": c_m,
+            "totalClipFiles": c_f + c_m,
+            "totalBytes": b_f + b_m,
+        }
+    else:
+        c, b = await run_pack(args.voice, ROOT / args.out_dir, args.concurrency, args.force, include_dialogues=(args.out_dir == "audio"))
+        manifest_meta = {
+            "voice": args.voice,
+            "language": "ps-AF",
+            "clips": c,
+            "totalBytes": b,
+        }
+
+    (DATA_DIR / "audio-manifest.json").write_text(json.dumps(manifest_meta, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

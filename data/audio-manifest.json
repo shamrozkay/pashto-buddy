@@ -1,6 +1,13 @@
 {
   "voice": "ps-AF-LatifaNeural",
+  "maleVoice": "ps-AF-GulNawazNeural",
+  "voices": [
+    "female",
+    "male"
+  ],
   "language": "ps-AF",
-  "clips": 357,
-  "totalBytes": 1935297
+  "clips": 393,
+  "maleClips": 357,
+  "totalClipFiles": 750,
+  "totalBytes": 4458006
 }

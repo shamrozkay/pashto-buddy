@@ -11,6 +11,7 @@
   const STORAGE_KEY = 'pashto_buddy_state_v1';
   const defaultState = {
     dialect: 'soft',       // 'soft' | 'hard'
+    voice: 'female',       // 'female' (Latifa) | 'male' (GulNawaz)
     theme: 'light',        // 'light' | 'dark'
     mode: 'toddler',       // 'toddler' | 'explorer' | 'scholar'
     xp: 0,
@@ -19,6 +20,7 @@
     mastered: [],
     masteredLetters: [],
     masteredGrammar: [],
+    masteredDialogues: [],
     slowAudio: false,
     showTranslit: true,
     activeNav: 'home',
@@ -36,9 +38,11 @@
       return {
         ...defaultState,
         ...p,
+        voice: p.voice === 'male' ? 'male' : 'female',
         mastered: Array.isArray(p.mastered) ? p.mastered : [],
         masteredLetters: Array.isArray(p.masteredLetters) ? p.masteredLetters : [],
         masteredGrammar: Array.isArray(p.masteredGrammar) ? p.masteredGrammar : [],
+        masteredDialogues: Array.isArray(p.masteredDialogues) ? p.masteredDialogues : [],
         messages: Array.isArray(p.messages) ? p.messages.slice(-40) : []
       };
     } catch {
@@ -55,7 +59,14 @@
   let STAGES = [];
   let SENTENCES = [];
   let GRAMMAR = [];
+  let DIALOGUES = [];
   let AUDIO_META = null;
+
+  // Map audio/... -> audio_male/... when user selects GulNawaz (male voice)
+  const voiceUrl = (url) => {
+    if (!url || !url.startsWith('audio/') || url.startsWith('audio/dialogues/')) return url;
+    return state.voice === 'male' ? url.replace(/^audio\//, 'audio_male/') : url;
+  };
 
   // ---- Helpers ----
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -172,23 +183,27 @@
     }
   }
 
-  async function preloadAlphabetAudio() {
+  async function preloadAlphabetAudio(forceReset = false) {
     if (!ALPHABET.length) return;
+    if (forceReset) preloadedLettersCount = 0;
+    const activeVoiceSnap = state.voice;
     updateAudioCacheBadge();
     const batchSize = 8;
     for (let i = 0; i < ALPHABET.length; i += batchSize) {
+      if (state.voice !== activeVoiceSnap) return;
       const slice = ALPHABET.slice(i, i + batchSize);
       await Promise.all(slice.map(async (l) => {
+        const u = voiceUrl(l.audioLetter);
         try {
           if (audioCtx && audioCtx.state === 'running') {
-            await loadAudioBuffer(l.audioLetter);
+            await loadAudioBuffer(u);
           } else {
-            await fetchArrayBuffer(l.audioLetter);
+            await fetchArrayBuffer(u);
           }
         } catch {}
-        preloadedLettersCount++;
+        if (state.voice === activeVoiceSnap) preloadedLettersCount++;
       }));
-      updateAudioCacheBadge();
+      if (state.voice === activeVoiceSnap) updateAudioCacheBadge();
     }
   }
 
@@ -290,19 +305,27 @@
     } catch {}
   }
 
+  function isBlindQuizActive() {
+    return !!(quiz && !quiz.answered && (quiz.type === 'audio-word' || quiz.type === 'audio-letter'));
+  }
+
   function speakLetter(l, opts = {}) {
     const rate = opts.slow ? 0.72 : (state.slowAudio ? 0.72 : 1.0);
-    const url = opts.word ? l.audioWord : l.audioLetter;
-    const label = opts.word
-      ? `🔊 ${l.word} (${state.dialect === 'hard' ? l.translitHard : l.translitSoft}) — ${l.meaning}`
-      : `🔊 ${l.char} · ${l.name} (${state.dialect === 'hard' ? l.soundHard : l.soundSoft})`;
-    playClip(url, { rate, label, highlightChar: opts.word ? null : l.char, onDone: opts.onDone });
+    const url = voiceUrl(opts.word ? l.audioWord : l.audioLetter);
+    const label = isBlindQuizActive()
+      ? '🎧 Listen closely & pick the letter!'
+      : (opts.word
+        ? `🔊 ${l.word} (${state.dialect === 'hard' ? l.translitHard : l.translitSoft}) — ${l.meaning}`
+        : `🔊 ${l.char} · ${l.name} (${state.dialect === 'hard' ? l.soundHard : l.soundSoft})`);
+    playClip(url, { rate, label, highlightChar: opts.word || isBlindQuizActive() ? null : l.char, onDone: opts.onDone });
   }
 
   function speakWord(w, opts = {}) {
     const rate = opts.slow ? 0.74 : (state.slowAudio ? 0.78 : 1.0);
-    const url = opts.example && w.audioExample ? w.audioExample : w.audioWord;
-    const label = opts.example ? `🔊 ${w.exPs}` : `🔊 ${w.ps} (${tr(w)})`;
+    const url = voiceUrl(opts.example && w.audioExample ? w.audioExample : w.audioWord);
+    const label = isBlindQuizActive()
+      ? '🎧 Listen closely & pick the meaning!'
+      : (opts.example ? `🔊 ${w.exPs}` : `🔊 ${w.ps} (${tr(w)})`);
     playClip(url, { rate, label, onDone: opts.onDone });
   }
 
@@ -372,6 +395,17 @@
     if (gBar) gBar.style.width = `${gPct}%`;
     if (gTxt) gTxt.textContent = `${state.masteredGrammar.length}/${GRAMMAR.length}`;
 
+    const dPct = DIALOGUES.length ? Math.round((state.masteredDialogues.length / DIALOGUES.length) * 100) : 0;
+    const dBar = document.getElementById('dlg-progress-bar');
+    const dTxt = document.getElementById('dlg-progress-text');
+    if (dBar) dBar.style.width = `${dPct}%`;
+    if (dTxt) dTxt.textContent = `${state.masteredDialogues.length}/${DIALOGUES.length}`;
+
+    const vIcon = document.getElementById('voice-icon');
+    const vLbl = document.getElementById('voice-label');
+    if (vIcon) vIcon.textContent = state.voice === 'male' ? '👨' : '👩';
+    if (vLbl) vLbl.textContent = state.voice === 'male' ? ' GulNawaz' : ' Latifa';
+
     const mAlpha = document.getElementById('metric-alpha');
     const mVocab = document.getElementById('metric-vocab');
     const mClips = document.getElementById('metric-clips');
@@ -382,7 +416,7 @@
     if (mGram && GRAMMAR.length) mGram.textContent = GRAMMAR.length;
     if (AUDIO_META && AUDIO_META.clips) {
       if (mClips) mClips.textContent = AUDIO_META.clips;
-      if (dClips) dClips.textContent = AUDIO_META.clips;
+      if (dClips) dClips.textContent = AUDIO_META.totalClipFiles || AUDIO_META.clips;
     }
 
     document.querySelectorAll('.mode-btn').forEach((b) => {
@@ -397,9 +431,10 @@
 
   function navigate(view) {
     if (view !== 'alpha' && playAllRunning) stopAllAlphabet();
+    if (view !== 'dialogues' && dlgPlaying) stopDialoguePlay();
     state.activeNav = view;
     saveState();
-    ['home', 'alpha', 'path', 'grammar', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
+    ['home', 'alpha', 'path', 'grammar', 'dialogues', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
       const el = document.getElementById(`view-${v}`);
       if (el) el.classList.toggle('hidden', v !== view);
     });
@@ -413,6 +448,7 @@
     if (view === 'alpha') { renderAlphabet(); if (preloadedLettersCount === 0) preloadAlphabetAudio(); }
     if (view === 'path') renderPath();
     if (view === 'grammar') renderGrammar();
+    if (view === 'dialogues') renderDialogues();
     if (view === 'chat') { renderQuickChips(); renderChat(); }
     if (view === 'cards') renderCards();
     if (view === 'quiz') updateQuizStats();
@@ -876,6 +912,211 @@
   }
 
   // ============================================================
+  // 3C. INTERACTIVE DIALOGUES HUB (DUAL-VOICE CONVERSATIONS)
+  // ============================================================
+  let dlgPlaying = false;
+  let dlgTimer = null;
+  let dlgHideHints = false;
+
+  function markDialogueMastered(id, pts = true) {
+    if (!state.masteredDialogues.includes(id)) {
+      state.masteredDialogues.push(id);
+      if (pts) addXP(15);
+      else saveState();
+      updateHeader();
+    }
+  }
+
+  function stopDialoguePlay() {
+    dlgPlaying = false;
+    clearTimeout(dlgTimer);
+    stopCurrentAudio();
+    document.querySelectorAll('.dlg-bubble').forEach((el) => el.classList.remove('playing'));
+    const btn = document.getElementById('dlg-play-all');
+    if (btn) btn.textContent = '▶ Play Full Conversation';
+  }
+
+  function renderDialogues() {
+    stopDialoguePlay();
+    updateHeader();
+    const listEl = document.getElementById('dlg-list');
+    const detailEl = document.getElementById('dlg-detail');
+    if (!listEl || !detailEl) return;
+    listEl.classList.remove('hidden');
+    detailEl.classList.add('hidden');
+
+    listEl.innerHTML = DIALOGUES.map((d) => {
+      const done = state.masteredDialogues.includes(d.id);
+      const lvCls = d.level.toLowerCase();
+      return `
+        <article class="card dialogue-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span class="level-pill ${lvCls}">${esc(d.level)}</span>
+              ${done ? '<span class="stage-badge" style="background:var(--success-soft); color:var(--success);">✓ Completed</span>' : `<span class="mono" style="font-size:0.74rem; color:var(--ink-subtle);">${d.lines.length} lines</span>`}
+            </div>
+            <h3>${d.icon} ${esc(d.title)} <span class="ps" style="font-size:0.95rem; color:var(--primary); font-weight:600;" lang="ps">(${esc(d.psTitle)})</span></h3>
+            <p>${esc(d.setting)}</p>
+          </div>
+          <div class="stage-actions">
+            <button class="btn btn-sm btn-primary" type="button" data-open-dlg="${esc(d.id)}">Listen &amp; Practice →</button>
+            <span style="font-size:0.76rem; color:var(--ink-muted);">👩 + 👨 Dual Voice</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function openDialogue(id) {
+    const d = DIALOGUES.find((x) => x.id === id);
+    if (!d) return;
+    stopDialoguePlay();
+    document.getElementById('dlg-list').classList.add('hidden');
+    const detailEl = document.getElementById('dlg-detail');
+    detailEl.classList.remove('hidden');
+
+    const idx = DIALOGUES.findIndex((x) => x.id === id);
+    const prev = idx > 0 ? DIALOGUES[idx - 1] : null;
+    const next = idx < DIALOGUES.length - 1 ? DIALOGUES[idx + 1] : null;
+    const done = state.masteredDialogues.includes(d.id);
+
+    detailEl.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <button class="btn btn-sm" id="back-to-dlg" type="button">← All Dialogues</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-sm" id="dlg-hide-btn" type="button">${dlgHideHints ? '👁️ Show English' : '🙈 Hide English (Ear Test)'}</button>
+          <button class="btn btn-sm btn-primary" id="dlg-play-all" type="button">▶ Play Full Conversation</button>
+        </div>
+      </div>
+
+      <article class="card dlg-player">
+        <div>
+          <span class="level-pill ${d.level.toLowerCase()}">${esc(d.level)} · Dialogue ${d.order}/${DIALOGUES.length}</span>
+          <h3 style="margin:8px 0 4px; font-size:1.4rem; font-weight:800;">${d.icon} ${esc(d.title)} <span class="ps" style="color:var(--primary); font-size:1.15rem;" lang="ps">(${esc(d.psTitle)})</span></h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">${esc(d.setting)}</p>
+        </div>
+
+        <div class="dlg-lines ${dlgHideHints ? 'dlg-blur' : ''}" id="dlg-lines-box">
+          ${d.lines.map((line, i) => `
+            <div class="dlg-row ${line.voice === 'female' ? 'right' : ''}">
+              <button class="dlg-bubble ${line.voice}" type="button" data-dlg-line="${i}">
+                <div class="dlg-speaker">
+                  <span>${line.voice === 'female' ? '👩' : '👨'} ${esc(line.speaker)}</span>
+                  <span style="color:var(--primary);">🔊 Tap to hear</span>
+                </div>
+                <div class="ps dlg-ps" lang="ps">${esc(line.ps)}</div>
+                <div class="mono dlg-tr">${esc(state.dialect === 'hard' ? line.hard : line.soft)}</div>
+                <div class="dlg-en">${esc(line.en)}</div>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="spot-box" style="font-size:0.86rem;">
+          <strong>💡 Cultural Tip:</strong> ${esc(d.tip)}
+        </div>
+
+        ${d.quiz ? `
+          <div class="grammar-quiz-box">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.04em;">Comprehension Check</div>
+            <div style="font-size:0.95rem; font-weight:700;">${esc(d.quiz.prompt)}</div>
+            <div class="grammar-quiz-opts">
+              ${d.quiz.options.map((opt, i) => `<button class="choice-btn" type="button" data-dlg-ans="${i}">${esc(opt)}</button>`).join('')}
+            </div>
+            <div id="dlg-quiz-fb" class="hidden"></div>
+          </div>
+        ` : ''}
+
+        <div class="spot-nav" style="margin-top:4px;">
+          ${prev ? `<button class="btn btn-xs" type="button" data-open-dlg="${esc(prev.id)}">← ${esc(prev.title)}</button>` : '<span></span>'}
+          <button class="btn btn-xs ${done ? 'btn-done' : ''}" id="dlg-done-btn" type="button">${done ? '✓ Completed' : 'Mark Completed (+15 XP)'}</button>
+          ${next ? `<button class="btn btn-xs btn-primary" type="button" data-open-dlg="${esc(next.id)}">Next: ${esc(next.title)} →</button>` : `<button class="btn btn-xs btn-primary" type="button" data-nav="quiz">Try Audio Quizzes →</button>`}
+        </div>
+      </article>
+    `;
+
+    document.getElementById('back-to-dlg').onclick = renderDialogues;
+    document.getElementById('dlg-hide-btn').onclick = () => {
+      dlgHideHints = !dlgHideHints;
+      document.getElementById('dlg-lines-box').classList.toggle('dlg-blur', dlgHideHints);
+      document.getElementById('dlg-hide-btn').textContent = dlgHideHints ? '👁️ Show English' : '🙈 Hide English (Ear Test)';
+    };
+    document.getElementById('dlg-done-btn').onclick = () => {
+      markDialogueMastered(d.id, true);
+      playChime('good');
+      openDialogue(d.id);
+    };
+
+    const highlightLine = (idx) => {
+      detailEl.querySelectorAll('.dlg-bubble').forEach((el) => {
+        el.classList.toggle('playing', Number(el.dataset.dlgLine) === idx);
+      });
+    };
+
+    detailEl.querySelectorAll('[data-dlg-line]').forEach((btn) => {
+      btn.onclick = () => {
+        stopDialoguePlay();
+        const i = Number(btn.dataset.dlgLine);
+        const ln = d.lines[i];
+        highlightLine(i);
+        playClip(ln.audio, {
+          rate: state.slowAudio ? 0.78 : 1.0,
+          label: `${ln.voice === 'female' ? '👩' : '👨'} ${ln.speaker}`,
+          onDone: () => btn.classList.remove('playing')
+        });
+      };
+    });
+
+    document.getElementById('dlg-play-all').onclick = () => {
+      if (dlgPlaying) { stopDialoguePlay(); return; }
+      unlockAudio();
+      dlgPlaying = true;
+      document.getElementById('dlg-play-all').textContent = '⏹ Stop Conversation';
+      let i = 0;
+      const step = () => {
+        if (!dlgPlaying) return;
+        if (i >= d.lines.length) {
+          stopDialoguePlay();
+          markDialogueMastered(d.id, true);
+          playChime('good');
+          showToast('🎉 Conversation finished!');
+          return;
+        }
+        const ln = d.lines[i];
+        highlightLine(i);
+        const el = detailEl.querySelector(`[data-dlg-line="${i}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        i++;
+        playClip(ln.audio, {
+          rate: state.slowAudio ? 0.78 : 1.0,
+          label: `${ln.voice === 'female' ? '👩' : '👨'} ${ln.speaker}`,
+          onDone: () => { if (dlgPlaying) dlgTimer = setTimeout(step, 380); }
+        });
+      };
+      step();
+    };
+
+    if (d.quiz) {
+      detailEl.querySelectorAll('[data-dlg-ans]').forEach((btn) => {
+        btn.onclick = () => {
+          const ok = Number(btn.dataset.dlgAns) === d.quiz.answerIndex;
+          detailEl.querySelectorAll('[data-dlg-ans]').forEach((b) => {
+            b.disabled = true;
+            if (Number(b.dataset.dlgAns) === d.quiz.answerIndex) b.classList.add('correct');
+            else if (b === btn && !ok) b.classList.add('wrong');
+          });
+          if (ok) { markDialogueMastered(d.id, false); addXP(15); state.streak++; playChime('good'); }
+          else playChime('oops');
+          const fb = document.getElementById('dlg-quiz-fb');
+          fb.className = `feedback-bar ${ok ? 'ok' : 'miss'}`;
+          fb.innerHTML = `<span><strong>${ok ? (state.dialect === 'hard' ? '🎉 Ḍēr kha!' : '🎉 Ḍēr ṣha!') : '🌱 Good try!'}</strong> ${esc(d.quiz.explain)}</span>`;
+        };
+      });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ============================================================
   // 4. CHAT TUTOR BOT
   // ============================================================
   function introMessage() {
@@ -1127,11 +1368,28 @@
     document.getElementById('quiz-best').textContent = state.bestQuiz;
   }
 
+  const TRICKY_LETTER_GROUPS = [
+    ['ت', 'ټ', 'ط', 'ث'],
+    ['د', 'ډ', 'ذ', 'ړ'],
+    ['ر', 'ړ', 'ز', 'ژ'],
+    ['ن', 'ڼ', 'م', 'ل'],
+    ['څ', 'ځ', 'ج', 'چ'],
+    ['س', 'ش', 'ښ', 'ص'],
+    ['ز', 'ژ', 'ږ', 'ګ'],
+    ['ی', 'ي', 'ې', 'ۍ']
+  ];
+
   function startQuiz(type) {
     quiz = { type, idx: 0, score: 0, answered: false, built: [], items: [] };
     if (type === 'builder') quiz.items = shuffle(SENTENCES);
     else if (type === 'letters') quiz.items = shuffle(ALPHABET).slice(0, 6);
-    else quiz.items = shuffle(VOCAB.filter((v) => v.stage <= 5)).slice(0, 6);
+    else if (type === 'audio-letter') {
+      quiz.items = shuffle(TRICKY_LETTER_GROUPS).slice(0, 6).map((grp) => {
+        const targetChar = grp[Math.floor(Math.random() * grp.length)];
+        const letter = ALPHABET.find((l) => l.char === targetChar) || ALPHABET[0];
+        return { letter, choices: shuffle(grp.map((ch) => ALPHABET.find((l) => l.char === ch)).filter(Boolean)) };
+      });
+    } else quiz.items = shuffle(VOCAB.filter((v) => v.stage <= 5)).slice(0, 6);
     document.getElementById('quiz-mode-picker').classList.add('hidden');
     document.getElementById('quiz-arena').classList.remove('hidden');
     renderQuiz();
@@ -1163,7 +1421,67 @@
     const q = quiz.items[quiz.idx];
     const topBar = `<div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--ink-muted);"><button class="btn btn-xs" id="q-exit" type="button">← Games</button><span class="mono">Question ${quiz.idx + 1} / ${quiz.items.length}</span></div>`;
 
-    if (quiz.type === 'en-to-ps' || quiz.type === 'ps-to-en') {
+    if (quiz.type === 'audio-word') {
+      const choices = shuffle([q, ...shuffle(VOCAB.filter((v) => v.id !== q.id && v.stage <= 5)).slice(0, 3)]);
+      arena.innerHTML = `
+        ${topBar}
+        <div style="text-align:center; padding:8px 0;">
+          <div style="font-size:0.82rem; color:var(--ink-muted);">🎧 Listen carefully — no text clues first!</div>
+          <button class="btn btn-primary" style="margin-top:12px; padding:14px 26px; font-size:1rem;" data-speak-id="${q.id}" type="button">🔊 Play Word Audio</button>
+          <div style="margin-top:8px; font-size:0.78rem; color:var(--ink-subtle);">Tap to replay as many times as you like</div>
+        </div>
+        <div class="quiz-choices">
+          ${choices.map((c) => `<button class="choice-btn" data-qpick="${c.id}" type="button"><strong>${c.emoji} ${esc(c.en)}</strong></button>`).join('')}
+        </div>
+        <div id="q-fb" class="hidden"></div>
+      `;
+      speakWord(q);
+      arena.querySelectorAll('[data-qpick]').forEach((b) => {
+        b.onclick = () => {
+          if (quiz.answered) return;
+          quiz.answered = true;
+          const ok = b.dataset.qpick === q.id;
+          if (ok) { quiz.score++; state.streak++; addXP(18); markMastered(q.id, false); playChime('good'); }
+          else playChime('oops');
+          arena.querySelectorAll('[data-qpick]').forEach((x) => {
+            x.disabled = true;
+            if (x.dataset.qpick === q.id) x.classList.add('correct');
+            else if (x === b && !ok) x.classList.add('wrong');
+          });
+          showQuizFb(ok, `${q.ps} (${tr(q)}) = ${q.en}`);
+        };
+      });
+    } else if (quiz.type === 'audio-letter') {
+      const target = q.letter;
+      arena.innerHTML = `
+        ${topBar}
+        <div style="text-align:center; padding:8px 0;">
+          <div style="font-size:0.82rem; color:var(--ink-muted);">👂 Which tricky Pashto letter did you just hear?</div>
+          <button class="btn btn-primary" style="margin-top:12px; padding:14px 26px; font-size:1rem;" data-speak-letter="${esc(target.char)}" type="button">🔊 Replay Letter Sound</button>
+          <div style="margin-top:8px; font-size:0.78rem; color:var(--ink-subtle);">Voice: ${state.voice === 'male' ? '👨 GulNawaz' : '👩 Latifa'}</div>
+        </div>
+        <div class="quiz-choices four">
+          ${q.choices.map((c) => `<button class="choice-btn" data-qpick="${esc(c.char)}" type="button"><div class="ps" style="font-size:2.5rem; font-weight:700;" lang="ps">${esc(c.char)}</div></button>`).join('')}
+        </div>
+        <div id="q-fb" class="hidden"></div>
+      `;
+      speakLetter(target);
+      arena.querySelectorAll('[data-qpick]').forEach((b) => {
+        b.onclick = () => {
+          if (quiz.answered) return;
+          quiz.answered = true;
+          const ok = b.dataset.qpick === target.char;
+          if (ok) { quiz.score++; state.streak++; addXP(18); markLetterMastered(target.char, false); playChime('good'); }
+          else playChime('oops');
+          arena.querySelectorAll('[data-qpick]').forEach((x) => {
+            x.disabled = true;
+            if (x.dataset.qpick === target.char) x.classList.add('correct');
+            else if (x === b && !ok) x.classList.add('wrong');
+          });
+          showQuizFb(ok, `${target.char} (${target.name} — ${state.dialect === 'hard' ? target.soundHard : target.soundSoft})`);
+        };
+      });
+    } else if (quiz.type === 'en-to-ps' || quiz.type === 'ps-to-en') {
       const choices = shuffle([q, ...shuffle(VOCAB.filter((v) => v.id !== q.id && v.stage <= 5)).slice(0, 3)]);
       const isEnToPs = quiz.type === 'en-to-ps';
       arena.innerHTML = `
@@ -1266,7 +1584,7 @@
       const ok = quiz.built.map((t) => t.ps).join(' ') === q.tokens.map((t) => t.ps).join(' ');
       if (ok) { quiz.score++; state.streak++; addXP(20); playChime('good'); }
       else playChime('oops');
-      if (q.audioSentence) playClip(q.audioSentence, { label: `🔊 ${q.en}` });
+      if (q.audioSentence) playClip(voiceUrl(q.audioSentence), { label: `🔊 ${q.en}` });
       showQuizFb(ok, q.tokens.map((t) => `${t.ps} (${tr(t)})`).join(' → '));
     };
   }
@@ -1294,6 +1612,7 @@
       { file: 'data/alphabet.json', desc: `${ALPHABET.length} letters + shapes + MP3 paths` },
       { file: 'data/vocab.json', desc: `${VOCAB.length} words, phrases & proverbs` },
       { file: 'data/grammar.json', desc: `${GRAMMAR.length} grammar lessons + MP3 paths` },
+      { file: 'data/dialogues.json', desc: `${DIALOGUES.length} dual-voice conversations` },
       { file: 'data/stages.json', desc: `${STAGES.length} curriculum stages` },
       { file: 'data/sentences.json', desc: `${SENTENCES.length} SOV builder sentences` }
     ];
@@ -1329,7 +1648,7 @@
     const playUrlBtn = e.target.closest('[data-play-url]');
     if (playUrlBtn) {
       e.stopPropagation();
-      playClip(playUrlBtn.dataset.playUrl, { rate: state.slowAudio ? 0.78 : 1.0, label: playUrlBtn.dataset.playLabel || '' });
+      playClip(voiceUrl(playUrlBtn.dataset.playUrl), { rate: state.slowAudio ? 0.78 : 1.0, label: playUrlBtn.dataset.playLabel || '' });
       return;
     }
 
@@ -1344,6 +1663,13 @@
     if (openGramBtn) {
       if (state.activeNav !== 'grammar') navigate('grammar');
       openGrammarLesson(openGramBtn.dataset.openGram);
+      return;
+    }
+
+    const openDlgBtn = e.target.closest('[data-open-dlg]');
+    if (openDlgBtn) {
+      if (state.activeNav !== 'dialogues') navigate('dialogues');
+      openDialogue(openDlgBtn.dataset.openDlg);
       return;
     }
 
@@ -1409,11 +1735,21 @@
   document.getElementById('chat-form').onsubmit = (e) => { e.preventDefault(); submitChat(document.getElementById('chat-input').value); };
   document.getElementById('clear-chat-btn').onclick = () => { state.guidedLesson = null; state.pendingQuiz = null; state.messages = [introMessage()]; saveState(); renderChat(); };
 
+  document.getElementById('voice-toggle').onclick = () => {
+    state.voice = state.voice === 'male' ? 'female' : 'male';
+    saveState(); updateHeader();
+    showToast(state.voice === 'male' ? '👨 Voice: GulNawaz (male)' : '👩 Voice: Latifa (female)');
+    preloadAlphabetAudio(true);
+    const sample = VOCAB.find((v) => v.id === 'w-salam');
+    if (sample) speakWord(sample);
+  };
+
   document.getElementById('dialect-toggle').onclick = () => {
     state.dialect = state.dialect === 'soft' ? 'hard' : 'soft';
     saveState(); updateHeader();
     if (state.activeNav === 'alpha') renderAlphabet();
     if (state.activeNav === 'grammar') renderGrammar();
+    if (state.activeNav === 'dialogues') renderDialogues();
     if (state.activeNav === 'chat') renderChat();
     if (state.activeNav === 'cards') renderFlashcard();
     showToast(state.dialect === 'hard' ? 'Dialect: Hard · Pakhtō (kh/g)' : 'Dialect: Soft · Paṣhtō (ṣh/ž)');
@@ -1443,7 +1779,8 @@
   document.getElementById('reset-cancel-btn').onclick = () => { document.getElementById('reset-confirm-bar').classList.add('hidden'); document.getElementById('reset-prompt-btn').classList.remove('hidden'); };
   document.getElementById('reset-confirm-btn').onclick = () => {
     stopAllAlphabet();
-    state = { ...defaultState, theme: state.theme, messages: [] };
+    stopDialoguePlay();
+    state = { ...defaultState, theme: state.theme, voice: state.voice, messages: [] };
     saveState();
     document.getElementById('reset-confirm-bar').classList.add('hidden');
     document.getElementById('reset-prompt-btn').classList.remove('hidden');
@@ -1454,19 +1791,20 @@
   async function boot() {
     applyTheme();
     try {
-      const [alpha, vocab, stages, sentences, grammar, meta] = await Promise.all([
+      const [alpha, vocab, stages, sentences, grammar, dialogues, meta] = await Promise.all([
         fetch('data/alphabet.json').then((r) => r.json()),
         fetch('data/vocab.json').then((r) => r.json()),
         fetch('data/stages.json').then((r) => r.json()),
         fetch('data/sentences.json').then((r) => r.json()),
         fetch('data/grammar.json').then((r) => r.json()),
+        fetch('data/dialogues.json').then((r) => r.json()),
         fetch('data/audio-manifest.json').then((r) => r.json()).catch(() => null)
       ]);
-      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences; GRAMMAR = grammar; AUDIO_META = meta;
+      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences; GRAMMAR = grammar; DIALOGUES = dialogues; AUDIO_META = meta;
       cardDeck = [...VOCAB];
       updateHeader();
       navigate(state.activeNav || 'home');
-      // Quietly pre-warm the 44 tiny letter MP3s (~196KB!) so even the very first tap is instant!
+      // Quietly pre-warm active voice's 44 tiny letter MP3s (~196KB!) for zero-delay taps!
       setTimeout(() => preloadAlphabetAudio(), 400);
     } catch (err) {
       document.getElementById('home-soundboard').innerHTML = `<div class="card card-pad" style="grid-column:1/-1;">Please open this site through an HTTP server (e.g. <code>npx serve .</code> or Netlify/Vercel) so JSON data and instant MP3 audio load cleanly.</div>`;

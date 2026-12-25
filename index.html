@@ -38,6 +38,9 @@
         <div class="header-actions">
           <span class="stat-pill" title="Total XP earned">⭐ <span class="mono" id="xp-display">0</span><span class="hide-mobile"> XP</span></span>
           <span class="stat-pill hide-mobile" title="Practice streak">🔥 <span class="mono" id="streak-display">0</span></span>
+          <button class="icon-btn" id="voice-toggle" type="button" title="Switch native Pashto speaker voice (Latifa female / GulNawaz male)">
+            <span id="voice-icon" aria-hidden="true">👩</span><span class="hide-mobile" id="voice-label"> Latifa</span>
+          </button>
           <button class="icon-btn" id="dialect-toggle" type="button" title="Switch Soft (Kandahari/Paṣhtō) vs Hard (Yousafzai/Pakhtō) transliteration">
             <span id="dialect-label">Soft · Paṣhtō</span>
           </button>
@@ -50,6 +53,7 @@
         <button class="nav-link" data-nav="alpha" role="tab" aria-selected="false" type="button">Alphabet (44)</button>
         <button class="nav-link" data-nav="path" role="tab" aria-selected="false" type="button">Learning Path</button>
         <button class="nav-link" data-nav="grammar" role="tab" aria-selected="false" type="button">Grammar</button>
+        <button class="nav-link" data-nav="dialogues" role="tab" aria-selected="false" type="button">Dialogues</button>
         <button class="nav-link" data-nav="chat" role="tab" aria-selected="false" type="button">Chat Tutor</button>
         <button class="nav-link" data-nav="cards" role="tab" aria-selected="false" type="button">Word Cards</button>
         <button class="nav-link" data-nav="quiz" role="tab" aria-selected="false" type="button">Play Quiz</button>
@@ -208,6 +212,23 @@
         <div id="grammar-detail" class="hidden"></div>
       </section>
 
+      <!-- ============ 3C. INTERACTIVE DIALOGUES ============ -->
+      <section id="view-dialogues" class="view hidden" aria-label="Interactive Spoken Pashto Dialogues">
+        <div class="section-head">
+          <div>
+            <h2>Real-Life Dialogues (<span class="ps" lang="ps">خبرې اترې</span>)</h2>
+            <p>Two natural native voices (<span class="mono">GulNawaz</span> &amp; <span class="mono">Latifa</span>) speaking real conversations — bazaar, tea house, meeting elders, directions, and family dinner.</p>
+          </div>
+          <div class="progress-row" style="min-width:170px;">
+            <div class="progress-track"><div class="progress-fill green" id="dlg-progress-bar" style="width:0%"></div></div>
+            <span class="mono" id="dlg-progress-text">0/6</span>
+          </div>
+        </div>
+
+        <div class="dialogue-grid" id="dlg-list"></div>
+        <div id="dlg-detail" class="hidden"></div>
+      </section>
+
       <!-- ============ 4. CHAT TUTOR ============ -->
       <section id="view-chat" class="view hidden" aria-label="Interactive Pashto Chat Tutor">
         <div class="section-head">
@@ -297,6 +318,16 @@
             <h3>Letter Detective</h3>
             <p>Listen to any of the 44 native Pashto letter sounds and spot the matching letter!</p>
           </button>
+          <button class="quiz-mode-card" data-quiz="audio-word" type="button">
+            <div style="font-size:1.5rem;">🎧</div>
+            <h3>Blind Audio Match</h3>
+            <p>No text clues first! Listen to native Pashto audio just like a 2-year-old and pick the meaning.</p>
+          </button>
+          <button class="quiz-mode-card" data-quiz="audio-letter" type="button">
+            <div style="font-size:1.5rem;">🔊</div>
+            <h3>Ear Trainer (Tricky Pairs)</h3>
+            <p>Train your ear on look-alike sound pairs like <span class="ps" lang="ps">ټ/ت</span>, <span class="ps" lang="ps">ډ/د</span>, <span class="ps" lang="ps">څ/ځ</span>, and <span class="ps" lang="ps">ښ/ش</span>.</p>
+          </button>
         </div>
 
         <div class="card quiz-arena hidden" id="quiz-arena"></div>
@@ -307,13 +338,13 @@
         <div class="section-head">
           <div>
             <h2>Deploy &amp; Build Your Mobile App</h2>
-            <p>Your entire curriculum and all <span id="deploy-clip-count">357</span> native Pashto MP3 clips are cleanly decoupled so you can deploy this website in 2 minutes or build a full iOS/Android app.</p>
+            <p>Your entire curriculum and <span id="deploy-clip-count">393</span> native Pashto MP3 clips (both female &amp; male voices!) are cleanly decoupled so you can deploy this website in 2 minutes or build a full iOS/Android app.</p>
           </div>
         </div>
 
         <div class="card card-pad" style="margin-bottom:16px;">
           <h3 style="margin:0 0 4px;">1. Export &amp; Reuse Your Structured Data</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">All 5 JSON files include exact relative paths to each MP3 clip (<span class="mono">audioLetter</span>, <span class="mono">audioWord</span>, <span class="mono">audioExample</span>, <span class="mono">audioSentence</span>, <span class="mono">audio</span>) — drop them straight into Flutter, React Native, Swift, or Kotlin.</p>
+          <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">All 6 JSON files include exact relative paths to each MP3 clip (<span class="mono">audioLetter</span>, <span class="mono">audioWord</span>, <span class="mono">audioExample</span>, <span class="mono">audioSentence</span>, <span class="mono">audio</span>) — drop them straight into Flutter, React Native, Swift, or Kotlin.</p>
           <div class="data-links" id="data-links"></div>
         </div>
 
@@ -351,14 +382,10 @@ npx cap sync</pre>
           </article>
 
           <article class="card card-pad">
-            <h3 style="margin:0 0 6px;">5. Add Words or Swap Native Voice</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">Edit <span class="mono">data/vocab.json</span> or <span class="mono">data/grammar.json</span>, or switch between female (<span class="mono">Latifa</span>) and male (<span class="mono">GulNawaz</span>) Afghan Pashto neural voices anytime:</p>
+            <h3 style="margin:0 0 6px;">5. Add Words or Regenerate Both Voices</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">Edit <span class="mono">data/vocab.json</span>, <span class="mono">data/grammar.json</span>, or <span class="mono">data/dialogues.json</span> and regenerate both female (<span class="mono">audio/</span>) and male (<span class="mono">audio_male/</span>) packs in one command:</p>
             <pre class="code-block">pip install edge-tts
-# Female (warm teacher, default)
-python3 scripts/generate_audio.py --voice ps-AF-LatifaNeural
-
-# Male voice (regenerate all MP3s)
-python3 scripts/generate_audio.py --voice ps-AF-GulNawazNeural --force</pre>
+python3 scripts/generate_audio.py --both-voices</pre>
           </article>
         </div>
 
@@ -384,12 +411,13 @@ python3 scripts/generate_audio.py --voice ps-AF-GulNawazNeural --force</pre>
     <div class="container footer-row">
       <div>
         <strong style="color:var(--ink);">Pashto Buddy</strong> <span class="ps" lang="ps">پښتو ملګری</span> ·
-        Native audio: <span class="mono">ps-AF-LatifaNeural</span> (silence-trimmed MP3) · Written transliteration covers Soft (<span class="mono">ṣh/ž</span>) &amp; Hard (<span class="mono">kh/g</span>) dialects.
+        Native voices: <span class="mono">ps-AF-LatifaNeural</span> &amp; <span class="mono">ps-AF-GulNawazNeural</span> · Written transliteration covers Soft (<span class="mono">ṣh/ž</span>) &amp; Hard (<span class="mono">kh/g</span>) dialects.
       </div>
       <div class="footer-links">
         <button data-nav="alpha" type="button">Alphabet</button>
         <button data-nav="path" type="button">Path</button>
         <button data-nav="grammar" type="button">Grammar</button>
+        <button data-nav="dialogues" type="button">Dialogues</button>
         <button data-nav="chat" type="button">Tutor Bot</button>
         <button data-nav="deploy" type="button">Deploy &amp; App Guide</button>
       </div>

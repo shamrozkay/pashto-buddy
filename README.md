@@ -10,23 +10,20 @@ pashto-buddy/
 ├── styles.css              # Warm parchment, lapis-teal & saffron design system (Light + Dark)
 ├── app.js                  # Instant Web Audio MP3 buffer engine + Tutor, Path, Cards & Quiz
 ├── manifest.json           # PWA manifest for iPhone/Android home-screen installation
-├── sw.js                   # Offline Service Worker (caches app + all 357 MP3 audio files)
+├── sw.js                   # Offline Service Worker (caches app + both native voice packs)
 ├── assets/                 # Custom mascot icon (192/512/favicon) & hero illustration
 ├── data/                   # Clean, reusable JSON curriculum (drop into ANY app!)
 │   ├── alphabet.json       # All 44 Pashto letters, shapes, sounds, dialect tips & MP3 paths
 │   ├── vocab.json          # 125 words, everyday phrases & proverbs with examples & MP3 paths
 │   ├── grammar.json        # 7 interactive grammar lessons, tables, quizzes & MP3 paths
+│   ├── dialogues.json      # 6 real-life dual-voice conversations + comprehension checks
 │   ├── stages.json         # 6 progressive learning stages (Age 2 → Fluent)
 │   ├── sentences.json      # 10 SOV & past-ergative sentence-builder challenges
-│   └── audio-manifest.json # Voice metadata & total audio pack size
-├── audio/                  # 357 silence-trimmed native Afghan Pashto MP3 clips
-│   ├── letters/            # 01.mp3 – 44.mp3 (all 44 letter names)
-│   ├── letter_words/       # 01.mp3 – 44.mp3 (example word for each letter)
-│   ├── words/              # w-salam.mp3, p-sahar.mp3, a-mor-dua.mp3, ... (125 items)
-│   ├── grammar/            # gr-g1.mp3 – gr-s3.mp3 (21 grammar audio examples)
-│   └── examples/           # example sentences & sentence-builder clips
+│   └── audio-manifest.json # Dual-voice metadata & total audio pack size
+├── audio/                  # 393 clips — Female (ps-AF-LatifaNeural) + dual-voice dialogues
+├── audio_male/             # 357 clips — Male (ps-AF-GulNawazNeural), mirroring audio/ paths
 └── scripts/
-    └── generate_audio.py   # Regenerate/add MP3s with Latifa (female) or GulNawaz (male)
+    └── generate_audio.py   # Regenerate both voice packs with --both-voices
 ```
 
 ---
