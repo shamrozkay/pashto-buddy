@@ -142,5 +142,101 @@
       "answerIndex": 0,
       "explain": "څاڅکی څاڅکی دریاب کېږي = \"Drop by drop becomes a river!\""
     }
+  },
+  {
+    "id": "dlg-clinic",
+    "order": 7,
+    "icon": "🩺",
+    "level": "Beginner",
+    "title": "At the Clinic & Pharmacy",
+    "psTitle": "په کلینیک کې",
+    "setting": "Telling a doctor you have a headache and fever, and getting simple care advice.",
+    "tip": "To say something hurts in Pashto, use مې (my) + body part + درد کوي (dard kawī), e.g., سر مې درد کوي (my head hurts!).",
+    "lines": [
+      { "id": "d7-1", "speaker": "Doctor", "voice": "female", "ps": "سلام وروره! مهرباني کښېنئ. څه تکلیف لرئ؟", "soft": "salām wrōra! mihrabānī kṣhēnəi. tsə taklīf larəi?", "hard": "salām wrōra! mihrabānī kēnəi. tsə taklīf larəi?", "en": "Hello brother! Please sit down. What is bothering you?", "audio": "audio/dialogues/d7-1.mp3" },
+      { "id": "d7-2", "speaker": "Patient", "voice": "male", "ps": "ډاکټرې، زما سر ډېر درد کوي او لږ تبه لرم.", "soft": "ḍākṭarē, zmā sar ḍēr dard kawī aw ləž taba laram.", "hard": "ḍākṭarē, zmā sar ḍēr dard kawī aw ləg taba laram.", "en": "Doctor, my head hurts a lot and I have a little fever.", "audio": "audio/dialogues/d7-2.mp3" },
+      { "id": "d7-3", "speaker": "Doctor", "voice": "female", "ps": "څو ورځې کېږي چې ناروغ یاست؟", "soft": "tsō wradzē kēžī chē nārōgh yāst?", "hard": "tsō wradzē kēgī chē nārōgh yāst?", "en": "How many days have you been unwell?", "audio": "audio/dialogues/d7-3.mp3" },
+      { "id": "d7-4", "speaker": "Patient", "voice": "male", "ps": "له پرون راهیسې داسې یم، ښه خوب مې ونه کړ.", "soft": "lə parūn rāhīsē dāsē yam, ṣha khōb mē wuna kəṛ.", "hard": "lə parūn rāhīsē dāsē yam, kha khōb mē wuna kəṛ.", "en": "I have been like this since yesterday; I did not sleep well.", "audio": "audio/dialogues/d7-4.mp3" },
+      { "id": "d7-5", "speaker": "Doctor", "voice": "female", "ps": "اندېښنه مه کوئ. ګرمې اوبه وڅښئ، آرام وکړئ او دا دوا واخلئ.", "soft": "andēṣhna ma kawəi. garmē ōbə wutsṣhəi, ārām wukṛəi aw dā dawā wākhləi.", "hard": "andēkhna ma kawəi. garmē ōbə wutskhəi, ārām wukṛəi aw dā dawā wākhləi.", "en": "Don't worry. Drink warm water, rest, and take this medicine.", "audio": "audio/dialogues/d7-5.mp3" },
+      { "id": "d7-6", "speaker": "Patient", "voice": "male", "ps": "ډېره مننه ډاکټرې! خدای دې تاسو ته خیر درکړي.", "soft": "ḍēra manana ḍākṭarē! khudāy dē tāsū ta khayr darkṛī.", "hard": "ḍēra manana ḍākṭarē! khudāy dē tāsū ta khayr darkṛī.", "en": "Thank you very much, Doctor! May God bless you with goodness.", "audio": "audio/dialogues/d7-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "How do you say \"my head hurts\" in Pashto?",
+      "options": ["زما سر درد کوي", "زما کتاب لوی دی", "ګرمې اوبه راوړه"],
+      "answerIndex": 0,
+      "explain": "سر (head) + درد کوي (hurts / gives pain)!"
+    }
+  },
+  {
+    "id": "dlg-phone",
+    "order": 8,
+    "icon": "📱",
+    "level": "Intermediate",
+    "title": "Phone Call & Catching Up",
+    "psTitle": "په ټیلیفون خبرې",
+    "setting": "Calling a close friend to check in and invite them over for evening tea.",
+    "tip": "When answering warmly, people often say څه حال دی؟ (what's the news/how are things?) or ستړی مه شې (may you not be tired!).",
+    "lines": [
+      { "id": "d8-1", "speaker": "Zara", "voice": "female", "ps": "سلام علیکم بلال! څنګه یې؟ څه حال دی؟", "soft": "salām alaykum Bilāl! tsanga yē? tsə ḥāl day?", "hard": "salām alaykum Bilāl! tsanga yē? tsə ḥāl day?", "en": "Hello Bilal! How are you? How are things?", "audio": "audio/dialogues/d8-1.mp3" },
+      { "id": "d8-2", "speaker": "Bilal", "voice": "male", "ps": "وعلیکم سلام زارا! شکر دی، زه جوړ یم. ته څه کوې؟", "soft": "wa alaykum salām Zārā! shukr day, zə jōṛ yam. tə tsə kawē?", "hard": "wa alaykum salām Zārā! shukr day, zə jōṛ yam. tə tsə kawē?", "en": "Hello Zara! Thank God, I am well. What are you doing?", "audio": "audio/dialogues/d8-2.mp3" },
+      { "id": "d8-3", "speaker": "Zara", "voice": "female", "ps": "اوس له کاره کور ته راورسېدم. نن ماښام وزګار یې؟", "soft": "ōs lə kāra kōr ta rāwarsēdam. nan māṣhām wuzgār yē?", "hard": "ōs lə kāra kōr ta rāwarsēdam. nan mākhām wuzgār yē?", "en": "I just got home from work. Are you free this evening?", "audio": "audio/dialogues/d8-3.mp3" },
+      { "id": "d8-4", "speaker": "Bilal", "voice": "male", "ps": "هو، له لمانځه وروسته وزګار یم! څه پروګرام دی؟", "soft": "hō, lə lmāndzə wrūsta wuzgār yam! tsə prōgrām day?", "hard": "hō, lə lmāndzə wrūsta wuzgār yam! tsə prōgrām day?", "en": "Yes, after prayer I'm free! What's the plan?", "audio": "audio/dialogues/d8-4.mp3" },
+      { "id": "d8-5", "speaker": "Zara", "voice": "female", "ps": "زموږ کور ته راشه! مور به تازه شنه چای او کلچې پخې کړي.", "soft": "zmūž kōr ta rāsha! mōr ba tāza shna chāy aw kulchē pakhē kṛī.", "hard": "zmūg kōr ta rāsha! mōr ba tāza shna chāy aw kulchē pakhē kṛī.", "en": "Come to our house! Mom will make fresh green tea and sweet biscuits.", "audio": "audio/dialogues/d8-5.mp3" },
+      { "id": "d8-6", "speaker": "Bilal", "voice": "male", "ps": "انشاالله خامخا به درشم! د خدای په امان.", "soft": "inshāAllāh khāmakhā ba darsham! da khudāy pa amān.", "hard": "inshāAllāh khāmakhā ba darsham! da khudāy pa amān.", "en": "God willing, I will definitely come over! Goodbye.", "audio": "audio/dialogues/d8-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "What does خامخا به درشم (khāmakhā ba darsham) mean?",
+      "options": ["I will definitely come to you!", "I am going to sleep", "Please call later"],
+      "answerIndex": 0,
+      "explain": "خامخا = definitely / for sure, به = future particle, درشم = I come to you!"
+    }
+  },
+  {
+    "id": "dlg-wedding",
+    "order": 9,
+    "icon": "🥁",
+    "level": "Intermediate",
+    "title": "At a Pashtun Wedding",
+    "psTitle": "په واده کې",
+    "setting": "Celebrating with music, attan dancing, warm blessings, and Kabuli palaw.",
+    "tip": "At weddings and happy news, say مبارک شه (mubārak sha — congratulations!) and listen for the joyful reply ستا هم مبارک شه!",
+    "lines": [
+      { "id": "d9-1", "speaker": "Guest", "voice": "male", "ps": "واده مو مبارک شه! خدای دې یې نیکمرغه کړي!", "soft": "wādə mō mubārak sha! khudāy dē yē nēkmargha kṛī!", "hard": "wādə mō mubārak sha! khudāy dē yē nēkmargha kṛī!", "en": "Congratulations on the wedding! May God make it blessed and joyful!", "audio": "audio/dialogues/d9-1.mp3" },
+      { "id": "d9-2", "speaker": "Host", "voice": "female", "ps": "ډېره مننه، هر کله راشئ! نن ښه اتڼ دی.", "soft": "ḍēra manana, har kala rāshəi! nan ṣha ataṇ day.", "hard": "ḍēra manana, har kala rāshəi! nan kha ataṇ day.", "en": "Thank you so much, welcome anytime! Today there's wonderful attan dancing.", "audio": "audio/dialogues/d9-2.mp3" },
+      { "id": "d9-3", "speaker": "Guest", "voice": "male", "ps": "واه، ډول او رباب ډېر خوند کوي! زه هم اتڼ زده کوم.", "soft": "wāh, ḍōl aw rabāb ḍēr khwand kawī! zə ham ataṇ zdə kawəm.", "hard": "wāh, ḍōl aw rabāb ḍēr khwand kawī! zə ham ataṇ zdə kawəm.", "en": "Wow, the drum and rabab sound amazing! I'm learning attan too.", "audio": "audio/dialogues/d9-3.mp3" },
+      { "id": "d9-4", "speaker": "Host", "voice": "female", "ps": "لومړی راځه قابلي پلاو وخوره، بیا اتڼ ته لاړ شه!", "soft": "lūmṛay rādza qābulī palāw wukhōra, byā ataṇ ta lāṛ sha!", "hard": "lūmṛay rādza qābulī palāw wukhōra, byā ataṇ ta lāṛ sha!", "en": "First come eat Kabuli palaw, then go join the attan circle!", "audio": "audio/dialogues/d9-4.mp3" },
+      { "id": "d9-5", "speaker": "Guest", "voice": "male", "ps": "واو! د قابلي پلاو بوی تر دې ځایه راځي!", "soft": "wāw! da qābulī palāw būy tar dē dzāya rādzī!", "hard": "wāw! da qābulī palāw būy tar dē dzāya rādzī!", "en": "Wow! The aroma of Kabuli palaw reaches all the way here!", "audio": "audio/dialogues/d9-5.mp3" },
+      { "id": "d9-6", "speaker": "Host", "voice": "female", "ps": "نوش جان! دا زموږ مېلمستیا ده، په مینه یې وخورئ.", "soft": "nōsh-e jān! dā zmūž mēlmastyā da, pa mīna yē wukhōrəi.", "hard": "nōsh-e jān! dā zmūg mēlmastyā da, pa mīna yē wukhōrəi.", "en": "Enjoy! This is our hospitality — please eat with love.", "audio": "audio/dialogues/d9-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "What cultural value is named in the last line (مېلمستیا)?",
+      "options": ["Hospitality to guests", "Studying grammar", "Closing the shop"],
+      "answerIndex": 0,
+      "explain": "مېلمستیا (mēlmastyā) = warm Pashtun hospitality, welcoming guests generously!"
+    }
+  },
+  {
+    "id": "dlg-weather",
+    "order": 10,
+    "icon": "🌦️",
+    "level": "Beginner",
+    "title": "Weather, Rain & Spring",
+    "psTitle": "هوا او پسرلی",
+    "setting": "Talking about cool morning rain and the beauty of spring mountains.",
+    "tip": "Weather phrases often use دی (is) or ورېږي (is falling/raining): باران ورېږي (it is raining), واوره ورېږي (it is snowing)!",
+    "lines": [
+      { "id": "d10-1", "speaker": "Tariq", "voice": "male", "ps": "سهار مو په خیر! نن هوا څنګه ده؟", "soft": "sahār mō pa khayr! nan hawā tsanga da?", "hard": "sahār mō pa khayr! nan hawā tsanga da?", "en": "Good morning! How is the weather today?", "audio": "audio/dialogues/d10-1.mp3" },
+      { "id": "d10-2", "speaker": "Mina", "voice": "female", "ps": "نن هوا ډېره ښه ده، خو بهر لږ باران ورېږي.", "soft": "nan hawā ḍēra ṣha da, khō bahar ləž bārān wrēžī.", "hard": "nan hawā ḍēra kha da, khō bahar ləg bārān wrēgī.", "en": "Today the weather is very nice, though it's raining a little outside.", "audio": "audio/dialogues/d10-2.mp3" },
+      { "id": "d10-3", "speaker": "Tariq", "voice": "male", "ps": "آیا سړه ده؟ کوټ واغوندم؟", "soft": "āyā saṛa da? kōṭ wāghūndam?", "hard": "āyā saṛa da? kōṭ wāghūndam?", "en": "Is it cold? Should I wear a coat?", "audio": "audio/dialogues/d10-3.mp3" },
+      { "id": "d10-4", "speaker": "Mina", "voice": "female", "ps": "هو، لږ سړه ده! خپله توره چترۍ هم مه هېروه.", "soft": "hō, ləž saṛa da! khpəla tōra chatrəi ham ma hērawa.", "hard": "hō, ləg saṛa da! khpəla tōra chatrəi ham ma hērawa.", "en": "Yes, a bit chilly! Don't forget your black umbrella too.", "audio": "audio/dialogues/d10-4.mp3" },
+      { "id": "d10-5", "speaker": "Tariq", "voice": "male", "ps": "زه پسرلی ډېر خوښوم، غرونه شنه کېږي او ګلونه غوړېږي.", "soft": "zə psarlay ḍēr khwaṣhawəm, ghrūna shnə kēžī aw gulūna ghwaṛēžī.", "hard": "zə psarlay ḍēr khwakhawəm, ghrūna shnə kēgī aw gulūna ghwaṛēgī.", "en": "I love spring — the mountains turn green and flowers bloom.", "audio": "audio/dialogues/d10-5.mp3" },
+      { "id": "d10-6", "speaker": "Mina", "voice": "female", "ps": "رښتیا ده! له باران وروسته هوا ډېره تازه وي.", "soft": "riṣhtyā da! lə bārān wrūsta hawā ḍēra tāza wī.", "hard": "rikhtyā da! lə bārān wrūsta hawā ḍēra tāza wī.", "en": "That's true! After rain, the air feels so fresh.", "audio": "audio/dialogues/d10-6.mp3" }
+    ],
+    "quiz": {
+      "prompt": "How do you say \"it is raining\" in Pashto?",
+      "options": ["باران ورېږي", "هوا ګرمه ده", "زه کتاب لولم"],
+      "answerIndex": 0,
+      "explain": "باران (rain) + ورېږي (falls/rains) — and for snow, just swap in واوره (waura)!"
+    }
   }
 ]

@@ -1,0 +1,594 @@
+[
+  {
+    "id": "poet-rahman-flowers",
+    "order": 1,
+    "category": "Rahman Baba",
+    "form": "Ghazal Couplet",
+    "icon": "🌹",
+    "title": "Sow Flowers, Not Thorns",
+    "psTitle": "کر د ګلو کړه",
+    "author": "Rahman Baba",
+    "era": "17th c. (c. 1653–1711)",
+    "theme": "Kindness & Ethics",
+    "sourceNote": "Public domain · Diwan-e-Rahman Baba (opening couplet)",
+    "culturalNote": "Perhaps the most quoted single couplet in all of Pashto literature — recited by elders, teachers, and children across Afghanistan and Khyber Pakhtunkhwa.",
+    "lines": [
+      {
+        "id": "pr-fl-1",
+        "ps": "کر د ګلو کړه چې سیمه دې ګلزار شي",
+        "soft": "kar da gulō kṛa chē sīma dē gulzār shī",
+        "hard": "kar da gulō kṛa chē sīma dē gulzār shī",
+        "en": "Plant flowers, so that your land becomes a garden,",
+        "audio": "audio/poetry/pr-fl-1.mp3"
+      },
+      {
+        "id": "pr-fl-2",
+        "ps": "اغزي مه کره په پښو کې به دې خار شي",
+        "soft": "aghzī ma kara pa pṣhō kē ba dē khār shī",
+        "hard": "aghzī ma kara pa pkhō kē ba dē khār shī",
+        "en": "Do not plant thorns, for they will pierce your own feet.",
+        "audio": "audio/poetry/pr-fl-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "ګلزار", "soft": "gulzār", "hard": "gulzār", "en": "rose garden / blooming land" },
+      { "ps": "اغزي", "soft": "aghzī", "hard": "aghzī", "en": "thorns" },
+      { "ps": "پښې", "soft": "pṣhē", "hard": "pkhē", "en": "feet" },
+      { "ps": "خار", "soft": "khār", "hard": "khār", "en": "thorn / splinter" }
+    ],
+    "quiz": {
+      "prompt": "What does Rahman Baba warn will happen if you plant thorns (اغزي)?",
+      "options": ["They will pierce your own feet", "They will turn into gold", "Rain will stop falling"],
+      "answerIndex": 0,
+      "explain": "په پښو کې به دې خار شي — \"they will become a thorn in your own feet!\""
+    }
+  },
+  {
+    "id": "poet-rahman-tree",
+    "order": 2,
+    "category": "Rahman Baba",
+    "form": "Ghazal Couplet",
+    "icon": "🌳",
+    "title": "Return Wrong with Kindness",
+    "psTitle": "که بل بد کاندي",
+    "author": "Rahman Baba",
+    "era": "17th c. (c. 1653–1711)",
+    "theme": "Forgiveness & Humility",
+    "sourceNote": "Public domain · Diwan-e-Rahman Baba",
+    "culturalNote": "This couplet reminds listeners that generous, fruitful souls often face criticism — just as people throw stones at a tree heavy with sweet fruit.",
+    "lines": [
+      {
+        "id": "pr-tr-1",
+        "ps": "که بل بد کاندي ته ښه ور سره وکړه",
+        "soft": "ka bal bad kāndī tə ṣha war sara wukṛa",
+        "hard": "ka bal bad kāndī tə kha war sara wukṛa",
+        "en": "Even if another does wrong, do good to them;",
+        "audio": "audio/poetry/pr-tr-1.mp3"
+      },
+      {
+        "id": "pr-tr-2",
+        "ps": "هر یو نخل چې میوه لري سنګ سار شي",
+        "soft": "har yaw nakhal chē mēwa larī sang-sār shī",
+        "hard": "har yaw nakhal chē mēwa larī sang-sār shī",
+        "en": "Every tree that bears fruit gets pelted with stones.",
+        "audio": "audio/poetry/pr-tr-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "نخل", "soft": "nakhal", "hard": "nakhal", "en": "tree / palm tree" },
+      { "ps": "میوه", "soft": "mēwa", "hard": "mēwa", "en": "fruit" },
+      { "ps": "ور سره", "soft": "war sara", "hard": "war sara", "en": "with him / with her" },
+      { "ps": "سنګ سار", "soft": "sang-sār", "hard": "sang-sār", "en": "struck with stones" }
+    ],
+    "quiz": {
+      "prompt": "Why does Rahman Baba compare a good person to a fruit-bearing tree?",
+      "options": ["Because fruit is expensive", "Because people throw stones at it, yet it keeps giving", "Because trees grow slowly"],
+      "answerIndex": 1,
+      "explain": "هر یو نخل چې میوه لري سنګ سار شي — good deeds still draw envy, yet stay noble!"
+    }
+  },
+  {
+    "id": "poet-rahman-craft",
+    "order": 3,
+    "category": "Rahman Baba",
+    "form": "Ghazal Couplet",
+    "icon": "💎",
+    "title": "The Treasure of Skill",
+    "psTitle": "ګنج د خپل هنر",
+    "author": "Rahman Baba",
+    "era": "17th c. (c. 1653–1711)",
+    "theme": "Wisdom & Craft",
+    "sourceNote": "Public domain · Diwan-e-Rahman Baba (Kamil & Momand edition)",
+    "culturalNote": "Notice the classic Pashto contrast between worldly wealth (سیم و زر — silver and gold) and inner mastery (هنر — art, craft, or skill).",
+    "lines": [
+      {
+        "id": "pr-cr-1",
+        "ps": "دنیادار که دنیادار په سیم و زر دی",
+        "soft": "dunyādār ka dunyādār pa sīm wa zar day",
+        "hard": "dunyādār ka dunyādār pa sīm wa zar day",
+        "en": "The worldly person may be rich in silver and gold,",
+        "audio": "audio/poetry/pr-cr-1.mp3"
+      },
+      {
+        "id": "pr-cr-2",
+        "ps": "هنرمندو سره ګنج د خپل هنر دی",
+        "soft": "hunarmandō sara ganj da khpəl hunar day",
+        "hard": "hunarmandō sara ganj da khpəl hunar day",
+        "en": "Yet the artisan carries the treasure of their own craft.",
+        "audio": "audio/poetry/pr-cr-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "سیم و زر", "soft": "sīm wa zar", "hard": "sīm wa zar", "en": "silver and gold" },
+      { "ps": "هنرمند", "soft": "hunarmand", "hard": "hunarmand", "en": "artist / skilled person" },
+      { "ps": "ګنج", "soft": "ganj", "hard": "ganj", "en": "treasure" },
+      { "ps": "خپل", "soft": "khpəl", "hard": "khpəl", "en": "one's own" }
+    ],
+    "quiz": {
+      "prompt": "What does ګنج د خپل هنر mean?",
+      "options": ["Treasure of one's own skill/art", "A house of stone", "A bag of silver"],
+      "answerIndex": 0,
+      "explain": "ګنج = treasure, خپل = one's own, هنر = skill / art / craft!"
+    }
+  },
+  {
+    "id": "poet-rahman-world-good",
+    "order": 4,
+    "category": "Rahman Baba",
+    "form": "Ghazal Excerpt",
+    "icon": "☀️",
+    "title": "There Is No Fault in the World",
+    "psTitle": "ښه ده ښه ده دا دنیا",
+    "author": "Rahman Baba",
+    "era": "17th c. (c. 1653–1711)",
+    "theme": "Optimism & Self-Reflection",
+    "sourceNote": "Public domain · Diwan-e-Rahman Baba (56-couplet poem, selected couplets)",
+    "culturalNote": "Rahman Baba was famed for simple, direct Pashto — even learners who just finished Stage 3 can read almost every word of these four short lines!",
+    "lines": [
+      {
+        "id": "pr-wg-1",
+        "ps": "ښه ده ښه ده دا دنیا",
+        "soft": "ṣha da ṣha da dā dunyā",
+        "hard": "kha da kha da dā dunyā",
+        "en": "Good, oh good is this world,",
+        "audio": "audio/poetry/pr-wg-1.mp3"
+      },
+      {
+        "id": "pr-wg-2",
+        "ps": "چې توښه ده د عقبیٰ",
+        "soft": "chē tōṣha da da uqbā",
+        "hard": "chē tōkha da da uqbā",
+        "en": "For it is the provision for the life to come.",
+        "audio": "audio/poetry/pr-wg-2.mp3"
+      },
+      {
+        "id": "pr-wg-3",
+        "ps": "په دنیا کې بدي نشته",
+        "soft": "pa dunyā kē badī nishta",
+        "hard": "pa dunyā kē badī nishta",
+        "en": "There is no evil in the world itself,",
+        "audio": "audio/poetry/pr-wg-3.mp3"
+      },
+      {
+        "id": "pr-wg-4",
+        "ps": "که بدي نه وي له تا",
+        "soft": "ka badī na wī lə tā",
+        "hard": "ka badī na wī lə tā",
+        "en": "If evil does not come from you.",
+        "audio": "audio/poetry/pr-wg-4.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "دنیا", "soft": "dunyā", "hard": "dunyā", "en": "world" },
+      { "ps": "توښه", "soft": "tōṣha", "hard": "tōkha", "en": "travel provisions / nourishment" },
+      { "ps": "بدي", "soft": "badī", "hard": "badī", "en": "badness / harm" },
+      { "ps": "نشته", "soft": "nishta", "hard": "nishta", "en": "there is not" }
+    ],
+    "quiz": {
+      "prompt": "According to the second couplet, where does fault actually come from?",
+      "options": ["The mountains", "Ourselves (که بدي نه وي له تا)", "The weather"],
+      "answerIndex": 1,
+      "explain": "He uses a gentle mirror: the world holds no harm unless we put harm into it!"
+    }
+  },
+  {
+    "id": "poet-khushal-lovers",
+    "order": 5,
+    "category": "Khushal Khan",
+    "form": "Tsulurey (Quatrain)",
+    "icon": "⚔️",
+    "title": "Steadfast Hearts",
+    "psTitle": "په عاشقانو څو څو خبرې شي",
+    "author": "Khushal Khan Khattak",
+    "era": "17th c. (1613–1689)",
+    "theme": "Courage & Devotion",
+    "sourceNote": "Public domain · Khushal Khan Khattak Diwan (tsulurey / 2 couplets)",
+    "culturalNote": "Known as the \"Father of Pashto Literature,\" Khushal Khan Khattak was both a tribal chief and a prolific poet who wrote thousands of couplets about honor, nature, love, and courage.",
+    "lines": [
+      {
+        "id": "pk-lv-1",
+        "ps": "په عاشقانو څو څو خبرې شي",
+        "soft": "pa āshiqānō tsō tsō khabarē shī",
+        "hard": "pa āshiqānō tsō tsō khabarē shī",
+        "en": "How many talks and trials arise over true lovers —",
+        "audio": "audio/poetry/pk-lv-1.mp3"
+      },
+      {
+        "id": "pk-lv-2",
+        "ps": "ورته لښکرې شي، تورې شي، زغرې شي",
+        "soft": "warta laṣhkarē shī, tūrē shī, zəghrē shī",
+        "hard": "warta lakhkarē shī, tūrē shī, zəghrē shī",
+        "en": "Armies, swords, and armor stand before them.",
+        "audio": "audio/poetry/pk-lv-2.mp3"
+      },
+      {
+        "id": "pk-lv-3",
+        "ps": "چې عاشقان دي چې صادقان دي",
+        "soft": "chē āshiqān dī chē ṣādiqān dī",
+        "hard": "chē āshiqān dī chē ṣādiqān dī",
+        "en": "Yet those who truly love, who are sincere,",
+        "audio": "audio/poetry/pk-lv-3.mp3"
+      },
+      {
+        "id": "pk-lv-4",
+        "ps": "عشق به یې کله له دله لېرې شي",
+        "soft": "ishq ba yē kala lə dila lērē shī",
+        "hard": "ishq ba yē kala lə dila lērē shī",
+        "en": "How could love ever leave their heart?",
+        "audio": "audio/poetry/pk-lv-4.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "لښکرې", "soft": "laṣhkarē", "hard": "lakhkarē", "en": "armies" },
+      { "ps": "تورې", "soft": "tūrē", "hard": "tūrē", "en": "swords (plural)" },
+      { "ps": "صادقان", "soft": "ṣādiqān", "hard": "ṣādiqān", "en": "truthful / sincere ones" },
+      { "ps": "لېرې", "soft": "lērē", "hard": "lērē", "en": "far away" }
+    ],
+    "quiz": {
+      "prompt": "Notice the dialect word لښکرې (armies). How is ښ pronounced in Soft vs Hard Pashto?",
+      "options": ["Soft: laṣhkarē · Hard: lakhkarē", "Soft: lāzkarē · Hard: lāskarē", "It stays silent"],
+      "answerIndex": 0,
+      "explain": "Toggle the dialect button in the header to see ښ flip between ṣh and kh right inside the poem!"
+    }
+  },
+  {
+    "id": "tappa-cliff-flower",
+    "order": 6,
+    "category": "Tappas",
+    "form": "Tappa / Landay (9 + 13 syllables)",
+    "icon": "⛰️",
+    "title": "Flower on the Mountainside",
+    "psTitle": "پاس په کمر ولاړه ګله",
+    "author": "Traditional Folk (Anonymous)",
+    "era": "Centuries-old oral tradition",
+    "theme": "Longing & Nature",
+    "sourceNote": "Public domain · Classic Pashto oral tappa / landay",
+    "culturalNote": "A tappa (also called landay) is the oldest living genre of Pashto folk poetry: always two unrhymed lines, strictly 9 syllables in the first line and 13 syllables in the second, traditionally composed and sung by women.",
+    "lines": [
+      {
+        "id": "tp-cf-1",
+        "ps": "پاس په کمر ولاړه ګله!",
+        "soft": "pās pa kamar walāṛa gula!",
+        "hard": "pās pa kamar walāṛa gula!",
+        "en": "O flower standing high on the mountainside!",
+        "audio": "audio/poetry/tp-cf-1.mp3"
+      },
+      {
+        "id": "tp-cf-2",
+        "ps": "نصیب د چا یې اوبه زه درخېژومه",
+        "soft": "naṣīb da chā yē ōbə zə darkhēžəma",
+        "hard": "naṣīb da chā yē ōbə zə darkhēgəma",
+        "en": "Whose destiny are you? Yet it is I who carry water up to you.",
+        "audio": "audio/poetry/tp-cf-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "کمر", "soft": "kamar", "hard": "kamar", "en": "cliff / steep mountainside" },
+      { "ps": "ولاړه", "soft": "walāṛa", "hard": "walāṛa", "en": "standing (fem.)" },
+      { "ps": "نصیب", "soft": "naṣīb", "hard": "naṣīb", "en": "destiny / fortune" },
+      { "ps": "درخېژومه", "soft": "darkhēžəma", "hard": "darkhēgəma", "en": "I bring/climb up to you" }
+    ],
+    "quiz": {
+      "prompt": "How many syllables make up a traditional Pashto tappa / landay?",
+      "options": ["9 in line 1, 13 in line 2 (22 total)", "5-7-5 (17 total)", "14 lines of 10 syllables"],
+      "answerIndex": 0,
+      "explain": "Every classic tappa/landay follows the iconic 9 + 13 syllable heartbeat!"
+    }
+  },
+  {
+    "id": "tappa-rose",
+    "order": 7,
+    "category": "Tappas",
+    "form": "Tappa / Landay (9 + 13 syllables)",
+    "icon": "🌷",
+    "title": "You Threw a Rose",
+    "psTitle": "په ګل ګلاب دې وویشتمه",
+    "author": "Traditional Folk (Anonymous)",
+    "era": "Centuries-old oral tradition",
+    "theme": "Playful Affection",
+    "sourceNote": "Public domain · Classic Pashto oral tappa / landay",
+    "culturalNote": "Notice the classic Pashto poetic phrase تر لاس دې جار شم (\"may I be sacrificed for your hand!\" — a warm blessing meaning \"bless your hands!\").",
+    "lines": [
+      {
+        "id": "tp-rs-1",
+        "ps": "په ګل ګلاب دې وویشتمه",
+        "soft": "pa gul gulāb dē wuwīshtama",
+        "hard": "pa gul gulāb dē wuwīshtama",
+        "en": "You tossed a rose toward me —",
+        "audio": "audio/poetry/tp-rs-1.mp3"
+      },
+      {
+        "id": "tp-rs-2",
+        "ps": "تر لاس دې جار شم دښمنانو ولیدمه",
+        "soft": "tar lās dē jār sham duṣhmanānō wulīdama",
+        "hard": "tar lās dē jār sham dukhmanānō wulīdama",
+        "en": "Blessed be your hand, yet envious eyes saw me!",
+        "audio": "audio/poetry/tp-rs-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "ګلاب", "soft": "gulāb", "hard": "gulāb", "en": "rose" },
+      { "ps": "لاس", "soft": "lās", "hard": "lās", "en": "hand" },
+      { "ps": "جار شم", "soft": "jār sham", "hard": "jār sham", "en": "bless you / I cherish you" },
+      { "ps": "ولیدمه", "soft": "wulīdama", "hard": "wulīdama", "en": "saw me (past tense)" }
+    ],
+    "quiz": {
+      "prompt": "What warm Pashto idiom appears in the second line?",
+      "options": ["تر لاس دې جار شم (bless your hand!)", "ستړی مه شئ (don't be tired)", "ډوډۍ تیاره ده (dinner is ready)"],
+      "answerIndex": 0,
+      "explain": "جار شم (jār sham / dzār sham) is a beloved term of gratitude and affection in Pashto!"
+    }
+  },
+  {
+    "id": "tappa-spring",
+    "order": 8,
+    "category": "Tappas",
+    "form": "Tappa / Landay (9 + 13 syllables)",
+    "icon": "🍂",
+    "title": "Spring Blossom & Autumn Leaf",
+    "psTitle": "زه د پسرلي تر ګل تازه وم",
+    "author": "Traditional Folk (Anonymous)",
+    "era": "Centuries-old oral tradition",
+    "theme": "Seasons & Separation",
+    "sourceNote": "Public domain · Classic Pashto oral tappa / landay",
+    "culturalNote": "Seasonal imagery — پسرلی (spring blossom) versus ژېړه/زېړه پاڼه (yellow autumn leaf) — is woven through almost every folk song sung around village gatherings.",
+    "lines": [
+      {
+        "id": "tp-sp-1",
+        "ps": "زه د پسرلي تر ګل تازه وم",
+        "soft": "zə da psarlī tar gul tāza wum",
+        "hard": "zə da psarlī tar gul tāza wum",
+        "en": "I used to be fresher than a spring blossom,",
+        "audio": "audio/poetry/tp-sp-1.mp3"
+      },
+      {
+        "id": "tp-sp-2",
+        "ps": "ستا په بېلتون کې لکه پاڼه زېړه شوم",
+        "soft": "stā pa bēltūn kē laka pāṇa zēṛa shum",
+        "hard": "stā pa bēltūn kē laka pāṇa zēṛa shum",
+        "en": "In your separation, I turned yellow like an autumn leaf.",
+        "audio": "audio/poetry/tp-sp-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "پسرلی", "soft": "psarlay", "hard": "psarlay", "en": "spring season" },
+      { "ps": "تازه", "soft": "tāza", "hard": "tāza", "en": "fresh" },
+      { "ps": "بېلتون", "soft": "bēltūn", "hard": "bēltūn", "en": "separation / longing" },
+      { "ps": "پاڼه", "soft": "pāṇa", "hard": "pāṇa", "en": "leaf (with retroflex ڼ!)" }
+    ],
+    "quiz": {
+      "prompt": "Which word in line 2 uses the unique retroflex Pashto letter ڼ?",
+      "options": ["پاڼه (leaf)", "زېړه (yellow)", "لکه (like)"],
+      "answerIndex": 0,
+      "explain": "پاڼه (pāṇa) has ڼ — curl your tongue back gently to pronounce it!"
+    }
+  },
+  {
+    "id": "tappa-candle",
+    "order": 9,
+    "category": "Tappas",
+    "form": "Tappa / Landay (9 + 13 syllables)",
+    "icon": "🕯️",
+    "title": "Rose Face & Candle Eyes",
+    "psTitle": "مخ دې ګلاب سترګې دې شمعې",
+    "author": "Traditional Folk (Anonymous)",
+    "era": "Centuries-old oral tradition",
+    "theme": "Beauty & Metaphor",
+    "sourceNote": "Public domain · Classic Pashto oral tappa / landay",
+    "culturalNote": "One of the signature double-metaphors of South & Central Asian poetry: the bee/bumblebee (بورا) drawn to the rose, and the moth (پتنګ) drawn to the candle flame!",
+    "lines": [
+      {
+        "id": "tp-cn-1",
+        "ps": "مخ دې ګلاب سترګې دې شمعې",
+        "soft": "makh dē gulāb stargē dē sham'ē",
+        "hard": "makh dē gulāb stargē dē sham'ē",
+        "en": "Your face is a rose, your eyes are candles,",
+        "audio": "audio/poetry/tp-cn-1.mp3"
+      },
+      {
+        "id": "tp-cn-2",
+        "ps": "نه پرې پوهېږم چې بورا که پتنګه شمه",
+        "soft": "na prē pōhēžəm chē bōrā ka patanga shama",
+        "hard": "na prē pōhēgəm chē bōrā ka patanga shama",
+        "en": "I don't know whether to become a bumblebee or a moth!",
+        "audio": "audio/poetry/tp-cn-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "مخ", "soft": "makh", "hard": "makh", "en": "face" },
+      { "ps": "سترګې", "soft": "stargē", "hard": "stargē", "en": "eyes" },
+      { "ps": "بورا", "soft": "bōrā", "hard": "bōrā", "en": "bumblebee (drawn to roses)" },
+      { "ps": "پتنګه", "soft": "patanga", "hard": "patanga", "en": "moth (drawn to candlelight)" }
+    ],
+    "quiz": {
+      "prompt": "Why does the speaker debate between becoming a بورا (bee) or پتنګه (moth)?",
+      "options": ["Because roses attract bees and candles attract moths", "Because they are hungry", "Because it is raining"],
+      "answerIndex": 0,
+      "explain": "Classic poetic symmetry linking \"rose face\" → bee and \"candle eyes\" → moth!"
+    }
+  },
+  {
+    "id": "song-larsha-pekhawar",
+    "order": 10,
+    "category": "Folk Songs",
+    "form": "Traditional Folk Song (Spoken Recitation)",
+    "icon": "🎶",
+    "title": "Lārsha Pēṣhawar Ta",
+    "psTitle": "لاړ شه پېښور ته",
+    "author": "Traditional Folk Anthem",
+    "era": "Classic oral folk song",
+    "theme": "Joy, Flowers & Culture",
+    "sourceNote": "Public domain · Traditional chorus & classic Gudar folk verse only (spoken pronunciation recitation, not a musical track)",
+    "culturalNote": "One of the most joyful songs at Pashtun weddings and celebrations! You will hear the words تازہ ګلونه (fresh flowers) and درې څلور (three or four) repeated with clapping and rubab rhythm.",
+    "lines": [
+      {
+        "id": "sg-lp-1",
+        "ps": "لاړ شه پېښور ته کمیس تور ماله راوړه",
+        "soft": "lāṛ sha pēṣhawar ta kamīs tōr māla rāwṛa",
+        "hard": "lāṛ sha pēkhawar ta kamīs tōr māla rāwṛa",
+        "en": "Go to Peshawar and bring me a black shirt,",
+        "audio": "audio/poetry/sg-lp-1.mp3"
+      },
+      {
+        "id": "sg-lp-2",
+        "ps": "تازه تازه ګلونه درې څلور ماله راوړه",
+        "soft": "tāza tāza gulūna drē tsalōr māla rāwṛa",
+        "hard": "tāza tāza gulūna drē tsalōr māla rāwṛa",
+        "en": "Bring me three or four fresh, fresh flowers.",
+        "audio": "audio/poetry/sg-lp-2.mp3"
+      },
+      {
+        "id": "sg-lp-3",
+        "ps": "لیلا چې چېرته قدم ږدي، باجوړ ګلونه",
+        "soft": "Laylā chē chērta qadam ždī, Bājōṛ gulūna",
+        "hard": "Laylā chē chērta qadam gdī, Bājōṛ gulūna",
+        "en": "Wherever Laila places her step — O flowers of Bajaur,",
+        "audio": "audio/poetry/sg-lp-3.mp3"
+      },
+      {
+        "id": "sg-lp-4",
+        "ps": "هلته ګودر کې تازه کېږي ژېړ ګلونه",
+        "soft": "halta gūdar kē tāza kēžī žēṛ gulūna",
+        "hard": "halta gūdar kē tāza kēgī žēṛ gulūna",
+        "en": "There by the village stream, yellow flowers bloom fresh again.",
+        "audio": "audio/poetry/sg-lp-4.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "لاړ شه", "soft": "lāṛ sha", "hard": "lāṛ sha", "en": "go! / head off to" },
+      { "ps": "راوړه", "soft": "rāwṛa", "hard": "rāwṛa", "en": "bring (to me)" },
+      { "ps": "ګودر", "soft": "gūdar", "hard": "gūdar", "en": "village water-spring gathering spot" },
+      { "ps": "درې څلور", "soft": "drē tsalōr", "hard": "drē tsalōr", "en": "three or four" }
+    ],
+    "quiz": {
+      "prompt": "What two gifts does the famous chorus ask to be brought back from Peshawar?",
+      "options": ["A black shirt and 3–4 fresh flowers", "Tea and a horse", "A book and a pen"],
+      "answerIndex": 0,
+      "explain": "کمیس تور (black shirt) + تازه تازه ګلونه درې څلور (3–4 fresh flowers)!"
+    }
+  },
+  {
+    "id": "song-sar-zama",
+    "order": 11,
+    "category": "Folk Songs",
+    "form": "Sung Classical Kalam (Spoken Recitation)",
+    "icon": "🎵",
+    "title": "Sar Zamā Sāmān Zamā",
+    "psTitle": "سر زما سامان زما",
+    "author": "Rahman Baba",
+    "era": "17th c. · Sung in Sufi gatherings",
+    "theme": "Devotion & Rhythm",
+    "sourceNote": "Public domain · Diwan-e-Rahman Baba (commonly sung with rabab & tabla; spoken recitation here)",
+    "culturalNote": "Notice the hypnotic mirror rhythm — Rahman Baba reverses the two halves in line 2, creating an unforgettable chant that singers repeat in chorus!",
+    "lines": [
+      {
+        "id": "sg-sz-1",
+        "ps": "سر زما سامان زما، ځار شه تر جانان زما",
+        "soft": "sar zmā sāmān zmā, dzār sha tar jānān zmā",
+        "hard": "sar zmā sāmān zmā, dzār sha tar jānān zmā",
+        "en": "My head and my belongings — let them be offered for my Beloved,",
+        "audio": "audio/poetry/sg-sz-1.mp3"
+      },
+      {
+        "id": "sg-sz-2",
+        "ps": "ځار شه تر جانان زما، سر زما سامان زما",
+        "soft": "dzār sha tar jānān zmā, sar zmā sāmān zmā",
+        "hard": "dzār sha tar jānān zmā, sar zmā sāmān zmā",
+        "en": "Let them be offered for my Beloved — my head and my belongings.",
+        "audio": "audio/poetry/sg-sz-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "سر", "soft": "sar", "hard": "sar", "en": "head" },
+      { "ps": "سامان", "soft": "sāmān", "hard": "sāmān", "en": "goods / belongings" },
+      { "ps": "ځار", "soft": "dzār", "hard": "dzār", "en": "sacrificed / devoted" },
+      { "ps": "جانان", "soft": "jānān", "hard": "jānān", "en": "beloved (often the Divine in Sufi verse)" }
+    ],
+    "quiz": {
+      "prompt": "What poetic trick makes this sung ghazal feel so catchy and rhythmic?",
+      "options": ["The two halves reverse order in line 2", "It uses numbers 1–10", "Every word rhymes with water"],
+      "answerIndex": 0,
+      "explain": "Mirroring (A B / B A) makes classical kalam easy to chant and remember aloud!"
+    }
+  },
+  {
+    "id": "song-da-dunya",
+    "order": 12,
+    "category": "Folk Songs",
+    "form": "Sung Sufi Kalam (Spoken Recitation)",
+    "icon": "🌙",
+    "title": "Dā Dunyā Da Bē-Wafā",
+    "psTitle": "دا دنیا ده بې وفا",
+    "author": "Rahman Baba",
+    "era": "17th c. · Classic Sufi Qawwali Kalam",
+    "theme": "Impermanence & Peace",
+    "sourceNote": "Public domain · Diwan-e-Rahman Baba (selected couplets; spoken recitation here)",
+    "culturalNote": "One of the most famous Sufi kalams ever set to music in Pashto — its short, musical pairs of opposites (laughter/tears, stillness/noise) make it wonderfully easy for learners to absorb!",
+    "lines": [
+      {
+        "id": "sg-dd-1",
+        "ps": "دا دنیا ده بې وفا",
+        "soft": "dā dunyā da bē-wafā",
+        "hard": "dā dunyā da bē-wafā",
+        "en": "This world is fleeting (without lasting loyalty),",
+        "audio": "audio/poetry/sg-dd-1.mp3"
+      },
+      {
+        "id": "sg-dd-2",
+        "ps": "بې وفا ده بې بقا",
+        "soft": "bē-wafā da bē-baqā",
+        "hard": "bē-wafā da bē-baqā",
+        "en": "Fleeting and without permanence.",
+        "audio": "audio/poetry/sg-dd-2.mp3"
+      },
+      {
+        "id": "sg-dd-3",
+        "ps": "په ساعت کې یې خندا وي",
+        "soft": "pa sā'at kē yē khandā wī",
+        "hard": "pa sā'at kē yē khandā wī",
+        "en": "In one moment there is laughter,",
+        "audio": "audio/poetry/sg-dd-3.mp3"
+      },
+      {
+        "id": "sg-dd-4",
+        "ps": "په ساعت کې یې ژړا",
+        "soft": "pa sā'at kē yē žaṛā",
+        "hard": "pa sā'at kē yē žaṛā",
+        "en": "In the next moment there are tears.",
+        "audio": "audio/poetry/sg-dd-4.mp3"
+      }
+    ],
+    "vocabNotes": [
+      { "ps": "بې وفا", "soft": "bē-wafā", "hard": "bē-wafā", "en": "unfaithful / fleeting" },
+      { "ps": "بې بقا", "soft": "bē-baqā", "hard": "bē-baqā", "en": "impermanent" },
+      { "ps": "خندا", "soft": "khandā", "hard": "khandā", "en": "laughter" },
+      { "ps": "ژړا", "soft": "žaṛā", "hard": "žaṛā", "en": "tears / weeping" }
+    ],
+    "quiz": {
+      "prompt": "Which pair of opposite emotions appears in lines 3 and 4?",
+      "options": ["خندا (laughter) & ژړا (tears)", "ګرم (hot) & سوړ (cold)", "لوی (big) & کوچنی (small)"],
+      "answerIndex": 0,
+      "explain": "خندا (khandā) = laughter and ژړا (žaṛā) = weeping/tears!"
+    }
+  }
+]

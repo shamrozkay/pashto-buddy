@@ -21,6 +21,9 @@
     masteredLetters: [],
     masteredGrammar: [],
     masteredDialogues: [],
+    masteredPoetry: [],
+    srs: {},               // wordId -> { reps, interval, ease, due, lapses, lastRated }
+    srsReviews: 0,
     slowAudio: false,
     showTranslit: true,
     activeNav: 'home',
@@ -43,6 +46,9 @@
         masteredLetters: Array.isArray(p.masteredLetters) ? p.masteredLetters : [],
         masteredGrammar: Array.isArray(p.masteredGrammar) ? p.masteredGrammar : [],
         masteredDialogues: Array.isArray(p.masteredDialogues) ? p.masteredDialogues : [],
+        masteredPoetry: Array.isArray(p.masteredPoetry) ? p.masteredPoetry : [],
+        srs: p.srs && typeof p.srs === 'object' ? p.srs : {},
+        srsReviews: Number.isFinite(p.srsReviews) ? p.srsReviews : 0,
         messages: Array.isArray(p.messages) ? p.messages.slice(-40) : []
       };
     } catch {
@@ -60,6 +66,7 @@
   let SENTENCES = [];
   let GRAMMAR = [];
   let DIALOGUES = [];
+  let POETRY = [];
   let AUDIO_META = null;
 
   // Map audio/... -> audio_male/... when user selects GulNawaz (male voice)
@@ -401,6 +408,19 @@
     if (dBar) dBar.style.width = `${dPct}%`;
     if (dTxt) dTxt.textContent = `${state.masteredDialogues.length}/${DIALOGUES.length}`;
 
+    const pPct = POETRY.length ? Math.round((state.masteredPoetry.length / POETRY.length) * 100) : 0;
+    const pBar = document.getElementById('poetry-progress-bar');
+    const pTxt = document.getElementById('poetry-progress-text');
+    if (pBar) pBar.style.width = `${pPct}%`;
+    if (pTxt) pTxt.textContent = `${state.masteredPoetry.length}/${POETRY.length}`;
+
+    const dueBadge = document.getElementById('nav-due-badge');
+    if (dueBadge && VOCAB.length) {
+      const dueCount = getDueIds().length;
+      dueBadge.textContent = dueCount > 99 ? '99+' : String(dueCount);
+      dueBadge.classList.toggle('hidden', dueCount === 0);
+    }
+
     const vIcon = document.getElementById('voice-icon');
     const vLbl = document.getElementById('voice-label');
     if (vIcon) vIcon.textContent = state.voice === 'male' ? '👨' : '👩';
@@ -432,9 +452,10 @@
   function navigate(view) {
     if (view !== 'alpha' && playAllRunning) stopAllAlphabet();
     if (view !== 'dialogues' && dlgPlaying) stopDialoguePlay();
+    if (view !== 'poetry' && poetryPlaying) stopPoetryPlay();
     state.activeNav = view;
     saveState();
-    ['home', 'alpha', 'path', 'grammar', 'dialogues', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
+    ['home', 'alpha', 'path', 'grammar', 'dialogues', 'poetry', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
       const el = document.getElementById(`view-${v}`);
       if (el) el.classList.toggle('hidden', v !== view);
     });
@@ -449,6 +470,7 @@
     if (view === 'path') renderPath();
     if (view === 'grammar') renderGrammar();
     if (view === 'dialogues') renderDialogues();
+    if (view === 'poetry') renderPoetry();
     if (view === 'chat') { renderQuickChips(); renderChat(); }
     if (view === 'cards') renderCards();
     if (view === 'quiz') updateQuizStats();
@@ -456,9 +478,114 @@
   }
 
   // ============================================================
-  // 1. HOME (LANDING PAGE)
+  // 1. HOME (LANDING PAGE + WORD OF THE DAY)
   // ============================================================
+  const WOTD_CURATED = [
+    { wordId: 'w-zra', poetryId: 'poet-khushal-lovers', poemLineId: 'pk-lv-4', dlgId: 'dlg-dinner', dlgLineId: 'd6-5' },
+    { wordId: 'w-meena', poetryId: 'poet-khushal-lovers', poemLineId: 'pk-lv-3', dlgId: 'dlg-wedding', dlgLineId: 'd9-6' },
+    { wordId: 'w-oba', poetryId: 'tappa-cliff-flower', poemLineId: 'tp-cf-2', dlgId: 'dlg-clinic', dlgLineId: 'd7-5' },
+    { wordId: 'w-starga', poetryId: 'tappa-candle', poemLineId: 'tp-cn-1', dlgId: 'dlg-bazaar', dlgLineId: 'd2-6' },
+    { wordId: 'w-las', poetryId: 'tappa-rose', poemLineId: 'tp-rs-2', dlgId: 'dlg-directions', dlgLineId: 'd5-4' },
+    { wordId: 'w-sar', poetryId: 'song-sar-zama', poemLineId: 'sg-sz-1', dlgId: 'dlg-clinic', dlgLineId: 'd7-2' },
+    { wordId: 'w-baran', poetryId: 'tappa-spring', poemLineId: 'tp-sp-1', dlgId: 'dlg-weather', dlgLineId: 'd10-2' },
+    { wordId: 'w-tor', poetryId: 'song-larsha-pekhawar', poemLineId: 'sg-lp-1', dlgId: 'dlg-weather', dlgLineId: 'd10-4' },
+    { wordId: 'w-dre', poetryId: 'song-larsha-pekhawar', poemLineId: 'sg-lp-2', dlgId: 'dlg-chaikhana', dlgLineId: 'd3-2' },
+    { wordId: 'w-kha', poetryId: 'poet-rahman-world-good', poemLineId: 'pr-wg-1', dlgId: 'dlg-elders', dlgLineId: 'd1-4' },
+    { wordId: 'w-kor', poetryId: 'poet-rahman-flowers', poemLineId: 'pr-fl-1', dlgId: 'dlg-phone', dlgLineId: 'd8-5' },
+    { wordId: 'w-chay', poetryId: 'poet-rahman-tree', poemLineId: 'pr-tr-1', dlgId: 'dlg-chaikhana', dlgLineId: 'd3-2' }
+  ];
+
+  function getTodayWotdIndex() {
+    const now = new Date();
+    const dayKey = now.getFullYear() * 372 + now.getMonth() * 31 + now.getDate();
+    return dayKey % WOTD_CURATED.length;
+  }
+  let wotdOffset = 0;
+
+  function getActiveWotd() {
+    const idx = (getTodayWotdIndex() + wotdOffset) % WOTD_CURATED.length;
+    return WOTD_CURATED[idx];
+  }
+
+  function renderWotd() {
+    const host = document.getElementById('home-wotd');
+    if (!host || !VOCAB.length) return;
+    const entry = getActiveWotd();
+    const w = VOCAB.find((v) => v.id === entry.wordId);
+    if (!w) return;
+    const poem = POETRY.find((p) => p.id === entry.poetryId);
+    const pLine = poem && poem.lines.find((l) => l.id === entry.poemLineId);
+    const dlg = DIALOGUES.find((d) => d.id === entry.dlgId);
+    const dLine = dlg && dlg.lines.find((l) => l.id === entry.dlgLineId);
+    const learned = state.mastered.includes(w.id);
+    const inQueue = !!state.srs[w.id] && state.srs[w.id].due <= Date.now();
+    const dateLabel = wotdOffset === 0
+      ? new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+      : `Bonus pick #${wotdOffset}`;
+
+    host.innerHTML = `
+      <article class="card wotd-card">
+        <div class="wotd-main">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="stage-badge" style="background:var(--primary-soft); color:var(--primary);">📅 ${esc(dateLabel)}</span>
+              <span class="stage-badge">${esc(w.cat)}</span>
+            </div>
+            <div class="wotd-word-row">
+              <span class="wotd-emoji">${w.emoji}</span>
+              <div>
+                <div class="ps wotd-ps" lang="ps">${esc(w.ps)}</div>
+                <div class="mono wotd-tr">${esc(tr(w))} <span style="color:var(--ink-subtle);">(${esc(syl(w).join(' • '))})</span></div>
+                <div class="wotd-en">${esc(w.en)}</div>
+              </div>
+            </div>
+            <p style="margin:12px 0 0; font-size:0.86rem; color:var(--ink-muted);">💡 ${esc(w.tip)}</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm btn-primary" data-speak-id="${w.id}" type="button">🔊 Hear Word</button>
+            <button class="btn btn-sm ${inQueue ? 'btn-done' : ''}" data-add-srs="${w.id}" type="button">${inQueue ? '⏰ In SM-2 Queue' : '🧠 Add to Review'}</button>
+            <button class="btn btn-sm ${learned ? 'btn-done' : ''}" data-learn-id="${w.id}" type="button">${learned ? '✓ Learned' : 'Mark Learned'}</button>
+          </div>
+        </div>
+
+        <div class="wotd-links">
+          ${poem && pLine ? `
+            <div class="wotd-context">
+              <div class="wotd-context-head">
+                <span>${poem.icon} In ${esc(poem.category)} · ${esc(poem.title)}</span>
+                <span>${esc(poem.author)}</span>
+              </div>
+              <div class="ps wotd-context-ps" dir="rtl" lang="ps">${esc(pLine.ps)}</div>
+              <div class="mono" style="font-size:0.76rem; color:var(--primary);">${esc(state.dialect === 'hard' ? pLine.hard : pLine.soft)}</div>
+              <div class="wotd-context-en">${esc(pLine.en)}</div>
+              <div class="wotd-context-actions">
+                <button class="btn btn-xs btn-primary" data-play-url="${esc(pLine.audio)}" data-play-label="${esc(poem.title)}" type="button">🔊 Hear Verse</button>
+                <button class="btn btn-xs" data-open-poetry="${esc(poem.id)}" type="button">Open Poem →</button>
+              </div>
+            </div>
+          ` : ''}
+          ${dlg && dLine ? `
+            <div class="wotd-context">
+              <div class="wotd-context-head">
+                <span>${dlg.icon} In Dialogue · ${esc(dlg.title)}</span>
+                <span>${dLine.voice === 'female' ? '👩' : '👨'} ${esc(dLine.speaker)}</span>
+              </div>
+              <div class="ps wotd-context-ps" dir="rtl" lang="ps">${esc(dLine.ps)}</div>
+              <div class="mono" style="font-size:0.76rem; color:var(--primary);">${esc(state.dialect === 'hard' ? dLine.hard : dLine.soft)}</div>
+              <div class="wotd-context-en">${esc(dLine.en)}</div>
+              <div class="wotd-context-actions">
+                <button class="btn btn-xs btn-primary" data-play-raw-url="${esc(dLine.audio)}" data-play-label="${esc(dLine.speaker + ' — ' + dlg.title)}" type="button">🔊 Hear Line</button>
+                <button class="btn btn-xs" data-open-dlg="${esc(dlg.id)}" type="button">Open Dialogue →</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      </article>
+    `;
+  }
+
   function renderHome() {
+    renderWotd();
     const featuredChars = ['ا', 'ب', 'پ', 'ټ', 'ښ', 'ږ'];
     const sb = document.getElementById('home-soundboard');
     sb.innerHTML = featuredChars.map((ch) => {
@@ -1117,6 +1244,233 @@
   }
 
   // ============================================================
+  // 3D. POETRY, TAPPAS & TRADITIONAL FOLK SONGS HUB
+  // ============================================================
+  let poetryFilter = 'All';
+  let poetryPlaying = false;
+  let poetryTimer = null;
+  let poetryHideHints = false;
+
+  function markPoetryMastered(id, pts = true) {
+    if (!state.masteredPoetry.includes(id)) {
+      state.masteredPoetry.push(id);
+      if (pts) addXP(15);
+      else saveState();
+      updateHeader();
+    }
+  }
+
+  function stopPoetryPlay() {
+    poetryPlaying = false;
+    clearTimeout(poetryTimer);
+    stopCurrentAudio();
+    document.querySelectorAll('.poetry-line').forEach((el) => el.classList.remove('playing'));
+    const btn = document.getElementById('poetry-play-all');
+    if (btn) btn.textContent = '▶ Recite Full Piece';
+  }
+
+  function renderPoetry() {
+    stopPoetryPlay();
+    updateHeader();
+    const listEl = document.getElementById('poetry-list');
+    const detailEl = document.getElementById('poetry-detail');
+    const filterEl = document.getElementById('poetry-filters');
+    if (!listEl || !detailEl || !filterEl) return;
+    listEl.classList.remove('hidden');
+    detailEl.classList.add('hidden');
+    filterEl.classList.remove('hidden');
+
+    const cats = ['All', 'Rahman Baba', 'Khushal Khan', 'Tappas', 'Folk Songs'];
+    filterEl.innerHTML = cats.map((c) =>
+      `<button class="chip ${c === poetryFilter ? 'active' : ''}" data-poetry-filter="${esc(c)}" type="button">${esc(c)}</button>`
+    ).join('');
+
+    const items = poetryFilter === 'All' ? POETRY : POETRY.filter((p) => p.category === poetryFilter);
+    listEl.innerHTML = items.map((p) => {
+      const done = state.masteredPoetry.includes(p.id);
+      const pillCls = p.category === 'Folk Songs' ? 'song' : (p.category === 'Tappas' ? 'tappa' : '');
+      return `
+        <article class="card poetry-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span class="poetry-form-pill ${pillCls}">${esc(p.form)}</span>
+              ${done ? '<span class="stage-badge" style="background:var(--success-soft); color:var(--success);">✓ Completed</span>' : `<span class="mono" style="font-size:0.74rem; color:var(--ink-subtle);">${p.lines.length} lines</span>`}
+            </div>
+            <h3>${p.icon} ${esc(p.title)} <span class="ps" style="font-size:0.95rem; color:var(--primary); font-weight:600;" lang="ps">(${esc(p.psTitle)})</span></h3>
+            <div class="poetry-card-meta">${esc(p.author)} · ${esc(p.era)} · ${esc(p.theme)}</div>
+            <div class="poetry-preview ps" dir="rtl" lang="ps">${esc(p.lines[0].ps)}</div>
+          </div>
+          <div class="stage-actions">
+            <button class="btn btn-sm btn-primary" type="button" data-open-poetry="${esc(p.id)}">Read &amp; Listen →</button>
+            <button class="btn btn-sm" type="button" data-play-url="${esc(p.lines[0].audio)}" data-play-label="${esc(p.title)}">🔊 Line 1</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function openPoetry(id) {
+    const p = POETRY.find((x) => x.id === id);
+    if (!p) return;
+    stopPoetryPlay();
+    document.getElementById('poetry-list').classList.add('hidden');
+    document.getElementById('poetry-filters').classList.add('hidden');
+    const detailEl = document.getElementById('poetry-detail');
+    detailEl.classList.remove('hidden');
+
+    const idx = POETRY.findIndex((x) => x.id === id);
+    const prev = idx > 0 ? POETRY[idx - 1] : null;
+    const next = idx < POETRY.length - 1 ? POETRY[idx + 1] : null;
+    const done = state.masteredPoetry.includes(p.id);
+    const pillCls = p.category === 'Folk Songs' ? 'song' : (p.category === 'Tappas' ? 'tappa' : '');
+
+    detailEl.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <button class="btn btn-sm" id="back-to-poetry" type="button">← All Poetry &amp; Songs</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-sm" id="poetry-hide-btn" type="button">${poetryHideHints ? '👁️ Show Translation' : '🙈 Hide English (Listen)'}</button>
+          <button class="btn btn-sm btn-primary" id="poetry-play-all" type="button">▶ Recite Full Piece</button>
+        </div>
+      </div>
+
+      <article class="card poetry-stage">
+        <div>
+          <span class="poetry-form-pill ${pillCls}">${esc(p.form)} · ${p.order}/${POETRY.length}</span>
+          <h3 style="margin:8px 0 4px; font-size:1.45rem; font-weight:800;">${p.icon} ${esc(p.title)} <span class="ps" style="color:var(--primary); font-size:1.18rem;" lang="ps">(${esc(p.psTitle)})</span></h3>
+          <div style="font-size:0.86rem; color:var(--ink-muted);">${esc(p.author)} · ${esc(p.era)} · Voice: ${state.voice === 'male' ? '👨 GulNawaz' : '👩 Latifa'}</div>
+        </div>
+
+        <div class="poetry-lines ${poetryHideHints ? 'poetry-blur' : ''}" id="poetry-lines-box">
+          ${p.lines.map((line, i) => `
+            <button class="poetry-line" type="button" data-poetry-line="${i}">
+              <div class="ps ps-verse" dir="rtl" lang="ps">${esc(line.ps)}</div>
+              <div class="mono verse-tr">${esc(state.dialect === 'hard' ? line.hard : line.soft)}</div>
+              <div class="verse-en">${esc(line.en)}</div>
+            </button>
+          `).join('')}
+        </div>
+
+        ${p.vocabNotes && p.vocabNotes.length ? `
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">Key Poetic Words</div>
+            <div class="poetry-vocab-grid">
+              ${p.vocabNotes.map((vn) => `
+                <div class="poetry-vocab-chip">
+                  <span class="ps" dir="rtl" lang="ps">${esc(vn.ps)}</span>
+                  <span class="mono">${esc(state.dialect === 'hard' ? vn.hard : vn.soft)}</span>
+                  <span>${esc(vn.en)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="spot-box" style="font-size:0.86rem;">
+          <strong>💡 Cultural &amp; Meter Note:</strong> ${esc(p.culturalNote)}
+          <div style="font-size:0.75rem; color:var(--ink-subtle); margin-top:6px;">${esc(p.sourceNote)}</div>
+        </div>
+
+        ${p.quiz ? `
+          <div class="grammar-quiz-box">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.04em;">Comprehension Check</div>
+            <div style="font-size:0.95rem; font-weight:700;">${esc(p.quiz.prompt)}</div>
+            <div class="grammar-quiz-opts">
+              ${p.quiz.options.map((opt, i) => `<button class="choice-btn" type="button" data-poetry-ans="${i}">${esc(opt)}</button>`).join('')}
+            </div>
+            <div id="poetry-quiz-fb" class="hidden"></div>
+          </div>
+        ` : ''}
+
+        <div class="spot-nav" style="margin-top:4px;">
+          ${prev ? `<button class="btn btn-xs" type="button" data-open-poetry="${esc(prev.id)}">← ${esc(prev.title)}</button>` : '<span></span>'}
+          <button class="btn btn-xs ${done ? 'btn-done' : ''}" id="poetry-done-btn" type="button">${done ? '✓ Completed' : 'Mark Completed (+15 XP)'}</button>
+          ${next ? `<button class="btn btn-xs btn-primary" type="button" data-open-poetry="${esc(next.id)}">Next: ${esc(next.title)} →</button>` : `<button class="btn btn-xs btn-primary" type="button" data-nav="cards">Review SM-2 Flashcards →</button>`}
+        </div>
+      </article>
+    `;
+
+    document.getElementById('back-to-poetry').onclick = renderPoetry;
+    document.getElementById('poetry-hide-btn').onclick = () => {
+      poetryHideHints = !poetryHideHints;
+      document.getElementById('poetry-lines-box').classList.toggle('poetry-blur', poetryHideHints);
+      document.getElementById('poetry-hide-btn').textContent = poetryHideHints ? '👁️ Show Translation' : '🙈 Hide English (Listen)';
+    };
+    document.getElementById('poetry-done-btn').onclick = () => {
+      markPoetryMastered(p.id, true);
+      playChime('good');
+      openPoetry(p.id);
+    };
+
+    const highlightVerse = (idx) => {
+      detailEl.querySelectorAll('.poetry-line').forEach((el) => {
+        el.classList.toggle('playing', Number(el.dataset.poetryLine) === idx);
+      });
+    };
+
+    detailEl.querySelectorAll('[data-poetry-line]').forEach((btn) => {
+      btn.onclick = () => {
+        stopPoetryPlay();
+        const i = Number(btn.dataset.poetryLine);
+        const ln = p.lines[i];
+        highlightVerse(i);
+        playClip(voiceUrl(ln.audio), {
+          rate: state.slowAudio ? 0.8 : 1.0,
+          label: `${p.icon} ${p.title} (${i + 1}/${p.lines.length})`,
+          onDone: () => btn.classList.remove('playing')
+        });
+      };
+    });
+
+    document.getElementById('poetry-play-all').onclick = () => {
+      if (poetryPlaying) { stopPoetryPlay(); return; }
+      unlockAudio();
+      poetryPlaying = true;
+      document.getElementById('poetry-play-all').textContent = '⏹ Stop Recitation';
+      let i = 0;
+      const step = () => {
+        if (!poetryPlaying) return;
+        if (i >= p.lines.length) {
+          stopPoetryPlay();
+          markPoetryMastered(p.id, true);
+          playChime('good');
+          showToast('🎉 Recitation finished!');
+          return;
+        }
+        const ln = p.lines[i];
+        highlightVerse(i);
+        const el = detailEl.querySelector(`[data-poetry-line="${i}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        i++;
+        playClip(voiceUrl(ln.audio), {
+          rate: state.slowAudio ? 0.8 : 1.0,
+          label: `${p.icon} ${p.title} (${i}/${p.lines.length})`,
+          onDone: () => { if (poetryPlaying) poetryTimer = setTimeout(step, 520); }
+        });
+      };
+      step();
+    };
+
+    if (p.quiz) {
+      detailEl.querySelectorAll('[data-poetry-ans]').forEach((btn) => {
+        btn.onclick = () => {
+          const ok = Number(btn.dataset.poetryAns) === p.quiz.answerIndex;
+          detailEl.querySelectorAll('[data-poetry-ans]').forEach((b) => {
+            b.disabled = true;
+            if (Number(b.dataset.poetryAns) === p.quiz.answerIndex) b.classList.add('correct');
+            else if (b === btn && !ok) b.classList.add('wrong');
+          });
+          if (ok) { markPoetryMastered(p.id, false); addXP(15); state.streak++; playChime('good'); }
+          else playChime('oops');
+          const fb = document.getElementById('poetry-quiz-fb');
+          fb.className = `feedback-bar ${ok ? 'ok' : 'miss'}`;
+          fb.innerHTML = `<span><strong>${ok ? (state.dialect === 'hard' ? '🎉 Ḍēr kha!' : '🎉 Ḍēr ṣha!') : '🌱 Good try!'}</strong> ${esc(p.quiz.explain)}</span>`;
+        };
+      });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ============================================================
   // 4. CHAT TUTOR BOT
   // ============================================================
   function introMessage() {
@@ -1131,9 +1485,9 @@
 
   function renderQuickChips() {
     const sets = {
-      toddler: ['Start Toddler Lesson 1', 'Teach me the alphabet', 'Family words', 'Colors', 'Numbers 1 to 10', 'Quiz me!'],
-      explorer: ['Teach me the alphabet', 'Teach me Stage 3', 'How do I say water?', 'Explain SOV order', 'Explain past tense', 'Quiz me!'],
-      scholar: ['Tell me a proverb', 'Teach me the alphabet', 'Explain past tense', 'Soft vs Hard dialect', 'Quiz me!']
+      toddler: ['Word of the day', 'Start Toddler Lesson 1', 'Teach me the alphabet', 'Family words', 'Colors', 'Quiz me!'],
+      explorer: ['Word of the day', 'Tell me a tappa', 'Teach me Stage 3', 'Explain SOV order', 'Explain past tense', 'Quiz me!'],
+      scholar: ['Tell me a proverb', 'Rahman Baba poem', 'Traditional song', 'Soft vs Hard dialect', 'Explain past tense', 'Quiz me!']
     };
     document.getElementById('quick-chips').innerHTML = (sets[state.mode] || sets.toddler)
       .map((c) => `<button class="chip" type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join('');
@@ -1261,6 +1615,45 @@
     if (/(stage 3|lesson 3|polite)/.test(low)) return startChatStage(3);
     if (/(alphabet|alphab|abc|alif|letter|script|stage 4)/.test(low)) return startChatStage(4);
     if (/(stage 5|lesson 5)/.test(low)) return startChatStage(5);
+    if (/(word of the day|today's word|daily word|wotd)/.test(low)) {
+      const e = getActiveWotd();
+      const w = VOCAB.find((v) => v.id === e.wordId);
+      const poem = POETRY.find((p) => p.id === e.poetryId);
+      const dlg = DIALOGUES.find((d) => d.id === e.dlgId);
+      if (w) {
+        return pushBot({
+          text: `📅 **Word of the Day:**`,
+          cardId: w.id,
+          extraHtml: `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">${poem ? `<button class="btn btn-xs btn-primary" data-open-poetry="${esc(poem.id)}" type="button">${poem.icon} Poem: ${esc(poem.title)} →</button>` : ''}${dlg ? `<button class="btn btn-xs" data-open-dlg="${esc(dlg.id)}" type="button">${dlg.icon} Dialogue: ${esc(dlg.title)} →</button>` : ''}</div>`
+        });
+      }
+    }
+    if (/(tappa|landay|lunday|folk couplet)/.test(low) && POETRY.length) {
+      const pool = POETRY.filter((p) => p.category === 'Tappas');
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick) return pushBot({
+        text: `⛰️ **Classic Pashto Tappa / Landay:**\n**${pick.title}** (*${pick.form}*)`,
+        extraHtml: `<div class="bubble-card"><div class="ps" style="font-size:1.25rem; font-weight:700; line-height:1.7;" dir="rtl" lang="ps">${pick.lines.map((l) => esc(l.ps)).join('<br/>')}</div><div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">${pick.lines.map((l) => esc(l.en)).join(' ')}</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"><button class="btn btn-xs btn-primary" data-play-url="${esc(pick.lines[0].audio)}" data-play-label="${esc(pick.title)}" type="button">🔊 Hear Line 1</button><button class="btn btn-xs" data-open-poetry="${esc(pick.id)}" type="button">Open Full Tappa →</button></div></div>`
+      });
+    }
+    if (/(song|sing|larsha|pekhawar|kalam)/.test(low) && POETRY.length) {
+      const pool = POETRY.filter((p) => p.category === 'Folk Songs');
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick) return pushBot({
+        text: `🎶 **Traditional Pashto Folk Song / Kalam:**\n**${pick.title}** — *${pick.author}*`,
+        extraHtml: `<div class="bubble-card"><div class="ps" style="font-size:1.22rem; font-weight:700; line-height:1.7;" dir="rtl" lang="ps">${pick.lines.slice(0, 2).map((l) => esc(l.ps)).join('<br/>')}</div><div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">${pick.lines.slice(0, 2).map((l) => esc(l.en)).join(' ')}</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"><button class="btn btn-xs btn-primary" data-play-url="${esc(pick.lines[0].audio)}" data-play-label="${esc(pick.title)}" type="button">🔊 Recite Line 1</button><button class="btn btn-xs" data-open-poetry="${esc(pick.id)}" type="button">Open Full Piece →</button></div></div>`
+      });
+    }
+    if (/(poem|poetry|rahman|khushal|ghazal|verse)/.test(low) && POETRY.length) {
+      const pool = low.includes('khushal')
+        ? POETRY.filter((p) => p.category === 'Khushal Khan')
+        : POETRY.filter((p) => p.category === 'Rahman Baba' || p.category === 'Khushal Khan');
+      const pick = pool[Math.floor(Math.random() * pool.length)] || POETRY[0];
+      return pushBot({
+        text: `🌹 **${pick.author}** — *${pick.title}*`,
+        extraHtml: `<div class="bubble-card"><div class="ps" style="font-size:1.25rem; font-weight:700; line-height:1.7;" dir="rtl" lang="ps">${pick.lines.slice(0, 2).map((l) => esc(l.ps)).join('<br/>')}</div><div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">${pick.lines.slice(0, 2).map((l) => esc(l.en)).join(' ')}</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"><button class="btn btn-xs btn-primary" data-play-url="${esc(pick.lines[0].audio)}" data-play-label="${esc(pick.title)}" type="button">🔊 Hear Line 1</button><button class="btn btn-xs" data-open-poetry="${esc(pick.id)}" type="button">Open Full Poem →</button></div></div>`
+      });
+    }
     if (/(proverb|matal|stage 6)/.test(low)) {
       const p = VOCAB.filter((v) => v.stage === 6);
       const pick = p[Math.floor(Math.random() * p.length)];
@@ -1285,7 +1678,7 @@
       return pushBot({ text: '🧩 **Pashto Grammar Hub** covers Gender & Plurals, Pronouns, Present Tense, SOV Questions, Split Ergativity, Future `به`, and Sandwich Phrases!', cardId: 'g-drink', compact: true, extraHtml: '<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-nav="grammar" type="button">Open Grammar Guide (7 Lessons) →</button></div>' });
     }
     if (/(dialect|soft|hard|kandahar|peshawar|pakhto)/.test(low)) {
-      return pushBot({ text: '🗺️ **Soft (Paṣhtō) vs Hard (Pakhtō):**\n• **ښ** → Soft: **ṣh** (*Paṣhtō*) · Hard: **kh** (*Pakhtō*)\n• **ږ** → Soft: **ž** (*shpaž*) · Hard: **g** (*shpag*)\nToggle anytime in the top bar! (Audio clips use Afghan standard `ps-AF-LatifaNeural`.)', cardId: 'w-kha', compact: true });
+      return pushBot({ text: '🗺️ **Soft (Paṣhtō) vs Hard (Pakhtō):**\n• **ښ** → Soft: **ṣh** (*Paṣhtō*) · Hard: **kh** (*Pakhtō*)\n• **ږ** → Soft: **ž** (*shpaž*) · Hard: **g** (*shpag*)\nToggle anytime in the top bar! (Audio clips use Afghan standard `ps-AF-LatifaNeural` / `ps-AF-GulNawazNeural`.)', cardId: 'w-kha', compact: true });
     }
     if (/(quiz|test)/.test(low)) {
       const pool = state.mode === 'toddler' ? VOCAB.filter((v) => v.stage === 1) : VOCAB;
@@ -1307,56 +1700,283 @@
       addXP(3);
       return pushBot({ text: `Here is **${hit.en}** in Pashto:`, cardId: hit.id });
     }
-    pushBot({ text: `I know ${VOCAB.length} spoken words, phrases & proverbs, all ${ALPHABET.length} letters, and ${GRAMMAR.length} grammar lessons! Try **"Start Toddler Lesson 1"**, **"Teach me the alphabet"**, **"Explain grammar"**, **"Tell me a proverb"**, or **"Quiz me!"**` });
+    pushBot({ text: `I know ${VOCAB.length} words & proverbs, ${ALPHABET.length} letters, ${GRAMMAR.length} grammar lessons, ${DIALOGUES.length} dialogues, and ${POETRY.length} poems, tappas & songs! Try **"Word of the day"**, **"Rahman Baba poem"**, **"Tell me a tappa"**, **"Traditional song"**, or **"Quiz me!"**` });
   }
 
   // ============================================================
-  // 5. FLASHCARDS
+  // 5. FLASHCARDS — SM-2 SPACED REPETITION
   // ============================================================
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  let cardMode = 'srs';     // 'srs' | 'browse'
   let cardFilter = 'All';
   let cardDeck = [];
   let cardIdx = 0;
   let cardFlipped = false;
 
-  function renderCards() {
-    if (!cardDeck.length) cardDeck = [...VOCAB];
-    document.getElementById('card-stats').textContent = `${state.mastered.length}/${VOCAB.length} mastered`;
-    const cats = ['All', ...new Set(VOCAB.map((v) => v.cat))];
-    document.getElementById('card-filters').innerHTML = cats.map((c) =>
-      `<button class="chip ${c === cardFilter ? 'active' : ''}" data-card-cat="${esc(c)}" type="button">${esc(c)}</button>`
-    ).join('');
+  function getSrs(id) {
+    const r = state.srs[id];
+    if (!r) return { reps: 0, interval: 0, ease: 2.5, due: 0, lapses: 0, lastRated: 0 };
+    return {
+      reps: Number.isFinite(r.reps) ? r.reps : 0,
+      interval: Number.isFinite(r.interval) ? r.interval : 0,
+      ease: Number.isFinite(r.ease) ? Math.max(1.3, r.ease) : 2.5,
+      due: Number.isFinite(r.due) ? r.due : 0,
+      lapses: Number.isFinite(r.lapses) ? r.lapses : 0,
+      lastRated: Number.isFinite(r.lastRated) ? r.lastRated : 0
+    };
+  }
+
+  function computeSm2(rec, q) {
+    let { reps, interval, ease, lapses } = rec;
+    if (q < 3) {
+      reps = 0;
+      interval = 0;
+      lapses += 1;
+      ease = Math.max(1.3, +(ease - 0.2).toFixed(2));
+      return { reps, interval, ease, lapses, due: Date.now(), lastRated: Date.now() };
+    }
+    const delta = 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02);
+    ease = Math.max(1.3, +(ease + delta).toFixed(2));
+    if (q === 3) {
+      interval = reps === 0 ? 1 : Math.max(1, Math.round(interval * 1.2));
+      reps += 1;
+    } else if (q === 4) {
+      interval = reps === 0 ? 1 : (reps === 1 ? 6 : Math.max(interval + 1, Math.round(interval * ease)));
+      reps += 1;
+    } else {
+      interval = reps === 0 ? 4 : (reps === 1 ? 10 : Math.max(interval + 2, Math.round(interval * ease * 1.3)));
+      reps += 1;
+    }
+    return { reps, interval, ease, lapses, due: Date.now() + interval * DAY_MS, lastRated: Date.now() };
+  }
+
+  function formatIntervalLabel(rec, q) {
+    const next = computeSm2(rec, q);
+    if (q < 3) return 'Re-queue';
+    if (next.interval === 1) return '1 day';
+    return `${next.interval} days`;
+  }
+
+  function getDueIds() {
+    const now = Date.now();
+    return VOCAB
+      .filter((v) => state.srs[v.id] && getSrs(v.id).due <= now)
+      .sort((a, b) => {
+        const sa = getSrs(a.id), sb = getSrs(b.id);
+        if (sa.interval === 0 && sb.interval > 0) return -1;
+        if (sb.interval === 0 && sa.interval > 0) return 1;
+        return sa.due - sb.due;
+      })
+      .map((v) => v.id);
+  }
+
+  function getMissedIds() {
+    return VOCAB
+      .filter((v) => state.srs[v.id] && (getSrs(v.id).interval === 0 || getSrs(v.id).lapses > 0) && getSrs(v.id).reps < 2)
+      .map((v) => v.id);
+  }
+
+  function recordSrsMiss(id, silent = false) {
+    if (!id) return;
+    const rec = getSrs(id);
+    state.srs[id] = computeSm2(rec, 1);
+    saveState();
+    updateHeader();
+    if (!silent) showToast('🔁 Added to SM-2 review queue!');
+  }
+
+  function addToSrsQueue(id) {
+    if (!id) return;
+    const rec = getSrs(id);
+    state.srs[id] = { ...rec, due: Date.now(), interval: 0 };
+    saveState();
+    updateHeader();
+    showToast('⏰ Added to SM-2 Due queue!');
+  }
+
+  function buildSmartDeck() {
+    const dueIds = getDueIds();
+    const dueWords = dueIds.map((id) => VOCAB.find((v) => v.id === id)).filter(Boolean);
+    const unseen = VOCAB.filter((v) => !state.srs[v.id] && !state.mastered.includes(v.id));
+    const newBatch = unseen.slice(0, Math.max(0, 12 - Math.min(dueWords.length, 8)));
+    return [...dueWords, ...newBatch];
+  }
+
+  function buildBrowseDeck() {
+    if (cardFilter === 'Due') return getDueIds().map((id) => VOCAB.find((v) => v.id === id)).filter(Boolean);
+    if (cardFilter === 'Missed') return getMissedIds().map((id) => VOCAB.find((v) => v.id === id)).filter(Boolean);
+    if (cardFilter === 'All') return [...VOCAB];
+    return VOCAB.filter((v) => v.cat === cardFilter);
+  }
+
+  function syncSrsStatsUi() {
+    const dueN = getDueIds().length;
+    const missedN = getMissedIds().length;
+    const srsMasteredN = VOCAB.filter((v) => state.srs[v.id] && getSrs(v.id).interval >= 6).length;
+    const elDue = document.getElementById('srs-due-count');
+    const elMiss = document.getElementById('srs-missed-count');
+    const elMast = document.getElementById('srs-mastered-count');
+    const elRev = document.getElementById('srs-review-count');
+    if (elDue) elDue.textContent = String(dueN);
+    if (elMiss) elMiss.textContent = String(missedN);
+    if (elMast) elMast.textContent = String(srsMasteredN);
+    if (elRev) elRev.textContent = String(state.srsReviews || 0);
+    const st = document.getElementById('card-stats');
+    if (st) st.textContent = `${state.mastered.length}/${VOCAB.length} mastered`;
+    const mSrs = document.getElementById('card-mode-srs');
+    const mBr = document.getElementById('card-mode-browse');
+    if (mSrs) mSrs.classList.toggle('active', cardMode === 'srs');
+    if (mBr) mBr.classList.toggle('active', cardMode === 'browse');
+    const qLbl = document.getElementById('card-queue-label');
+    if (qLbl) {
+      qLbl.textContent = cardMode === 'srs'
+        ? `${dueN} due · ${VOCAB.filter((v) => !state.srs[v.id] && !state.mastered.includes(v.id)).length} new left`
+        : `Filter: ${cardFilter}`;
+    }
+  }
+
+  function rateCurrentCard(q) {
+    if (!cardDeck.length) return;
+    const w = cardDeck[cardIdx];
+    if (!w) return;
+    const prev = getSrs(w.id);
+    const next = computeSm2(prev, q);
+    state.srs[w.id] = next;
+    state.srsReviews = (state.srsReviews || 0) + 1;
+
+    if (q < 3) {
+      playChime('oops');
+      // Remove current occurrence and re-insert 2–3 cards ahead so missed words come back right away!
+      cardDeck.splice(cardIdx, 1);
+      const insertAt = Math.min(cardIdx + 2, cardDeck.length);
+      cardDeck.splice(insertAt, 0, w);
+      showToast('🔁 Re-queued — you’ll see this word again shortly!');
+    } else {
+      playChime('good');
+      addXP(q === 5 ? 6 : 4);
+      markMastered(w.id, false);
+      showToast(q === 5 ? `🌟 Easy! Next review in ${next.interval}d` : `✓ Next review in ${next.interval}d`);
+      if (cardMode === 'srs') {
+        cardDeck.splice(cardIdx, 1);
+      } else {
+        cardIdx++;
+      }
+    }
+
+    cardFlipped = false;
+    saveState();
+    updateHeader();
+    renderCards(false);
+  }
+
+  function renderCards(rebuild = true) {
+    if (rebuild) {
+      cardDeck = cardMode === 'srs' ? buildSmartDeck() : buildBrowseDeck();
+      if (cardIdx >= cardDeck.length) cardIdx = 0;
+    }
+    syncSrsStatsUi();
+
+    const filterEl = document.getElementById('card-filters');
+    if (cardMode === 'browse') {
+      filterEl.classList.remove('hidden');
+      const dueN = getDueIds().length;
+      const missN = getMissedIds().length;
+      const cats = [
+        { id: 'Due', label: `⏰ Due (${dueN})` },
+        { id: 'Missed', label: `🔁 Missed (${missN})` },
+        { id: 'All', label: 'All' },
+        ...[...new Set(VOCAB.map((v) => v.cat))].map((c) => ({ id: c, label: c }))
+      ];
+      filterEl.innerHTML = cats.map((c) =>
+        `<button class="chip ${c.id === cardFilter ? 'active' : ''}" data-card-cat="${esc(c.id)}" type="button">${esc(c.label)}</button>`
+      ).join('');
+    } else {
+      filterEl.classList.add('hidden');
+    }
     renderFlashcard();
   }
 
   function renderFlashcard() {
-    if (!cardDeck.length) cardDeck = [...VOCAB];
+    const stage = document.getElementById('flashcard-stage');
+    const srsBar = document.getElementById('fc-srs-bar');
+    const ratingsEl = document.getElementById('srs-ratings');
+    const flipBtn = document.getElementById('card-flip-btn');
+    const counter = document.getElementById('card-counter');
+
+    if (!cardDeck.length) {
+      srsBar.classList.add('hidden');
+      flipBtn.classList.add('hidden');
+      counter.textContent = '';
+      stage.innerHTML = `
+        <div class="fc-empty">
+          <div style="font-size:2.6rem;">🎉</div>
+          <h3 style="margin:0;">${cardMode === 'srs' ? 'All Caught Up for Today!' : 'No cards match this filter'}</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted); max-width:42ch;">
+            ${cardMode === 'srs'
+              ? 'Great job! Every scheduled and missed word has been reviewed. Practice a fresh batch or browse any category below.'
+              : 'Pick another filter chip or switch to Smart Queue (SM-2) to keep reviewing.'}
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:6px;">
+            <button class="btn btn-sm btn-primary" id="fc-practice-extra" type="button">Practice 10 Random Words</button>
+            <button class="btn btn-sm" id="fc-switch-browse" type="button">Browse All Cards</button>
+          </div>
+        </div>
+      `;
+      const exBtn = document.getElementById('fc-practice-extra');
+      if (exBtn) exBtn.onclick = (e) => { e.stopPropagation(); cardDeck = shuffle(VOCAB).slice(0, 10); cardIdx = 0; cardFlipped = false; renderFlashcard(); };
+      const brBtn = document.getElementById('fc-switch-browse');
+      if (brBtn) brBtn.onclick = (e) => { e.stopPropagation(); cardMode = 'browse'; cardFilter = 'All'; cardIdx = 0; cardFlipped = false; renderCards(true); };
+      return;
+    }
+
+    flipBtn.classList.remove('hidden');
     if (cardIdx >= cardDeck.length) cardIdx = 0;
     if (cardIdx < 0) cardIdx = cardDeck.length - 1;
     const w = cardDeck[cardIdx];
+    const rec = getSrs(w.id);
+    const hasRec = !!state.srs[w.id];
     const learned = state.mastered.includes(w.id);
-    const stage = document.getElementById('flashcard-stage');
+    const statusBadge = !hasRec
+      ? '<span class="stage-badge fc-badge-tr" style="background:var(--primary-soft); color:var(--primary);">New</span>'
+      : rec.interval === 0
+        ? `<span class="stage-badge fc-badge-tr" style="background:var(--accent-soft); color:var(--danger);">🔁 Review${rec.lapses ? ` · ${rec.lapses}×` : ''}</span>`
+        : `<span class="stage-badge fc-badge-tr" style="background:var(--success-soft); color:var(--success);">✓ ${rec.interval}d</span>`;
+
     if (!cardFlipped) {
+      srsBar.classList.add('hidden');
+      flipBtn.textContent = 'Show Answer (Space)';
       stage.innerHTML = `
         <span class="stage-badge fc-badge-tl">${esc(w.cat)}</span>
-        ${learned ? '<span class="stage-badge fc-badge-tr" style="background:var(--success-soft); color:var(--success);">✓ Learned</span>' : ''}
+        ${statusBadge}
         <div style="font-size:2.4rem; margin-bottom:6px;">${w.emoji}</div>
         <div class="ps ps-hero" lang="ps">${esc(w.ps)}</div>
         <div class="mono word-tr" style="font-size:0.95rem;">${esc(tr(w))}</div>
-        <div style="font-size:0.8rem; color:var(--ink-subtle); margin-top:16px;">Tap card to flip</div>
+        <div style="font-size:0.8rem; color:var(--ink-subtle); margin-top:16px;">Tap card or press Space to reveal meaning</div>
+        <span class="fc-srs-meta">Ease ${rec.ease.toFixed(2)} · ${learned ? 'Seen' : 'Unseen'}</span>
         <button class="btn btn-xs btn-primary fc-hear-br" data-speak-id="${w.id}" type="button">🔊 Hear</button>
       `;
     } else {
+      srsBar.classList.remove('hidden');
+      flipBtn.textContent = 'Hide Answer (Space)';
+      ratingsEl.innerHTML = `
+        <button class="srs-btn again" data-srs-rate="1" type="button"><strong>Again (1)</strong><small>${formatIntervalLabel(rec, 1)}</small></button>
+        <button class="srs-btn hard" data-srs-rate="3" type="button"><strong>Hard (2)</strong><small>${formatIntervalLabel(rec, 3)}</small></button>
+        <button class="srs-btn good" data-srs-rate="4" type="button"><strong>Good (3)</strong><small>${formatIntervalLabel(rec, 4)}</small></button>
+        <button class="srs-btn easy" data-srs-rate="5" type="button"><strong>Easy (4)</strong><small>${formatIntervalLabel(rec, 5)}</small></button>
+      `;
       stage.innerHTML = `
         <span class="stage-badge fc-badge-tl" style="background:var(--primary-soft); color:var(--primary);">Meaning</span>
+        ${statusBadge}
         <div style="font-size:1.7rem; font-weight:800; margin-bottom:4px;">${esc(w.en)}</div>
         <div class="ps" style="font-size:1.6rem; color:var(--ink-muted);" lang="ps">${esc(w.ps)}</div>
         <div class="mono word-tr" style="margin:4px 0 12px;">${esc(syl(w).join(' • '))}</div>
         <p style="margin:0 0 14px; font-size:0.86rem; color:var(--ink-muted); max-width:46ch;">💡 ${esc(w.tip)}</p>
         ${w.exPs ? `<button class="btn btn-xs" data-speak-ex="${w.id}" type="button">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span> — ${esc(w.exEn)}</button>` : ''}
+        <span class="fc-srs-meta">Interval ${rec.interval}d · Ease ${rec.ease.toFixed(2)}</span>
         <button class="btn btn-xs btn-primary fc-hear-br" data-speak-id="${w.id}" type="button">🔊 Hear</button>
       `;
     }
-    document.getElementById('card-counter').textContent = `Card ${cardIdx + 1} of ${cardDeck.length}`;
+    counter.textContent = `Card ${cardIdx + 1} of ${cardDeck.length}${cardMode === 'srs' ? ' · Smart SM-2 Queue' : ''}`;
   }
 
   // ============================================================
@@ -1442,13 +2062,13 @@
           quiz.answered = true;
           const ok = b.dataset.qpick === q.id;
           if (ok) { quiz.score++; state.streak++; addXP(18); markMastered(q.id, false); playChime('good'); }
-          else playChime('oops');
+          else { playChime('oops'); recordSrsMiss(q.id, true); }
           arena.querySelectorAll('[data-qpick]').forEach((x) => {
             x.disabled = true;
             if (x.dataset.qpick === q.id) x.classList.add('correct');
             else if (x === b && !ok) x.classList.add('wrong');
           });
-          showQuizFb(ok, `${q.ps} (${tr(q)}) = ${q.en}`);
+          showQuizFb(ok, `${q.ps} (${tr(q)}) = ${q.en}${ok ? '' : ' · Added to SM-2 Review!'}`);
         };
       });
     } else if (quiz.type === 'audio-letter') {
@@ -1504,13 +2124,13 @@
           quiz.answered = true;
           const ok = b.dataset.qpick === q.id;
           if (ok) { quiz.score++; state.streak++; addXP(15); markMastered(q.id, false); playChime('good'); }
-          else playChime('oops');
+          else { playChime('oops'); recordSrsMiss(q.id, true); }
           arena.querySelectorAll('[data-qpick]').forEach((x) => {
             x.disabled = true;
             if (x.dataset.qpick === q.id) x.classList.add('correct');
             else if (x === b && !ok) x.classList.add('wrong');
           });
-          showQuizFb(ok, `${q.ps} (${tr(q)}) = ${q.en}`);
+          showQuizFb(ok, `${q.ps} (${tr(q)}) = ${q.en}${ok ? '' : ' · Added to SM-2 Review!'}`);
         };
       });
     } else if (quiz.type === 'letters') {
@@ -1613,6 +2233,7 @@
       { file: 'data/vocab.json', desc: `${VOCAB.length} words, phrases & proverbs` },
       { file: 'data/grammar.json', desc: `${GRAMMAR.length} grammar lessons + MP3 paths` },
       { file: 'data/dialogues.json', desc: `${DIALOGUES.length} dual-voice conversations` },
+      { file: 'data/poetry.json', desc: `${POETRY.length} poems, tappas & folk songs` },
       { file: 'data/stages.json', desc: `${STAGES.length} curriculum stages` },
       { file: 'data/sentences.json', desc: `${SENTENCES.length} SOV builder sentences` }
     ];
@@ -1652,6 +2273,13 @@
       return;
     }
 
+    const playRawBtn = e.target.closest('[data-play-raw-url]');
+    if (playRawBtn) {
+      e.stopPropagation();
+      playClip(playRawBtn.dataset.playRawUrl, { rate: state.slowAudio ? 0.78 : 1.0, label: playRawBtn.dataset.playLabel || '' });
+      return;
+    }
+
     const gramFilterBtn = e.target.closest('[data-gram-filter]');
     if (gramFilterBtn) {
       grammarFilter = gramFilterBtn.dataset.gramFilter;
@@ -1670,6 +2298,36 @@
     if (openDlgBtn) {
       if (state.activeNav !== 'dialogues') navigate('dialogues');
       openDialogue(openDlgBtn.dataset.openDlg);
+      return;
+    }
+
+    const poetryFilterBtn = e.target.closest('[data-poetry-filter]');
+    if (poetryFilterBtn) {
+      poetryFilter = poetryFilterBtn.dataset.poetryFilter;
+      renderPoetry();
+      return;
+    }
+
+    const openPoetryBtn = e.target.closest('[data-open-poetry]');
+    if (openPoetryBtn) {
+      if (state.activeNav !== 'poetry') navigate('poetry');
+      openPoetry(openPoetryBtn.dataset.openPoetry);
+      return;
+    }
+
+    const addSrsBtn = e.target.closest('[data-add-srs]');
+    if (addSrsBtn) {
+      e.stopPropagation();
+      addToSrsQueue(addSrsBtn.dataset.addSrs);
+      if (state.activeNav === 'home') renderWotd();
+      if (state.activeNav === 'cards') renderCards(true);
+      return;
+    }
+
+    const srsRateBtn = e.target.closest('[data-srs-rate]');
+    if (srsRateBtn) {
+      e.stopPropagation();
+      rateCurrentCard(Number(srsRateBtn.dataset.srsRate));
       return;
     }
 
@@ -1716,7 +2374,7 @@
     if (modeB) { state.mode = modeB.dataset.mode; saveState(); updateHeader(); renderQuickChips(); return; }
 
     const cardC = e.target.closest('[data-card-cat]');
-    if (cardC) { cardFilter = cardC.dataset.cardCat; cardDeck = cardFilter === 'All' ? [...VOCAB] : VOCAB.filter((v) => v.cat === cardFilter); cardIdx = 0; cardFlipped = false; renderCards(); return; }
+    if (cardC) { cardMode = 'browse'; cardFilter = cardC.dataset.cardCat; cardIdx = 0; cardFlipped = false; renderCards(true); return; }
 
     const qBtn = e.target.closest('[data-quiz]');
     if (qBtn) { startQuiz(qBtn.dataset.quiz); return; }
@@ -1735,6 +2393,9 @@
   document.getElementById('chat-form').onsubmit = (e) => { e.preventDefault(); submitChat(document.getElementById('chat-input').value); };
   document.getElementById('clear-chat-btn').onclick = () => { state.guidedLesson = null; state.pendingQuiz = null; state.messages = [introMessage()]; saveState(); renderChat(); };
 
+  const wotdNextBtn = document.getElementById('wotd-next-btn');
+  if (wotdNextBtn) wotdNextBtn.onclick = () => { wotdOffset = (wotdOffset + 1) % WOTD_CURATED.length; renderWotd(); };
+
   document.getElementById('voice-toggle').onclick = () => {
     state.voice = state.voice === 'male' ? 'female' : 'male';
     saveState(); updateHeader();
@@ -1747,9 +2408,11 @@
   document.getElementById('dialect-toggle').onclick = () => {
     state.dialect = state.dialect === 'soft' ? 'hard' : 'soft';
     saveState(); updateHeader();
+    if (state.activeNav === 'home') renderWotd();
     if (state.activeNav === 'alpha') renderAlphabet();
     if (state.activeNav === 'grammar') renderGrammar();
     if (state.activeNav === 'dialogues') renderDialogues();
+    if (state.activeNav === 'poetry') renderPoetry();
     if (state.activeNav === 'chat') renderChat();
     if (state.activeNav === 'cards') renderFlashcard();
     showToast(state.dialect === 'hard' ? 'Dialect: Hard · Pakhtō (kh/g)' : 'Dialect: Soft · Paṣhtō (ṣh/ž)');
@@ -1759,19 +2422,31 @@
   document.getElementById('alpha-slow-toggle').onclick = () => { state.slowAudio = !state.slowAudio; saveState(); updateHeader(); showToast(state.slowAudio ? '🐢 Slow mode (0.72×) ON' : 'Normal speed ON'); };
   document.getElementById('alpha-play-all-btn').onclick = playAllAlphabet;
 
-  const flipCard = () => { cardFlipped = !cardFlipped; renderFlashcard(); };
+  const flipCard = () => { if (!cardDeck.length) return; cardFlipped = !cardFlipped; renderFlashcard(); };
   document.getElementById('flashcard-stage').onclick = flipCard;
   document.getElementById('flashcard-stage').onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); } };
+  document.getElementById('card-flip-btn').onclick = flipCard;
   document.getElementById('card-prev-btn').onclick = () => { cardIdx--; cardFlipped = false; renderFlashcard(); };
   document.getElementById('card-next-btn').onclick = () => { cardIdx++; cardFlipped = false; renderFlashcard(); };
   document.getElementById('card-shuffle-btn').onclick = () => { cardDeck = shuffle(cardDeck); cardIdx = 0; cardFlipped = false; renderFlashcard(); };
-  document.getElementById('card-again-btn').onclick = () => { cardIdx++; cardFlipped = false; renderFlashcard(); };
-  document.getElementById('card-know-btn').onclick = () => { const w = cardDeck[cardIdx]; if (w) { markMastered(w.id, true); playChime('good'); } cardIdx++; cardFlipped = false; renderCards(); };
+  document.getElementById('card-mode-srs').onclick = () => { cardMode = 'srs'; cardIdx = 0; cardFlipped = false; renderCards(true); };
+  document.getElementById('card-mode-browse').onclick = () => { cardMode = 'browse'; cardIdx = 0; cardFlipped = false; renderCards(true); };
 
   document.addEventListener('keydown', (e) => {
-    if (state.activeNav !== 'cards' || document.activeElement.tagName === 'INPUT') return;
-    if (e.key === 'ArrowRight') { cardIdx++; cardFlipped = false; renderFlashcard(); }
-    if (e.key === 'ArrowLeft') { cardIdx--; cardFlipped = false; renderFlashcard(); }
+    if (state.activeNav !== 'cards') return;
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight') { cardIdx++; cardFlipped = false; renderFlashcard(); return; }
+    if (e.key === 'ArrowLeft') { cardIdx--; cardFlipped = false; renderFlashcard(); return; }
+    if (e.key === ' ' && tag !== 'BUTTON' && document.activeElement !== document.getElementById('flashcard-stage')) {
+      e.preventDefault(); flipCard(); return;
+    }
+    if (cardFlipped && cardDeck.length) {
+      if (e.key === '1') rateCurrentCard(1);
+      else if (e.key === '2') rateCurrentCard(3);
+      else if (e.key === '3') rateCurrentCard(4);
+      else if (e.key === '4') rateCurrentCard(5);
+    }
   });
 
   // Reset confirmation
@@ -1780,6 +2455,7 @@
   document.getElementById('reset-confirm-btn').onclick = () => {
     stopAllAlphabet();
     stopDialoguePlay();
+    stopPoetryPlay();
     state = { ...defaultState, theme: state.theme, voice: state.voice, messages: [] };
     saveState();
     document.getElementById('reset-confirm-bar').classList.add('hidden');
@@ -1791,17 +2467,18 @@
   async function boot() {
     applyTheme();
     try {
-      const [alpha, vocab, stages, sentences, grammar, dialogues, meta] = await Promise.all([
+      const [alpha, vocab, stages, sentences, grammar, dialogues, poetry, meta] = await Promise.all([
         fetch('data/alphabet.json').then((r) => r.json()),
         fetch('data/vocab.json').then((r) => r.json()),
         fetch('data/stages.json').then((r) => r.json()),
         fetch('data/sentences.json').then((r) => r.json()),
         fetch('data/grammar.json').then((r) => r.json()),
         fetch('data/dialogues.json').then((r) => r.json()),
+        fetch('data/poetry.json').then((r) => r.json()),
         fetch('data/audio-manifest.json').then((r) => r.json()).catch(() => null)
       ]);
-      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences; GRAMMAR = grammar; DIALOGUES = dialogues; AUDIO_META = meta;
-      cardDeck = [...VOCAB];
+      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences; GRAMMAR = grammar; DIALOGUES = dialogues; POETRY = poetry; AUDIO_META = meta;
+      cardDeck = buildSmartDeck();
       updateHeader();
       navigate(state.activeNav || 'home');
       // Quietly pre-warm active voice's 44 tiny letter MP3s (~196KB!) for zero-delay taps!

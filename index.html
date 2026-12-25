@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pashto Buddy — Learn Pashto from Baby Steps to Fluent</title>
-  <meta name="description" content="A warm, interactive Pashto learning website and PWA with instant native audio for all 44 letters, 65 essential words, 6 stages, flashcards, tutor bot, and quizzes." />
+  <meta name="description" content="A warm, interactive Pashto learning website and PWA with instant dual-voice native audio for all 44 letters, 125 words & proverbs, grammar, 10 dialogues, poetry, tappas, folk songs, and SM-2 flashcards." />
   <meta name="theme-color" content="#19607a" />
   <meta property="og:title" content="Pashto Buddy — Learn Pashto from Baby Steps to Fluent" />
-  <meta property="og:description" content="Hear all 44 Pashto letters and 65 everyday phrases with crisp, zero-delay native audio." />
+  <meta property="og:description" content="Hear all 44 Pashto letters, 125 everyday phrases, dialogues, Rahman Baba couplets, and tappas with crisp native dual-voice audio." />
   <meta property="og:image" content="assets/hero.jpg" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
@@ -54,8 +54,9 @@
         <button class="nav-link" data-nav="path" role="tab" aria-selected="false" type="button">Learning Path</button>
         <button class="nav-link" data-nav="grammar" role="tab" aria-selected="false" type="button">Grammar</button>
         <button class="nav-link" data-nav="dialogues" role="tab" aria-selected="false" type="button">Dialogues</button>
+        <button class="nav-link" data-nav="poetry" role="tab" aria-selected="false" type="button">Poetry &amp; Songs</button>
         <button class="nav-link" data-nav="chat" role="tab" aria-selected="false" type="button">Chat Tutor</button>
-        <button class="nav-link" data-nav="cards" role="tab" aria-selected="false" type="button">Word Cards</button>
+        <button class="nav-link" data-nav="cards" role="tab" aria-selected="false" type="button">Word Cards<span class="nav-due-badge hidden" id="nav-due-badge">0</span></button>
         <button class="nav-link" data-nav="quiz" role="tab" aria-selected="false" type="button">Play Quiz</button>
         <button class="nav-link" data-nav="deploy" role="tab" aria-selected="false" type="button">Deploy &amp; App Guide</button>
       </nav>
@@ -98,10 +99,22 @@
           </div>
         </div>
 
+        <!-- Word of the Day with Linked Poetry & Dialogue -->
+        <div class="home-block" id="home-wotd-wrap">
+          <div class="wotd-head-row">
+            <div>
+              <h2 class="home-block-title" style="margin-bottom:2px;">Word of the Day <span class="ps" style="color:var(--primary); font-size:1.15rem;" lang="ps">د نن ورځې ټکی</span></h2>
+              <p class="home-block-sub" style="margin:0;">Learn one meaningful word alongside real poetry and everyday dialogue.</p>
+            </div>
+            <button class="btn btn-sm" id="wotd-next-btn" type="button">↻ Another Word</button>
+          </div>
+          <div id="home-wotd"></div>
+        </div>
+
         <!-- Instant Audio Preview Soundboard -->
         <div class="home-block">
           <h2 class="home-block-title">Tap &amp; Hear Native Pashto Instantly</h2>
-          <p class="home-block-sub">Pre-recorded, silence-trimmed Afghan Pashto (<span class="mono">ps-AF-LatifaNeural</span>) plays straight from local MP3 buffers — no robotic browser speech delay.</p>
+          <p class="home-block-sub">Pre-recorded, silence-trimmed Afghan Pashto (<span class="mono">ps-AF-LatifaNeural</span> &amp; <span class="mono">ps-AF-GulNawazNeural</span>) plays straight from local MP3 buffers — no robotic browser speech delay.</p>
           <div class="soundboard-strip" id="home-soundboard"></div>
         </div>
 
@@ -217,11 +230,11 @@
         <div class="section-head">
           <div>
             <h2>Real-Life Dialogues (<span class="ps" lang="ps">خبرې اترې</span>)</h2>
-            <p>Two natural native voices (<span class="mono">GulNawaz</span> &amp; <span class="mono">Latifa</span>) speaking real conversations — bazaar, tea house, meeting elders, directions, and family dinner.</p>
+            <p>Ten everyday conversations spoken by two native voices (<span class="mono">GulNawaz</span> &amp; <span class="mono">Latifa</span>) — greetings, bazaar, tea house, clinic, phone call, wedding, weather, and dinner.</p>
           </div>
           <div class="progress-row" style="min-width:170px;">
             <div class="progress-track"><div class="progress-fill green" id="dlg-progress-bar" style="width:0%"></div></div>
-            <span class="mono" id="dlg-progress-text">0/6</span>
+            <span class="mono" id="dlg-progress-text">0/10</span>
           </div>
         </div>
 
@@ -229,12 +242,30 @@
         <div id="dlg-detail" class="hidden"></div>
       </section>
 
+      <!-- ============ 3D. POETRY, TAPPAS & FOLK SONGS ============ -->
+      <section id="view-poetry" class="view hidden" aria-label="Pashto Poetry, Tappas, and Traditional Folk Songs">
+        <div class="section-head">
+          <div>
+            <h2>Poetry, Tappas &amp; Folk Songs (<span class="ps" lang="ps">شعرونه او سندرې</span>)</h2>
+            <p>Public-domain Rahman Baba couplets, Khushal Khan Khattak quatrains, classic 9+13 syllable tappas, and traditional folk verses — recited clearly in your chosen native voice (<span class="mono">Latifa</span> / <span class="mono">GulNawaz</span>).</p>
+          </div>
+          <div class="progress-row" style="min-width:170px;">
+            <div class="progress-track"><div class="progress-fill green" id="poetry-progress-bar" style="width:0%"></div></div>
+            <span class="mono" id="poetry-progress-text">0/12</span>
+          </div>
+        </div>
+
+        <div class="filter-strip" id="poetry-filters" style="margin-bottom:18px;"></div>
+        <div class="poetry-grid" id="poetry-list"></div>
+        <div id="poetry-detail" class="hidden"></div>
+      </section>
+
       <!-- ============ 4. CHAT TUTOR ============ -->
       <section id="view-chat" class="view hidden" aria-label="Interactive Pashto Chat Tutor">
         <div class="section-head">
           <div>
             <h2>Pashto Tutor Bot</h2>
-            <p>Practice one word at a time, ask "How do I say…?", explore grammar, or play an in-chat mini-quiz.</p>
+            <p>Practice one word at a time, ask "How do I say…?", explore grammar, poems, tappas, or play an in-chat mini-quiz.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <button class="chip mode-btn" data-mode="toddler" type="button">🍼 Age 2</button>
@@ -249,36 +280,54 @@
           <div class="filter-strip" id="quick-chips"></div>
           <form class="chat-form" id="chat-form">
             <input class="chat-input" id="chat-input" type="text" autocomplete="off"
-              placeholder="Say 'hi', 'water', 'teach me the alphabet', 'colors', 'past tense', or 'quiz me'…" />
+              placeholder="Try 'word of the day', 'poem', 'tappa', 'song', 'past tense', or 'quiz me'…" />
             <button class="btn btn-primary" type="submit">Send</button>
           </form>
         </div>
       </section>
 
-      <!-- ============ 5. WORD CARDS ============ -->
-      <section id="view-cards" class="view hidden" aria-label="Pashto Flashcards">
+      <!-- ============ 5. WORD CARDS (SM-2 SPACED REPETITION) ============ -->
+      <section id="view-cards" class="view hidden" aria-label="Pashto Spaced-Repetition Flashcards">
         <div class="section-head">
           <div>
-            <h2>Flashcards</h2>
-            <p>Tap any card to flip between Pashto script and meaning. Use keyboard arrows ← / → and Space on desktop.</p>
+            <h2>Flashcards · SM-2 Review</h2>
+            <p>Missed words return automatically in 2–3 cards and stay in your Due queue. Keys: <span class="mono">Space</span> flip · <span class="mono">1–4</span> rate · <span class="mono">←/→</span> move.</p>
           </div>
           <div class="mono" style="font-size:0.82rem; color:var(--ink-muted);" id="card-stats">0/125 mastered</div>
+        </div>
+
+        <div class="srs-stats" id="srs-stats-bar">
+          <div class="srs-stat due"><strong id="srs-due-count">0</strong><span>Due now</span></div>
+          <div class="srs-stat learning"><strong id="srs-missed-count">0</strong><span>Missed / Learning</span></div>
+          <div class="srs-stat mastered"><strong id="srs-mastered-count">0</strong><span>Mastered (≥6d)</span></div>
+          <div class="srs-stat"><strong id="srs-review-count">0</strong><span>Total SM-2 reviews</span></div>
+        </div>
+
+        <div class="srs-mode-row">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="chip active" id="card-mode-srs" type="button">🧠 Smart Queue (SM-2)</button>
+            <button class="chip" id="card-mode-browse" type="button">📚 Browse Categories</button>
+          </div>
+          <div class="mono" style="font-size:0.76rem; color:var(--ink-muted);" id="card-queue-label"></div>
         </div>
 
         <div class="filter-strip" id="card-filters" style="margin-bottom:18px;"></div>
 
         <div class="flashcard-wrap">
           <div class="flashcard" id="flashcard-stage" role="button" tabindex="0" aria-label="Flip flashcard"></div>
+
+          <div id="fc-srs-bar" class="hidden">
+            <div style="text-align:center; font-size:0.76rem; color:var(--ink-muted); margin-bottom:6px;">How well did you recall this word?</div>
+            <div class="srs-ratings" id="srs-ratings"></div>
+          </div>
+
           <div class="fc-controls">
             <div style="display:flex; gap:8px;">
               <button class="btn btn-sm" id="card-prev-btn" type="button">← Prev</button>
               <button class="btn btn-sm" id="card-shuffle-btn" type="button">Shuffle</button>
               <button class="btn btn-sm" id="card-next-btn" type="button">Next →</button>
             </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-sm" id="card-again-btn" type="button">Keep Practicing</button>
-              <button class="btn btn-sm btn-primary" id="card-know-btn" type="button">✓ I Know It!</button>
-            </div>
+            <button class="btn btn-sm btn-primary" id="card-flip-btn" type="button">Show Answer (Space)</button>
           </div>
           <div class="mono" style="text-align:center; font-size:0.78rem; color:var(--ink-muted);" id="card-counter"></div>
         </div>
@@ -338,13 +387,13 @@
         <div class="section-head">
           <div>
             <h2>Deploy &amp; Build Your Mobile App</h2>
-            <p>Your entire curriculum and <span id="deploy-clip-count">393</span> native Pashto MP3 clips (both female &amp; male voices!) are cleanly decoupled so you can deploy this website in 2 minutes or build a full iOS/Android app.</p>
+            <p>Your entire curriculum and <span id="deploy-clip-count">838</span> native Pashto MP3 clips (both female &amp; male voices!) are cleanly decoupled so you can deploy this website in 2 minutes or build a full iOS/Android app.</p>
           </div>
         </div>
 
         <div class="card card-pad" style="margin-bottom:16px;">
           <h3 style="margin:0 0 4px;">1. Export &amp; Reuse Your Structured Data</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">All 6 JSON files include exact relative paths to each MP3 clip (<span class="mono">audioLetter</span>, <span class="mono">audioWord</span>, <span class="mono">audioExample</span>, <span class="mono">audioSentence</span>, <span class="mono">audio</span>) — drop them straight into Flutter, React Native, Swift, or Kotlin.</p>
+          <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">All 7 JSON files include exact relative paths to each MP3 clip (<span class="mono">audioLetter</span>, <span class="mono">audioWord</span>, <span class="mono">audioExample</span>, <span class="mono">audioSentence</span>, <span class="mono">audio</span>) — drop them straight into Flutter, React Native, Swift, or Kotlin.</p>
           <div class="data-links" id="data-links"></div>
         </div>
 
@@ -383,7 +432,7 @@ npx cap sync</pre>
 
           <article class="card card-pad">
             <h3 style="margin:0 0 6px;">5. Add Words or Regenerate Both Voices</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">Edit <span class="mono">data/vocab.json</span>, <span class="mono">data/grammar.json</span>, or <span class="mono">data/dialogues.json</span> and regenerate both female (<span class="mono">audio/</span>) and male (<span class="mono">audio_male/</span>) packs in one command:</p>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">Edit <span class="mono">data/vocab.json</span>, <span class="mono">data/grammar.json</span>, <span class="mono">data/dialogues.json</span>, or <span class="mono">data/poetry.json</span> and regenerate both female (<span class="mono">audio/</span>) and male (<span class="mono">audio_male/</span>) packs in one command:</p>
             <pre class="code-block">pip install edge-tts
 python3 scripts/generate_audio.py --both-voices</pre>
           </article>
@@ -391,7 +440,7 @@ python3 scripts/generate_audio.py --both-voices</pre>
 
         <div class="card card-pad" style="margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
           <div style="font-size:0.85rem; color:var(--ink-muted);">
-            <strong>Progress data</strong> is stored privately in <span class="mono">localStorage</span> on this device.
+            <strong>Progress data</strong> (including SM-2 review schedules) is stored privately in <span class="mono">localStorage</span> on this device.
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
             <button class="btn btn-sm" id="reset-prompt-btn" type="button" style="color:var(--danger);">Reset Progress</button>
@@ -418,6 +467,8 @@ python3 scripts/generate_audio.py --both-voices</pre>
         <button data-nav="path" type="button">Path</button>
         <button data-nav="grammar" type="button">Grammar</button>
         <button data-nav="dialogues" type="button">Dialogues</button>
+        <button data-nav="poetry" type="button">Poetry &amp; Songs</button>
+        <button data-nav="cards" type="button">SM-2 Cards</button>
         <button data-nav="chat" type="button">Tutor Bot</button>
         <button data-nav="deploy" type="button">Deploy &amp; App Guide</button>
       </div>

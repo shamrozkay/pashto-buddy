@@ -6,9 +6,9 @@ A warm, responsive Pashto learning **website, tutor bot, and offline-ready PWA**
 
 ```text
 pashto-buddy/
-├── index.html              # Full editorial webpage + 7 interactive views
+├── index.html              # Full editorial webpage + 10 interactive views
 ├── styles.css              # Warm parchment, lapis-teal & saffron design system (Light + Dark)
-├── app.js                  # Instant Web Audio MP3 buffer engine + Tutor, Path, Cards & Quiz
+├── app.js                  # Instant Web Audio MP3 buffer engine, SM-2 SRS, Tutor, Dialogues, Poetry & Quiz
 ├── manifest.json           # PWA manifest for iPhone/Android home-screen installation
 ├── sw.js                   # Offline Service Worker (caches app + both native voice packs)
 ├── assets/                 # Custom mascot icon (192/512/favicon) & hero illustration
@@ -16,12 +16,13 @@ pashto-buddy/
 │   ├── alphabet.json       # All 44 Pashto letters, shapes, sounds, dialect tips & MP3 paths
 │   ├── vocab.json          # 125 words, everyday phrases & proverbs with examples & MP3 paths
 │   ├── grammar.json        # 7 interactive grammar lessons, tables, quizzes & MP3 paths
-│   ├── dialogues.json      # 6 real-life dual-voice conversations + comprehension checks
+│   ├── dialogues.json      # 10 real-life dual-voice conversations + comprehension checks
+│   ├── poetry.json         # 12 Rahman Baba couplets, Khushal Khan, classic tappas & traditional folk songs
 │   ├── stages.json         # 6 progressive learning stages (Age 2 → Fluent)
 │   ├── sentences.json      # 10 SOV & past-ergative sentence-builder challenges
 │   └── audio-manifest.json # Dual-voice metadata & total audio pack size
-├── audio/                  # 393 clips — Female (ps-AF-LatifaNeural) + dual-voice dialogues
-├── audio_male/             # 357 clips — Male (ps-AF-GulNawazNeural), mirroring audio/ paths
+├── audio/                  # 449 clips — Female (ps-AF-LatifaNeural) + dual-voice dialogues
+├── audio_male/             # 389 clips — Male (ps-AF-GulNawazNeural), mirroring audio/ paths
 └── scripts/
     └── generate_audio.py   # Regenerate both voice packs with --both-voices
 ```
