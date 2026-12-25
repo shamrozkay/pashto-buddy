@@ -1,0 +1,1268 @@
+/* ============================================================
+   Pashto Buddy — Instant Native Audio Web App & PWA
+   Loads clean curriculum JSON from ./data/*.json and plays
+   silence-trimmed native Pashto MP3s via Web Audio buffer cache
+   (< 20ms latency on iOS & Android!).
+   ============================================================ */
+
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'pashto_buddy_state_v1';
+  const defaultState = {
+    dialect: 'soft',       // 'soft' | 'hard'
+    theme: 'light',        // 'light' | 'dark'
+    mode: 'toddler',       // 'toddler' | 'explorer' | 'scholar'
+    xp: 0,
+    streak: 0,
+    bestQuiz: 0,
+    mastered: [],
+    masteredLetters: [],
+    slowAudio: false,
+    showTranslit: true,
+    activeNav: 'home',
+    guidedLesson: null,
+    pendingQuiz: null,
+    messages: []
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { ...defaultState };
+      const p = JSON.parse(raw);
+      return {
+        ...defaultState,
+        ...p,
+        mastered: Array.isArray(p.mastered) ? p.mastered : [],
+        masteredLetters: Array.isArray(p.masteredLetters) ? p.masteredLetters : [],
+        messages: Array.isArray(p.messages) ? p.messages.slice(-40) : []
+      };
+    } catch {
+      return { ...defaultState };
+    }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, messages: state.messages.slice(-40) })); } catch {}
+  }
+
+  // ---- Loaded Curriculum Data ----
+  let ALPHABET = [];
+  let VOCAB = [];
+  let STAGES = [];
+  let SENTENCES = [];
+  let AUDIO_META = null;
+
+  // ---- Helpers ----
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tr = (item) => (state.dialect === 'hard' ? (item.hard || item.soft) : item.soft);
+  const syl = (item) => (state.dialect === 'hard' ? (item.sylHard || item.sylSoft) : item.sylSoft);
+  const exTr = (item) => (state.dialect === 'hard' ? (item.exHard || item.exSoft) : item.exSoft);
+  const shuffle = (arr) => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  let toastTimer = null;
+  function showToast(text, ms = 1900) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), ms);
+  }
+
+  // ============================================================
+  // INSTANT ZERO-DELAY MP3 AUDIO ENGINE (Web Audio Buffer Cache)
+  // ============================================================
+  let audioCtx = null;
+  let audioUnlocked = false;
+  const rawBufferCache = new Map();     // url -> Promise<ArrayBuffer>
+  const decodedCache = new Map();       // url -> AudioBuffer
+  let activeSource = null;              // current BufferSource
+  let activeHtmlAudio = null;           // fallback HTMLAudioElement
+  let activeSpeakingChar = null;
+  let preloadedLettersCount = 0;
+
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    return audioCtx;
+  }
+
+  function unlockAudio() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch {}
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    if (!audioUnlocked && ctx.state === 'running') {
+      try {
+        const b = ctx.createBuffer(1, 1, 22050);
+        const s = ctx.createBufferSource();
+        s.buffer = b;
+        s.connect(ctx.destination);
+        s.start(0);
+        audioUnlocked = true;
+      } catch {}
+    }
+  }
+
+  function stopCurrentAudio() {
+    if (activeSource) {
+      try { activeSource.stop(); } catch {}
+      activeSource = null;
+    }
+    if (activeHtmlAudio) {
+      try { activeHtmlAudio.pause(); activeHtmlAudio.currentTime = 0; } catch {}
+      activeHtmlAudio = null;
+    }
+    if (activeSpeakingChar) {
+      activeSpeakingChar = null;
+      document.querySelectorAll('[data-alpha-char]').forEach((el) => el.classList.remove('speaking'));
+    }
+  }
+
+  async function fetchArrayBuffer(url) {
+    if (rawBufferCache.has(url)) return rawBufferCache.get(url);
+    const p = fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.arrayBuffer();
+    }).catch((err) => {
+      rawBufferCache.delete(url);
+      throw err;
+    });
+    rawBufferCache.set(url, p);
+    return p;
+  }
+
+  async function loadAudioBuffer(url) {
+    if (decodedCache.has(url)) return decodedCache.get(url);
+    const ctx = ensureAudioCtx();
+    if (!ctx) return null;
+    const arr = await fetchArrayBuffer(url);
+    const buf = await ctx.decodeAudioData(arr.slice(0));
+    decodedCache.set(url, buf);
+    return buf;
+  }
+
+  function updateAudioCacheBadge() {
+    const el = document.getElementById('audio-cache-status');
+    if (!el || !ALPHABET.length) return;
+    if (preloadedLettersCount >= ALPHABET.length) {
+      el.innerHTML = `<span class="audio-dot"></span>Instant audio ready (${ALPHABET.length}/${ALPHABET.length})`;
+    } else {
+      el.innerHTML = `<span class="audio-dot"></span>Caching audio (${preloadedLettersCount}/${ALPHABET.length})…`;
+    }
+  }
+
+  async function preloadAlphabetAudio() {
+    if (!ALPHABET.length) return;
+    updateAudioCacheBadge();
+    const batchSize = 8;
+    for (let i = 0; i < ALPHABET.length; i += batchSize) {
+      const slice = ALPHABET.slice(i, i + batchSize);
+      await Promise.all(slice.map(async (l) => {
+        try {
+          if (audioCtx && audioCtx.state === 'running') {
+            await loadAudioBuffer(l.audioLetter);
+          } else {
+            await fetchArrayBuffer(l.audioLetter);
+          }
+        } catch {}
+        preloadedLettersCount++;
+      }));
+      updateAudioCacheBadge();
+    }
+  }
+
+  // Play any MP3 clip with instant buffer playback (fallback to HTML5 <audio>)
+  async function playClip(url, { rate = 1, label = '', highlightChar = null, onDone = null } = {}) {
+    unlockAudio();
+    stopCurrentAudio();
+
+    if (label) showToast(label, rate < 0.9 ? 2600 : 1800);
+    if (highlightChar) {
+      activeSpeakingChar = highlightChar;
+      document.querySelectorAll('[data-alpha-char]').forEach((el) => {
+        el.classList.toggle('speaking', el.dataset.alphaChar === highlightChar);
+      });
+    }
+
+    const done = () => {
+      if (highlightChar && activeSpeakingChar === highlightChar) {
+        activeSpeakingChar = null;
+        document.querySelectorAll('[data-alpha-char]').forEach((el) => el.classList.remove('speaking'));
+      }
+      if (onDone) onDone();
+    };
+
+    const ctx = ensureAudioCtx();
+    // Fast path: already decoded in memory → literally 0ms delay!
+    if (ctx && ctx.state === 'running' && decodedCache.has(url)) {
+      const src = ctx.createBufferSource();
+      src.buffer = decodedCache.get(url);
+      src.playbackRate.value = rate;
+      src.connect(ctx.destination);
+      src.onended = () => {
+        if (activeSource === src) activeSource = null;
+        done();
+      };
+      activeSource = src;
+      src.start(0);
+      return;
+    }
+
+    // Second path: decode fetched buffer (cached by browser + Service Worker)
+    if (ctx && ctx.state === 'running') {
+      try {
+        const buf = await loadAudioBuffer(url);
+        if (buf) {
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.playbackRate.value = rate;
+          src.connect(ctx.destination);
+          src.onended = () => {
+            if (activeSource === src) activeSource = null;
+            done();
+          };
+          activeSource = src;
+          src.start(0);
+          return;
+        }
+      } catch {}
+    }
+
+    // Third path: crisp HTML5 <audio> (also preserves pitch at slow 0.72x speed!)
+    try {
+      const a = new Audio(url);
+      a.preservesPitch = true;
+      a.playbackRate = rate;
+      activeHtmlAudio = a;
+      a.onended = () => { if (activeHtmlAudio === a) activeHtmlAudio = null; done(); };
+      a.onerror = () => { done(); showToast('Could not load audio file (serve over http/https).'); };
+      await a.play();
+    } catch {
+      done();
+    }
+  }
+
+  function playChime(kind = 'good') {
+    const ctx = ensureAudioCtx();
+    if (!ctx || ctx.state !== 'running') return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      if (kind === 'good') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.start(now); osc.stop(now + 0.33);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(290, now);
+        osc.frequency.setValueAtTime(240, now + 0.09);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.23);
+      }
+    } catch {}
+  }
+
+  function speakLetter(l, opts = {}) {
+    const rate = opts.slow ? 0.72 : (state.slowAudio ? 0.72 : 1.0);
+    const url = opts.word ? l.audioWord : l.audioLetter;
+    const label = opts.word
+      ? `🔊 ${l.word} (${state.dialect === 'hard' ? l.translitHard : l.translitSoft}) — ${l.meaning}`
+      : `🔊 ${l.char} · ${l.name} (${state.dialect === 'hard' ? l.soundHard : l.soundSoft})`;
+    playClip(url, { rate, label, highlightChar: opts.word ? null : l.char, onDone: opts.onDone });
+  }
+
+  function speakWord(w, opts = {}) {
+    const rate = opts.slow ? 0.74 : (state.slowAudio ? 0.78 : 1.0);
+    const url = opts.example && w.audioExample ? w.audioExample : w.audioWord;
+    const label = opts.example ? `🔊 ${w.exPs}` : `🔊 ${w.ps} (${tr(w)})`;
+    playClip(url, { rate, label, onDone: opts.onDone });
+  }
+
+  // ============================================================
+  // XP, THEME, HEADER & NAVIGATION
+  // ============================================================
+  function getLevelInfo(xp) {
+    if (xp >= 450) return { lv: 6, label: 'Pashto Poet (Fluent)' };
+    if (xp >= 300) return { lv: 5, label: 'Storyteller (Explorer)' };
+    if (xp >= 180) return { lv: 4, label: 'Letter Builder' };
+    if (xp >= 100) return { lv: 3, label: 'Little Speaker (Age 4–5)' };
+    if (xp >= 40)  return { lv: 2, label: 'Curious Kid (Age 3)' };
+    return { lv: 1, label: 'Baby Steps (Age 2)' };
+  }
+
+  function addXP(pts) {
+    state.xp += pts;
+    saveState();
+    updateHeader();
+  }
+
+  function markMastered(id, pts = true) {
+    if (!state.mastered.includes(id)) {
+      state.mastered.push(id);
+      if (pts) addXP(10);
+      else saveState();
+      updateHeader();
+    }
+  }
+
+  function markLetterMastered(ch, pts = true) {
+    if (!state.masteredLetters.includes(ch)) {
+      state.masteredLetters.push(ch);
+      if (pts) addXP(8);
+      else saveState();
+      updateHeader();
+    }
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+    document.getElementById('theme-toggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function updateHeader() {
+    const info = getLevelInfo(state.xp);
+    document.getElementById('level-subtitle').textContent = `Lv ${info.lv} · ${info.label}`;
+    document.getElementById('xp-display').textContent = state.xp;
+    document.getElementById('streak-display').textContent = state.streak;
+    document.getElementById('dialect-label').textContent = state.dialect === 'hard' ? 'Hard · Pakhtō' : 'Soft · Paṣhtō';
+
+    const pct = VOCAB.length ? Math.round((state.mastered.length / VOCAB.length) * 100) : 0;
+    const bar = document.getElementById('overall-progress-bar');
+    const txt = document.getElementById('overall-progress-pct');
+    if (bar) bar.style.width = `${pct}%`;
+    if (txt) txt.textContent = `${pct}%`;
+
+    const aPct = ALPHABET.length ? Math.round((state.masteredLetters.length / ALPHABET.length) * 100) : 0;
+    const aBar = document.getElementById('alpha-progress-bar');
+    const aTxt = document.getElementById('alpha-progress-text');
+    if (aBar) aBar.style.width = `${aPct}%`;
+    if (aTxt) aTxt.textContent = `${state.masteredLetters.length}/${ALPHABET.length}`;
+
+    document.querySelectorAll('.mode-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mode === state.mode);
+    });
+    const slowBtn = document.getElementById('alpha-slow-toggle');
+    if (slowBtn) {
+      slowBtn.textContent = state.slowAudio ? '🐢 Slow: On (0.72×)' : '🐢 Slow: Off';
+      slowBtn.classList.toggle('btn-primary', state.slowAudio);
+    }
+  }
+
+  function navigate(view) {
+    if (view !== 'alpha' && playAllRunning) stopAllAlphabet();
+    state.activeNav = view;
+    saveState();
+    ['home', 'alpha', 'path', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
+      const el = document.getElementById(`view-${v}`);
+      if (el) el.classList.toggle('hidden', v !== view);
+    });
+    document.querySelectorAll('.nav-link').forEach((b) => {
+      const active = b.dataset.nav === view;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (view === 'home') renderHome();
+    if (view === 'alpha') { renderAlphabet(); if (preloadedLettersCount === 0) preloadAlphabetAudio(); }
+    if (view === 'path') renderPath();
+    if (view === 'chat') { renderQuickChips(); renderChat(); }
+    if (view === 'cards') renderCards();
+    if (view === 'quiz') updateQuizStats();
+    if (view === 'deploy') renderDeploy();
+  }
+
+  // ============================================================
+  // 1. HOME (LANDING PAGE)
+  // ============================================================
+  function renderHome() {
+    const featuredChars = ['ا', 'ب', 'پ', 'ټ', 'ښ', 'ږ'];
+    const sb = document.getElementById('home-soundboard');
+    sb.innerHTML = featuredChars.map((ch) => {
+      const l = ALPHABET.find((x) => x.char === ch);
+      if (!l) return '';
+      return `
+        <button class="sound-tile" type="button" data-speak-letter="${esc(l.char)}">
+          <div class="ps" lang="ps">${esc(l.char)}</div>
+          <div class="label">${esc(l.name.split(' ')[0])}</div>
+          <div class="play-hint">🔊 Tap</div>
+        </button>
+      `;
+    }).join('');
+
+    const hs = document.getElementById('home-stages');
+    hs.innerHTML = STAGES.map((stage) => {
+      const total = stage.isLettersStage ? ALPHABET.length : stage.wordIds.length;
+      const done = stage.isLettersStage ? state.masteredLetters.length : stage.wordIds.filter((id) => state.mastered.includes(id)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return `
+        <article class="card stage-card">
+          <div>
+            <span class="stage-badge">${esc(stage.badge)}</span>
+            <h3>${esc(stage.title)}</h3>
+            <p>${esc(stage.desc)}</p>
+          </div>
+          <div>
+            <div class="progress-row" style="margin-bottom:10px;">
+              <div class="progress-track"><div class="progress-fill ${pct === 100 ? 'green' : ''}" style="width:${pct}%"></div></div>
+              <span class="mono">${done}/${total}</span>
+            </div>
+            <div class="stage-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-open-stage="${stage.id}">${stage.isLettersStage ? '🔊 Open Alphabet' : 'Start Stage'}</button>
+              <button class="btn btn-sm" type="button" data-chat-stage="${stage.id}">Tutor Bot</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // ============================================================
+  // 2. FULL 44-LETTER ALPHABET
+  // ============================================================
+  let alphaFilter = 'all';
+  let alphaSelectedChar = 'ا';
+  let playAllRunning = false;
+  let playAllTimer = null;
+
+  function getFilteredAlphabet() {
+    return alphaFilter === 'all' ? ALPHABET : ALPHABET.filter((l) => l.group === alphaFilter);
+  }
+
+  function getLetterForms(l) {
+    const ch = l.char;
+    if (ch === 'ۍ') return [{ label: 'Alone', form: ch }, { label: 'End', form: 'ـ' + ch }];
+    if (ch === 'ئ') return [{ label: 'Alone', form: ch }, { label: 'Middle', form: 'ـ' + ch + 'ـ' }, { label: 'End', form: 'ـ' + ch }];
+    if (l.nonJoin) return [{ label: 'Alone', form: ch }, { label: 'Start', form: ch }, { label: 'Middle', form: 'ـ' + ch }, { label: 'End', form: 'ـ' + ch }];
+    return [{ label: 'Alone', form: ch }, { label: 'Start', form: ch + 'ـ' }, { label: 'Middle', form: 'ـ' + ch + 'ـ' }, { label: 'End', form: 'ـ' + ch }];
+  }
+
+  function renderAlphabet() {
+    updateHeader();
+    updateAudioCacheBadge();
+
+    const filters = [
+      { id: 'all', label: `All (${ALPHABET.length})` },
+      { id: 'unique', label: `⭐ Unique Pashto (${ALPHABET.filter((l) => l.group === 'unique').length})` },
+      { id: 'ye', label: `✨ 5 Yē Endings (${ALPHABET.filter((l) => l.group === 'ye').length})` },
+      { id: 'basic', label: `Core (${ALPHABET.filter((l) => l.group === 'basic').length})` }
+    ];
+    document.getElementById('alpha-filters').innerHTML = filters.map((f) =>
+      `<button class="chip ${f.id === alphaFilter ? 'active' : ''}" type="button" data-alpha-filter="${f.id}">${esc(f.label)}</button>`
+    ).join('');
+
+    const list = getFilteredAlphabet();
+    if (!list.some((l) => l.char === alphaSelectedChar)) alphaSelectedChar = list[0]?.char || 'ا';
+
+    document.getElementById('alpha-grid').innerHTML = list.map((l) => {
+      const sel = l.char === alphaSelectedChar;
+      const done = state.masteredLetters.includes(l.char);
+      const spk = activeSpeakingChar === l.char;
+      const star = l.group === 'unique' ? '⭐' : (l.group === 'ye' ? '✨' : '');
+      return `
+        <button class="alpha-tile ${sel ? 'selected' : ''} ${spk ? 'speaking' : ''}" type="button" data-alpha-char="${esc(l.char)}" aria-label="${esc(l.name)}">
+          ${star ? `<span class="mark-star" aria-hidden="true">${star}</span>` : ''}
+          ${done ? `<span class="mark-check" aria-label="Learned">✓</span>` : ''}
+          <div class="ps" lang="ps">${esc(l.char)}</div>
+          <div class="ltr-name">${esc(l.name.split(' ')[0])}</div>
+        </button>
+      `;
+    }).join('');
+
+    const idx = Math.max(0, list.findIndex((l) => l.char === alphaSelectedChar));
+    const l = list[idx];
+    if (!l) return;
+    const isHard = state.dialect === 'hard';
+    const sound = isHard ? l.soundHard : l.soundSoft;
+    const wordTr = isHard ? l.translitHard : l.translitSoft;
+    const learned = state.masteredLetters.includes(l.char);
+    const forms = getLetterForms(l);
+    const groupName = l.group === 'unique' ? '⭐ Unique Pashto' : (l.group === 'ye' ? '✨ 5 Yē Endings' : 'Core Letter');
+
+    document.getElementById('alpha-spotlight').innerHTML = `
+      <div class="spot-layout">
+        <button class="spot-glyph-btn" id="alpha-big-glyph" type="button" title="Tap to hear letter">
+          <span class="ps" lang="ps">${esc(l.char)}</span>
+        </button>
+        <div>
+          <div class="spot-name-row">
+            <h3>${esc(l.name)}</h3>
+            <span class="ps" style="font-size:1.3rem; color:var(--ink-muted);" lang="ps">(${esc(l.namePs)})</span>
+            <span class="stage-badge">${groupName}</span>
+          </div>
+          <div class="spot-sound mono">Sound (${state.dialect}): ${esc(sound)}</div>
+          <p class="spot-tip">👅 ${esc(l.tip)}</p>
+          <div class="spot-controls">
+            <button class="btn btn-sm btn-primary" id="alpha-hear-btn" type="button">🔊 Hear Letter</button>
+            <button class="btn btn-sm" id="alpha-slow-btn" type="button">🐢 Slow</button>
+            <button class="btn btn-sm ${learned ? 'btn-done' : ''}" id="alpha-learn-btn" type="button">${learned ? '✓ Learned' : 'Mark Learned (+8 XP)'}</button>
+          </div>
+        </div>
+        <div class="spot-side">
+          <div class="spot-box">
+            <div style="font-size:0.72rem; color:var(--ink-muted); margin-bottom:4px;">Example Word</div>
+            <div class="word-ex-row">
+              <div class="word-ex-main">
+                <span style="font-size:1.55rem;" aria-hidden="true">${l.emoji}</span>
+                <div>
+                  <div class="ps" lang="ps">${esc(l.word)}</div>
+                  <div style="font-size:0.78rem;"><span class="mono" style="color:var(--primary);">${esc(wordTr)}</span> · ${esc(l.meaning)}</div>
+                </div>
+              </div>
+              <button class="btn btn-xs" id="alpha-word-btn" type="button">🔊 Word</button>
+            </div>
+          </div>
+          <div class="spot-box">
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--ink-muted);">
+              <span>Writing Shapes</span>
+              <span>${l.nonJoin ? 'Right-joining only' : 'Joins both sides'}</span>
+            </div>
+            <div class="shapes-grid" style="grid-template-columns: repeat(${forms.length}, minmax(0,1fr));">
+              ${forms.map((f) => `<div class="shape-cell"><div class="ps" lang="ps">${esc(f.form)}</div><small>${f.label}</small></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spot-nav">
+        <button class="btn btn-xs" id="alpha-prev-btn" type="button">← Previous</button>
+        <span class="mono">Letter ${idx + 1} / ${list.length} (Alphabet #${l.order}/44)</span>
+        <button class="btn btn-xs" id="alpha-next-btn" type="button">Next →</button>
+      </div>
+    `;
+
+    document.getElementById('alpha-big-glyph').onclick = () => speakLetter(l);
+    document.getElementById('alpha-hear-btn').onclick = () => speakLetter(l);
+    document.getElementById('alpha-slow-btn').onclick = () => speakLetter(l, { slow: true });
+    document.getElementById('alpha-word-btn').onclick = () => speakLetter(l, { word: true });
+    document.getElementById('alpha-learn-btn').onclick = () => { markLetterMastered(l.char, true); playChime('good'); renderAlphabet(); };
+    document.getElementById('alpha-prev-btn').onclick = () => {
+      stopAllAlphabet();
+      const prev = list[(idx - 1 + list.length) % list.length];
+      alphaSelectedChar = prev.char; renderAlphabet(); speakLetter(prev);
+    };
+    document.getElementById('alpha-next-btn').onclick = () => {
+      stopAllAlphabet();
+      const next = list[(idx + 1) % list.length];
+      alphaSelectedChar = next.char; renderAlphabet(); speakLetter(next);
+    };
+  }
+
+  function stopAllAlphabet() {
+    playAllRunning = false;
+    clearTimeout(playAllTimer);
+    stopCurrentAudio();
+    const btn = document.getElementById('alpha-play-all-btn');
+    if (btn) btn.textContent = '▶ Play All (ABC)';
+  }
+
+  function playAllAlphabet() {
+    if (playAllRunning) { stopAllAlphabet(); return; }
+    const list = getFilteredAlphabet();
+    if (!list.length) return;
+    unlockAudio();
+    playAllRunning = true;
+    document.getElementById('alpha-play-all-btn').textContent = '⏹ Stop ABC';
+    let i = Math.max(0, list.findIndex((l) => l.char === alphaSelectedChar));
+    const step = () => {
+      if (!playAllRunning) return;
+      if (i >= list.length) { stopAllAlphabet(); playChime('good'); showToast('🎉 Alphabet complete!'); return; }
+      const l = list[i++];
+      alphaSelectedChar = l.char;
+      renderAlphabet();
+      const tile = document.querySelector(`[data-alpha-char="${CSS.escape(l.char)}"]`);
+      if (tile) tile.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      speakLetter(l, {
+        onDone: () => {
+          if (playAllRunning) playAllTimer = setTimeout(step, 260);
+        }
+      });
+    };
+    step();
+  }
+
+  // ============================================================
+  // 3. LEARNING PATH
+  // ============================================================
+  function renderPath() {
+    const listEl = document.getElementById('path-list');
+    const detailEl = document.getElementById('lesson-detail');
+    listEl.classList.remove('hidden');
+    detailEl.classList.add('hidden');
+    updateHeader();
+
+    listEl.innerHTML = STAGES.map((stage) => {
+      const total = stage.isLettersStage ? ALPHABET.length : stage.wordIds.length;
+      const done = stage.isLettersStage ? state.masteredLetters.length : stage.wordIds.filter((id) => state.mastered.includes(id)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return `
+        <article class="card stage-card">
+          <div>
+            <span class="stage-badge">${esc(stage.badge)}</span>
+            <h3>${esc(stage.title)}</h3>
+            <p>${esc(stage.desc)}</p>
+          </div>
+          <div>
+            <div class="progress-row" style="margin-bottom:10px;">
+              <div class="progress-track"><div class="progress-fill ${pct === 100 ? 'green' : ''}" style="width:${pct}%"></div></div>
+              <span class="mono">${done}/${total}</span>
+            </div>
+            <div class="stage-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-open-stage="${stage.id}">${stage.isLettersStage ? '🔊 Open Alphabet' : 'Explore Words'}</button>
+              <button class="btn btn-sm" type="button" data-chat-stage="${stage.id}">Practice in Chat</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function openStage(stageId) {
+    const stage = STAGES.find((s) => s.id === stageId);
+    if (!stage) return;
+    if (stage.isLettersStage) { navigate('alpha'); return; }
+    navigate('path');
+    document.getElementById('path-list').classList.add('hidden');
+    const detail = document.getElementById('lesson-detail');
+    detail.classList.remove('hidden');
+    const words = stage.wordIds.map((id) => VOCAB.find((v) => v.id === id)).filter(Boolean);
+    detail.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:16px;">
+        <button class="btn btn-sm" id="back-to-path" type="button">← All Stages</button>
+        <button class="btn btn-sm btn-primary" data-chat-stage="${stage.id}" type="button">💬 Practice Stage ${stage.id} in Chat</button>
+      </div>
+      <h3 style="margin:0 0 4px; font-size:1.3rem;">${esc(stage.badge)} — ${esc(stage.title)}</h3>
+      <p style="margin:0 0 18px; color:var(--ink-muted); font-size:0.9rem;">${esc(stage.desc)}</p>
+      <div class="words-grid">
+        ${words.map((w) => {
+          const learned = state.mastered.includes(w.id);
+          return `
+            <article class="card word-card">
+              <div>
+                <div class="word-card-top">
+                  <div class="word-card-main">
+                    <span class="word-emoji" aria-hidden="true">${w.emoji}</span>
+                    <div>
+                      <div class="ps ps-big" lang="ps">${esc(w.ps)}</div>
+                      <div class="word-tr mono">${esc(tr(w))}</div>
+                      <div class="word-en">${esc(w.en)}</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-xs" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+                </div>
+                <p class="word-tip" style="margin-top:8px;">💡 ${esc(w.tip)}</p>
+              </div>
+              <div class="word-ex">
+                <button class="btn btn-xs" data-speak-ex="${w.id}" type="button" title="Hear example sentence">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span></button>
+                <button class="btn btn-xs ${learned ? 'btn-done' : ''}" data-learn-id="${w.id}" type="button">${learned ? '✓ Learned' : 'Got it (+10)'}</button>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+    document.getElementById('back-to-path').onclick = renderPath;
+  }
+
+  // ============================================================
+  // 4. CHAT TUTOR BOT
+  // ============================================================
+  function introMessage() {
+    if (state.mode === 'toddler') {
+      return { role: 'bot', text: 'Salam little friend! 🥰 Tap **🔊 Hear** on every word — this is **real native Pashto audio** with zero delay! Start like a 2-year-old:', cardId: 'w-salam', follow: 'Type **"salam"** back or tap **Start Toddler Lesson 1** below!' };
+    }
+    if (state.mode === 'explorer') {
+      return { role: 'bot', text: 'Welcome! Ready to speak everyday Pashto? Ask *"How do I say..."*, tap a lesson, or test yourself with **"quiz me"**.', cardId: 'p-stary' };
+    }
+    return { role: 'bot', text: 'خوشحاله یم چې دلته یې! Explore Pashto proverbs, SOV syntax, split ergativity, and dialect differences.', cardId: 'a-drops' };
+  }
+
+  function renderQuickChips() {
+    const sets = {
+      toddler: ['Start Toddler Lesson 1', 'Teach me the alphabet', 'Family words', 'Colors', 'Numbers 1 to 10', 'Quiz me!'],
+      explorer: ['Teach me the alphabet', 'Teach me Stage 3', 'How do I say water?', 'Explain SOV order', 'Explain past tense', 'Quiz me!'],
+      scholar: ['Tell me a proverb', 'Teach me the alphabet', 'Explain past tense', 'Soft vs Hard dialect', 'Quiz me!']
+    };
+    document.getElementById('quick-chips').innerHTML = (sets[state.mode] || sets.toddler)
+      .map((c) => `<button class="chip" type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join('');
+  }
+
+  function fmtText(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br/>');
+  }
+
+  function wordCardHtml(id, compact = false) {
+    const w = VOCAB.find((v) => v.id === id);
+    if (!w) return '';
+    const learned = state.mastered.includes(w.id);
+    return `
+      <div class="bubble-card">
+        <div class="word-card-top">
+          <div class="word-card-main">
+            <span style="font-size:1.6rem;">${w.emoji}</span>
+            <div>
+              <div class="ps" style="font-size:1.5rem; font-weight:700;" lang="ps">${esc(w.ps)}</div>
+              <div class="word-tr mono">${esc(tr(w))} <span style="color:var(--ink-subtle);">(${esc(syl(w).join(' • '))})</span></div>
+              <div style="font-weight:700; font-size:0.88rem;">${esc(w.en)}</div>
+            </div>
+          </div>
+          <button class="btn btn-xs btn-primary" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+        </div>
+        ${!compact ? `<div style="font-size:0.8rem; color:var(--ink-muted); margin-top:8px;">💡 ${esc(w.tip)}</div>` : ''}
+        ${!compact && w.exPs ? `<div style="margin-top:6px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center; font-size:0.78rem;"><button class="btn btn-xs" data-speak-ex="${w.id}" type="button">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span></button><span style="color:var(--ink-muted);">${esc(w.exEn)}</span></div>` : ''}
+        <div style="margin-top:8px; text-align:right;">
+          <button class="btn btn-xs ${learned ? 'btn-done' : ''}" data-learn-id="${w.id}" type="button">${learned ? '✓ Learned' : 'Mark learned (+10 XP)'}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderChat() {
+    if (!state.messages.length) { state.messages = [introMessage()]; saveState(); }
+    const feed = document.getElementById('chat-feed');
+    feed.innerHTML = state.messages.map((m) => {
+      if (m.role === 'user') return `<div class="msg-row user"><div class="bubble">${esc(m.text)}</div></div>`;
+      return `
+        <div class="msg-row bot">
+          <div class="msg-avatar"><img src="assets/icon-192.png" alt="Pashto Buddy" /></div>
+          <div class="bubble">
+            <div>${fmtText(m.text)}</div>
+            ${m.cardId ? wordCardHtml(m.cardId, !!m.compact) : ''}
+            ${m.extraHtml || ''}
+            ${m.follow ? `<div style="margin-top:8px; font-size:0.8rem; color:var(--ink-muted);">${fmtText(m.follow)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  function pushBot(msg) {
+    state.messages.push({ role: 'bot', ...msg });
+    saveState();
+    renderChat();
+  }
+
+  function startChatStage(stageId) {
+    const stage = STAGES.find((s) => s.id === stageId);
+    if (!stage) return;
+    if (stage.isLettersStage) {
+      const sample = ALPHABET.filter((l) => ['ا', 'ب', 'پ', 'ټ', 'ځ', 'څ', 'ډ', 'ړ', 'ښ', 'ږ', 'ڼ', 'ۍ'].includes(l.char));
+      pushBot({
+        text: '🔤 **Tap any letter to hear instant native Pashto audio:**',
+        extraHtml: `<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px;" dir="rtl">${sample.map((l) =>
+          `<button class="btn btn-xs" style="flex-direction:column; padding:8px 4px;" type="button" data-speak-letter="${esc(l.char)}"><span class="ps" style="font-size:1.3rem;" lang="ps">${esc(l.char)}</span><span dir="ltr">${esc(l.name.split(' ')[0])}</span></button>`
+        ).join('')}</div><div style="margin-top:10px;"><button class="btn btn-xs btn-primary" data-nav="alpha" type="button">Open All 44 Letters →</button></div>`
+      });
+      return;
+    }
+    state.guidedLesson = { stageId, index: 0 };
+    saveState();
+    const w = VOCAB.find((v) => v.id === stage.wordIds[0]);
+    pushBot({
+      text: `🎉 **${stage.title}** — Word 1 of ${stage.wordIds.length}! Tap 🔊 and say it out loud:`,
+      cardId: w.id,
+      follow: `Type **"${tr(w)}"** back or **"next"** to continue!`
+    });
+  }
+
+  function handleBot(input) {
+    const text = input.trim();
+    const low = text.toLowerCase();
+
+    if (state.pendingQuiz) {
+      const q = VOCAB.find((v) => v.id === state.pendingQuiz.wordId);
+      state.pendingQuiz = null;
+      if (q) {
+        const ok = [q.en.toLowerCase(), q.soft.toLowerCase(), q.hard.toLowerCase(), q.ps].some((a) => a.includes(low) || low.includes(a.split(/[/,\s(]+/)[0])) && low.length >= 2;
+        if (ok) { state.streak++; addXP(15); markMastered(q.id, false); playChime('good'); pushBot({ text: `🎉 **${state.dialect === 'hard' ? 'Ḍēr kha!' : 'Ḍēr ṣha!'}** (+15 XP)`, cardId: q.id, compact: true }); return; }
+        playChime('oops');
+        pushBot({ text: `Nice try! That means **${q.en}** (${tr(q)}).`, cardId: q.id, compact: true });
+        return;
+      }
+    }
+
+    if (state.guidedLesson) {
+      const st = STAGES.find((s) => s.id === state.guidedLesson.stageId);
+      const cur = st && VOCAB.find((v) => v.id === st.wordIds[state.guidedLesson.index]);
+      const isNext = /^(next|skip|more|go|ok|okay|yes|ho)$/i.test(low);
+      const clean = (s) => s.toLowerCase().replace(/[āēīōūṣḥṛṇə]/g, (c) => ({ ā:'a',ē:'e',ī:'i',ō:'o',ū:'u',ṣ:'s',ḥ:'h',ṛ:'r',ṇ:'n',ə:'a' }[c]));
+      const echoed = cur && (low.includes(clean(cur.soft)) || low.includes(clean(cur.hard)) || low.includes(cur.ps));
+      if (isNext || echoed) {
+        if (cur) markMastered(cur.id, false);
+        state.streak++; addXP(echoed ? 12 : 5); playChime('good');
+        const nextIdx = state.guidedLesson.index + 1;
+        if (nextIdx >= st.wordIds.length) {
+          state.guidedLesson = null; saveState();
+          pushBot({ text: `🏆 **Stage complete!** You finished **${st.title}**!` });
+          return;
+        }
+        state.guidedLesson.index = nextIdx; saveState();
+        const nw = VOCAB.find((v) => v.id === st.wordIds[nextIdx]);
+        pushBot({ text: `${echoed ? '🌟 Awesome! (+12 XP)\n' : ''}Word ${nextIdx + 1} of ${st.wordIds.length}:`, cardId: nw.id, follow: `Type **"${tr(nw)}"** or **"next"**!` });
+        return;
+      }
+    }
+
+    if (/(start toddler|lesson 1|stage 1|2 year old|baby)/.test(low)) return startChatStage(1);
+    if (/(stage 2|lesson 2)/.test(low)) return startChatStage(2);
+    if (/(stage 3|lesson 3|polite)/.test(low)) return startChatStage(3);
+    if (/(alphabet|alphab|abc|alif|letter|script|stage 4)/.test(low)) return startChatStage(4);
+    if (/(stage 5|lesson 5)/.test(low)) return startChatStage(5);
+    if (/(proverb|matal|stage 6)/.test(low)) {
+      const p = VOCAB.filter((v) => v.stage === 6);
+      const pick = p[Math.floor(Math.random() * p.length)];
+      return pushBot({ text: '📜 **Pashto proverb (*matal*):**', cardId: pick.id });
+    }
+    if (/(color|colour)/.test(low)) {
+      const items = VOCAB.filter((v) => v.cat === 'Colors');
+      return pushBot({ text: '🎨 **Colors in Pashto:**', extraHtml: `<div class="words-grid" style="margin-top:8px;">${items.map((w) => `<button class="btn btn-sm" style="justify-content:space-between;" data-speak-id="${w.id}" type="button"><span>${w.emoji} ${esc(w.en)}</span><span class="ps" lang="ps">${esc(w.ps)}</span></button>`).join('')}</div>` });
+    }
+    if (/(number|count|1 to 10)/.test(low)) {
+      const items = VOCAB.filter((v) => v.cat === 'Numbers');
+      return pushBot({ text: '🔢 **Numbers 1 to 10:**', extraHtml: `<div class="words-grid" style="margin-top:8px;">${items.map((w) => `<button class="btn btn-sm" style="justify-content:space-between;" data-speak-id="${w.id}" type="button"><span>${w.emoji} ${esc(tr(w))}</span><span class="ps" lang="ps">${esc(w.ps)}</span></button>`).join('')}</div>` });
+    }
+    if (/(family|mama|papa|sister|brother)/.test(low)) {
+      const items = VOCAB.filter((v) => ['w-mor', 'w-plar', 'w-wror', 'w-khor'].includes(v.id));
+      return pushBot({ text: '👨‍👩‍👧‍👦 **Family words:**', extraHtml: `<div class="words-grid" style="margin-top:8px;">${items.map((w) => `<button class="btn btn-sm" style="justify-content:space-between;" data-speak-id="${w.id}" type="button"><span>${w.emoji} ${esc(w.en.split('/')[0])}</span><span class="ps" lang="ps">${esc(w.ps)}</span></button>`).join('')}</div>` });
+    }
+    if (/(past tense|ergative)/.test(low)) {
+      return pushBot({ text: '🧠 **Past Tense Secret (Split Ergativity):**\nIn past tense with an object, **زه → ما** ("by me"), and the verb matches the **object**!\n• *ما مڼه وخوړه* = By me, the apple (fem.) was eaten.\n• *ما کتاب ولوست* = By me, the book (masc.) was read.', cardId: 'g-ergative', compact: true });
+    }
+    if (/(sov|word order|grammar)/.test(low)) {
+      return pushBot({ text: '🧩 **Pashto Order = Subject + Object + Verb**\nVerb always comes at the end!\n• **زه** (I) + **اوبه** (water) + **څښم** (drink)!', cardId: 'g-drink', compact: true });
+    }
+    if (/(dialect|soft|hard|kandahar|peshawar|pakhto)/.test(low)) {
+      return pushBot({ text: '🗺️ **Soft (Paṣhtō) vs Hard (Pakhtō):**\n• **ښ** → Soft: **ṣh** (*Paṣhtō*) · Hard: **kh** (*Pakhtō*)\n• **ږ** → Soft: **ž** (*shpaž*) · Hard: **g** (*shpag*)\nToggle anytime in the top bar! (Audio clips use Afghan standard `ps-AF-LatifaNeural`.)', cardId: 'w-kha', compact: true });
+    }
+    if (/(quiz|test)/.test(low)) {
+      const pool = state.mode === 'toddler' ? VOCAB.filter((v) => v.stage === 1) : VOCAB;
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      state.pendingQuiz = { wordId: q.id }; saveState();
+      return pushBot({
+        text: '🎯 **Mini-Quiz!** What does this word mean?',
+        extraHtml: `<div class="bubble-card" style="display:flex; justify-content:space-between; align-items:center;"><div><div class="ps" style="font-size:1.7rem; font-weight:700;" lang="ps">${esc(q.ps)}</div><div class="mono word-tr">${esc(tr(q))}</div></div><button class="btn btn-xs btn-primary" data-speak-id="${q.id}" type="button">🔊 Hear</button></div>`,
+        follow: 'Type the English meaning below!'
+      });
+    }
+    if (/^(hi|hey|hello|salam|salaam|سلام)/.test(low)) {
+      return pushBot({ text: '**Salām! Stəṛay ma shē!** 🤗 ("May you not be tired!")', cardId: 'p-stary', compact: true });
+    }
+
+    const q = low.replace(/^(how (do i|to) say|what is|meaning of|translate|teach me)\s+/g, '').replace(/\s*(in pashto|\?|!|\.)+$/g, '').trim();
+    const hit = VOCAB.find((w) => w.en.toLowerCase().includes(q) || w.soft.toLowerCase().includes(q) || w.hard.toLowerCase().includes(q) || w.ps === q);
+    if (hit && q.length >= 2) {
+      addXP(3);
+      return pushBot({ text: `Here is **${hit.en}** in Pashto:`, cardId: hit.id });
+    }
+    pushBot({ text: `I know 65 words, all 44 letters, grammar secrets, and proverbs! Try **"Start Toddler Lesson 1"**, **"Teach me the alphabet"**, **"How do I say water?"**, or **"Quiz me!"**` });
+  }
+
+  // ============================================================
+  // 5. FLASHCARDS
+  // ============================================================
+  let cardFilter = 'All';
+  let cardDeck = [];
+  let cardIdx = 0;
+  let cardFlipped = false;
+
+  function renderCards() {
+    if (!cardDeck.length) cardDeck = [...VOCAB];
+    document.getElementById('card-stats').textContent = `${state.mastered.length}/${VOCAB.length} mastered`;
+    const cats = ['All', ...new Set(VOCAB.map((v) => v.cat))];
+    document.getElementById('card-filters').innerHTML = cats.map((c) =>
+      `<button class="chip ${c === cardFilter ? 'active' : ''}" data-card-cat="${esc(c)}" type="button">${esc(c)}</button>`
+    ).join('');
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    if (!cardDeck.length) cardDeck = [...VOCAB];
+    if (cardIdx >= cardDeck.length) cardIdx = 0;
+    if (cardIdx < 0) cardIdx = cardDeck.length - 1;
+    const w = cardDeck[cardIdx];
+    const learned = state.mastered.includes(w.id);
+    const stage = document.getElementById('flashcard-stage');
+    if (!cardFlipped) {
+      stage.innerHTML = `
+        <span class="stage-badge fc-badge-tl">${esc(w.cat)}</span>
+        ${learned ? '<span class="stage-badge fc-badge-tr" style="background:var(--success-soft); color:var(--success);">✓ Learned</span>' : ''}
+        <div style="font-size:2.4rem; margin-bottom:6px;">${w.emoji}</div>
+        <div class="ps ps-hero" lang="ps">${esc(w.ps)}</div>
+        <div class="mono word-tr" style="font-size:0.95rem;">${esc(tr(w))}</div>
+        <div style="font-size:0.8rem; color:var(--ink-subtle); margin-top:16px;">Tap card to flip</div>
+        <button class="btn btn-xs btn-primary fc-hear-br" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+      `;
+    } else {
+      stage.innerHTML = `
+        <span class="stage-badge fc-badge-tl" style="background:var(--primary-soft); color:var(--primary);">Meaning</span>
+        <div style="font-size:1.7rem; font-weight:800; margin-bottom:4px;">${esc(w.en)}</div>
+        <div class="ps" style="font-size:1.6rem; color:var(--ink-muted);" lang="ps">${esc(w.ps)}</div>
+        <div class="mono word-tr" style="margin:4px 0 12px;">${esc(syl(w).join(' • '))}</div>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--ink-muted); max-width:46ch;">💡 ${esc(w.tip)}</p>
+        ${w.exPs ? `<button class="btn btn-xs" data-speak-ex="${w.id}" type="button">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span> — ${esc(w.exEn)}</button>` : ''}
+        <button class="btn btn-xs btn-primary fc-hear-br" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+      `;
+    }
+    document.getElementById('card-counter').textContent = `Card ${cardIdx + 1} of ${cardDeck.length}`;
+  }
+
+  // ============================================================
+  // 6. PLAY QUIZ (4 GAMES WITH NATIVE AUDIO)
+  // ============================================================
+  let quiz = null;
+  function updateQuizStats() {
+    document.getElementById('quiz-score').textContent = quiz ? quiz.score : 0;
+    document.getElementById('quiz-best').textContent = state.bestQuiz;
+  }
+
+  function startQuiz(type) {
+    quiz = { type, idx: 0, score: 0, answered: false, built: [], items: [] };
+    if (type === 'builder') quiz.items = shuffle(SENTENCES);
+    else if (type === 'letters') quiz.items = shuffle(ALPHABET).slice(0, 6);
+    else quiz.items = shuffle(VOCAB.filter((v) => v.stage <= 5)).slice(0, 6);
+    document.getElementById('quiz-mode-picker').classList.add('hidden');
+    document.getElementById('quiz-arena').classList.remove('hidden');
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const arena = document.getElementById('quiz-arena');
+    updateQuizStats();
+    if (quiz.idx >= quiz.items.length) {
+      if (quiz.score > state.bestQuiz) { state.bestQuiz = quiz.score; saveState(); }
+      updateQuizStats();
+      playChime('good');
+      arena.innerHTML = `
+        <div style="text-align:center; padding:18px 0;">
+          <div style="font-size:3rem;">🏆</div>
+          <h3 style="margin:6px 0;">${state.dialect === 'hard' ? 'Ḍēr kha!' : 'Ḍēr ṣha!'} Round Complete</h3>
+          <p style="color:var(--ink-muted);">Score: <strong>${quiz.score} / ${quiz.items.length}</strong></p>
+          <div style="display:flex; justify-content:center; gap:10px; margin-top:14px;">
+            <button class="btn btn-primary" id="q-replay" type="button">Play Again</button>
+            <button class="btn" id="q-menu" type="button">Other Games</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('q-replay').onclick = () => startQuiz(quiz.type);
+      document.getElementById('q-menu').onclick = exitQuiz;
+      return;
+    }
+
+    const q = quiz.items[quiz.idx];
+    const topBar = `<div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--ink-muted);"><button class="btn btn-xs" id="q-exit" type="button">← Games</button><span class="mono">Question ${quiz.idx + 1} / ${quiz.items.length}</span></div>`;
+
+    if (quiz.type === 'en-to-ps' || quiz.type === 'ps-to-en') {
+      const choices = shuffle([q, ...shuffle(VOCAB.filter((v) => v.id !== q.id && v.stage <= 5)).slice(0, 3)]);
+      const isEnToPs = quiz.type === 'en-to-ps';
+      arena.innerHTML = `
+        ${topBar}
+        <div style="text-align:center;">
+          <div style="font-size:0.82rem; color:var(--ink-muted);">${isEnToPs ? 'Pick the Pashto word for:' : 'What does this mean?'}</div>
+          ${isEnToPs
+            ? `<div style="font-size:1.7rem; font-weight:800; margin-top:4px;">${q.emoji} ${esc(q.en)}</div>`
+            : `<div class="ps" style="font-size:2.6rem; font-weight:700;" lang="ps">${esc(q.ps)}</div><div class="mono word-tr">${esc(tr(q))}</div><button class="btn btn-sm btn-primary" style="margin-top:8px;" data-speak-id="${q.id}" type="button">🔊 Hear Audio</button>`}
+        </div>
+        <div class="quiz-choices">
+          ${choices.map((c) => `<button class="choice-btn" data-qpick="${c.id}" type="button">${isEnToPs ? `<div class="ps" style="font-size:1.7rem; font-weight:700;" lang="ps">${esc(c.ps)}</div><div class="mono" style="font-size:0.76rem; color:var(--ink-muted);">${esc(tr(c))}</div>` : `<strong>${c.emoji} ${esc(c.en)}</strong>`}</button>`).join('')}
+        </div>
+        <div id="q-fb" class="hidden"></div>
+      `;
+      if (!isEnToPs) speakWord(q);
+      arena.querySelectorAll('[data-qpick]').forEach((b) => {
+        b.onclick = () => {
+          if (quiz.answered) return;
+          quiz.answered = true;
+          const ok = b.dataset.qpick === q.id;
+          if (ok) { quiz.score++; state.streak++; addXP(15); markMastered(q.id, false); playChime('good'); }
+          else playChime('oops');
+          arena.querySelectorAll('[data-qpick]').forEach((x) => {
+            x.disabled = true;
+            if (x.dataset.qpick === q.id) x.classList.add('correct');
+            else if (x === b && !ok) x.classList.add('wrong');
+          });
+          showQuizFb(ok, `${q.ps} (${tr(q)}) = ${q.en}`);
+        };
+      });
+    } else if (quiz.type === 'letters') {
+      const choices = shuffle([q, ...shuffle(ALPHABET.filter((l) => l.char !== q.char)).slice(0, 3)]);
+      arena.innerHTML = `
+        ${topBar}
+        <div style="text-align:center;">
+          <div style="font-size:0.82rem; color:var(--ink-muted);">Listen &amp; pick the matching letter:</div>
+          <div style="font-size:1.25rem; font-weight:800; margin:4px 0;">${esc(q.name)} — ${esc(state.dialect === 'hard' ? q.soundHard : q.soundSoft)}</div>
+          <button class="btn btn-sm btn-primary" data-speak-letter="${esc(q.char)}" type="button">🔊 Play Letter Sound</button>
+        </div>
+        <div class="quiz-choices four">
+          ${choices.map((c) => `<button class="choice-btn" data-qpick="${esc(c.char)}" type="button"><div class="ps" style="font-size:2.4rem; font-weight:700;" lang="ps">${esc(c.char)}</div></button>`).join('')}
+        </div>
+        <div id="q-fb" class="hidden"></div>
+      `;
+      speakLetter(q);
+      arena.querySelectorAll('[data-qpick]').forEach((b) => {
+        b.onclick = () => {
+          if (quiz.answered) return;
+          quiz.answered = true;
+          const ok = b.dataset.qpick === q.char;
+          if (ok) { quiz.score++; state.streak++; addXP(15); markLetterMastered(q.char, false); playChime('good'); }
+          else playChime('oops');
+          arena.querySelectorAll('[data-qpick]').forEach((x) => {
+            x.disabled = true;
+            if (x.dataset.qpick === q.char) x.classList.add('correct');
+            else if (x === b && !ok) x.classList.add('wrong');
+          });
+          showQuizFb(ok, `${q.char} (${q.name}): ${q.tip}`);
+        };
+      });
+    } else if (quiz.type === 'builder') {
+      quiz.pool = shuffle([...q.tokens, ...q.distractors].map((t, i) => ({ ...t, uid: `${i}-${t.ps}` })));
+      quiz.built = [];
+      renderBuilder(q, topBar);
+    }
+    const ex = document.getElementById('q-exit');
+    if (ex) ex.onclick = exitQuiz;
+  }
+
+  function renderBuilder(q, topBar) {
+    const arena = document.getElementById('quiz-arena');
+    const used = new Set(quiz.built.map((t) => t.uid));
+    arena.innerHTML = `
+      ${topBar}
+      <div style="text-align:center;">
+        <div style="font-size:0.82rem; color:var(--ink-muted);">Snap words in Pashto order (verb goes at the end!):</div>
+        <div style="font-size:1.35rem; font-weight:800; margin-top:4px;">${esc(q.en)}</div>
+        <div style="font-size:0.8rem; color:var(--ink-muted);">💡 ${esc(q.hint)}</div>
+      </div>
+      <div class="builder-slot">
+        ${quiz.built.length ? quiz.built.map((t, i) => `<button class="btn btn-sm btn-primary" data-unpick="${i}" type="button"><span class="ps" style="font-size:1.2rem;" lang="ps">${esc(t.ps)}</span></button>`).join('') : '<span style="margin:auto; direction:ltr; font-size:0.82rem; color:var(--ink-subtle);">Tap words below…</span>'}
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+        ${quiz.pool.map((t) => `<button class="btn btn-sm" style="${used.has(t.uid) ? 'opacity:0.3;' : ''}" data-pick="${esc(t.uid)}" ${used.has(t.uid) ? 'disabled' : ''} type="button"><span class="ps" style="font-size:1.2rem;" lang="ps">${esc(t.ps)}</span> <span class="mono" style="font-size:0.75rem; color:var(--ink-muted);">(${esc(tr(t))})</span></button>`).join('')}
+      </div>
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <button class="btn btn-sm" id="b-clear" type="button">Clear</button>
+        <button class="btn btn-sm btn-primary" id="b-check" type="button">Check Sentence</button>
+      </div>
+      <div id="q-fb" class="hidden"></div>
+    `;
+    document.getElementById('q-exit').onclick = exitQuiz;
+    arena.querySelectorAll('[data-pick]').forEach((b) => { b.onclick = () => { if (!quiz.answered) { quiz.built.push(quiz.pool.find((t) => t.uid === b.dataset.pick)); renderBuilder(q, topBar); } }; });
+    arena.querySelectorAll('[data-unpick]').forEach((b) => { b.onclick = () => { if (!quiz.answered) { quiz.built.splice(Number(b.dataset.unpick), 1); renderBuilder(q, topBar); } }; });
+    document.getElementById('b-clear').onclick = () => { if (!quiz.answered) { quiz.built = []; renderBuilder(q, topBar); } };
+    document.getElementById('b-check').onclick = () => {
+      if (quiz.answered) return;
+      quiz.answered = true;
+      const ok = quiz.built.map((t) => t.ps).join(' ') === q.tokens.map((t) => t.ps).join(' ');
+      if (ok) { quiz.score++; state.streak++; addXP(20); playChime('good'); }
+      else playChime('oops');
+      if (q.audioSentence) playClip(q.audioSentence, { label: `🔊 ${q.en}` });
+      showQuizFb(ok, q.tokens.map((t) => `${t.ps} (${tr(t)})`).join(' → '));
+    };
+  }
+
+  function showQuizFb(ok, detail) {
+    updateQuizStats();
+    const fb = document.getElementById('q-fb');
+    fb.className = `feedback-bar ${ok ? 'ok' : 'miss'}`;
+    fb.innerHTML = `<span><strong>${ok ? (state.dialect === 'hard' ? '🎉 Ḍēr kha!' : '🎉 Ḍēr ṣha!') : '🌱 Almost!'}</strong> ${esc(detail)}</span><button class="btn btn-xs btn-primary" id="q-next" type="button">Next →</button>`;
+    document.getElementById('q-next').onclick = () => { quiz.idx++; quiz.answered = false; renderQuiz(); };
+  }
+
+  function exitQuiz() {
+    quiz = null;
+    document.getElementById('quiz-arena').classList.add('hidden');
+    document.getElementById('quiz-mode-picker').classList.remove('hidden');
+    updateQuizStats();
+  }
+
+  // ============================================================
+  // 7. DEPLOY & APP DATA LINKS
+  // ============================================================
+  function renderDeploy() {
+    const items = [
+      { file: 'data/alphabet.json', desc: `${ALPHABET.length} letters + shapes + MP3 paths` },
+      { file: 'data/vocab.json', desc: `${VOCAB.length} words + examples + dialect tips` },
+      { file: 'data/stages.json', desc: `${STAGES.length} curriculum stages` },
+      { file: 'data/sentences.json', desc: `${SENTENCES.length} SOV builder sentences` }
+    ];
+    document.getElementById('data-links').innerHTML = items.map((it) => `
+      <a class="data-pill" href="${it.file}" target="_blank" rel="noopener">
+        <strong>${esc(it.file)}</strong>
+        <span style="color:var(--ink-muted);">${esc(it.desc)}</span>
+      </a>
+    `).join('');
+  }
+
+  // ============================================================
+  // GLOBAL EVENTS & BOOT
+  // ============================================================
+  document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+  document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+
+  document.addEventListener('click', (e) => {
+    const navBtn = e.target.closest('[data-nav]');
+    if (navBtn) { navigate(navBtn.dataset.nav); return; }
+
+    const startTod = e.target.closest('[data-action="start-toddler"]');
+    if (startTod) { navigate('chat'); startChatStage(1); return; }
+
+    const speakL = e.target.closest('[data-speak-letter]');
+    if (speakL) {
+      e.stopPropagation();
+      const l = ALPHABET.find((x) => x.char === speakL.dataset.speakLetter);
+      if (l) speakLetter(l);
+      return;
+    }
+
+    const alphaTile = e.target.closest('[data-alpha-char]');
+    if (alphaTile) {
+      if (playAllRunning) { playAllRunning = false; clearTimeout(playAllTimer); document.getElementById('alpha-play-all-btn').textContent = '▶ Play All (ABC)'; }
+      alphaSelectedChar = alphaTile.dataset.alphaChar;
+      const l = ALPHABET.find((x) => x.char === alphaSelectedChar);
+      if (l) speakLetter(l);
+      renderAlphabet();
+      return;
+    }
+
+    const alphaF = e.target.closest('[data-alpha-filter]');
+    if (alphaF) { stopAllAlphabet(); alphaFilter = alphaF.dataset.alphaFilter; renderAlphabet(); return; }
+
+    const spkW = e.target.closest('[data-speak-id]');
+    if (spkW) { e.stopPropagation(); const w = VOCAB.find((v) => v.id === spkW.dataset.speakId); if (w) speakWord(w); return; }
+
+    const spkEx = e.target.closest('[data-speak-ex]');
+    if (spkEx) { e.stopPropagation(); const w = VOCAB.find((v) => v.id === spkEx.dataset.speakEx); if (w) speakWord(w, { example: true }); return; }
+
+    const learnB = e.target.closest('[data-learn-id]');
+    if (learnB) {
+      e.stopPropagation();
+      markMastered(learnB.dataset.learnId, true);
+      playChime('good');
+      learnB.classList.add('btn-done');
+      learnB.textContent = '✓ Learned';
+      if (state.activeNav === 'home') renderHome();
+      return;
+    }
+
+    const openSt = e.target.closest('[data-open-stage]');
+    if (openSt) { openStage(Number(openSt.dataset.openStage)); return; }
+
+    const chatSt = e.target.closest('[data-chat-stage]');
+    if (chatSt) { navigate('chat'); startChatStage(Number(chatSt.dataset.chatStage)); return; }
+
+    const chipB = e.target.closest('[data-chip]');
+    if (chipB) { submitChat(chipB.dataset.chip); return; }
+
+    const modeB = e.target.closest('.mode-btn');
+    if (modeB) { state.mode = modeB.dataset.mode; saveState(); updateHeader(); renderQuickChips(); return; }
+
+    const cardC = e.target.closest('[data-card-cat]');
+    if (cardC) { cardFilter = cardC.dataset.cardCat; cardDeck = cardFilter === 'All' ? [...VOCAB] : VOCAB.filter((v) => v.cat === cardFilter); cardIdx = 0; cardFlipped = false; renderCards(); return; }
+
+    const qBtn = e.target.closest('[data-quiz]');
+    if (qBtn) { startQuiz(qBtn.dataset.quiz); return; }
+  });
+
+  function submitChat(val) {
+    const clean = val.trim();
+    if (!clean) return;
+    state.messages.push({ role: 'user', text: clean });
+    saveState();
+    renderChat();
+    document.getElementById('chat-input').value = '';
+    setTimeout(() => handleBot(clean), 100);
+  }
+
+  document.getElementById('chat-form').onsubmit = (e) => { e.preventDefault(); submitChat(document.getElementById('chat-input').value); };
+  document.getElementById('clear-chat-btn').onclick = () => { state.guidedLesson = null; state.pendingQuiz = null; state.messages = [introMessage()]; saveState(); renderChat(); };
+
+  document.getElementById('dialect-toggle').onclick = () => {
+    state.dialect = state.dialect === 'soft' ? 'hard' : 'soft';
+    saveState(); updateHeader();
+    if (state.activeNav === 'alpha') renderAlphabet();
+    if (state.activeNav === 'chat') renderChat();
+    if (state.activeNav === 'cards') renderFlashcard();
+    showToast(state.dialect === 'hard' ? 'Dialect: Hard · Pakhtō (kh/g)' : 'Dialect: Soft · Paṣhtō (ṣh/ž)');
+  };
+
+  document.getElementById('theme-toggle').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); };
+  document.getElementById('alpha-slow-toggle').onclick = () => { state.slowAudio = !state.slowAudio; saveState(); updateHeader(); showToast(state.slowAudio ? '🐢 Slow mode (0.72×) ON' : 'Normal speed ON'); };
+  document.getElementById('alpha-play-all-btn').onclick = playAllAlphabet;
+
+  const flipCard = () => { cardFlipped = !cardFlipped; renderFlashcard(); };
+  document.getElementById('flashcard-stage').onclick = flipCard;
+  document.getElementById('flashcard-stage').onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); } };
+  document.getElementById('card-prev-btn').onclick = () => { cardIdx--; cardFlipped = false; renderFlashcard(); };
+  document.getElementById('card-next-btn').onclick = () => { cardIdx++; cardFlipped = false; renderFlashcard(); };
+  document.getElementById('card-shuffle-btn').onclick = () => { cardDeck = shuffle(cardDeck); cardIdx = 0; cardFlipped = false; renderFlashcard(); };
+  document.getElementById('card-again-btn').onclick = () => { cardIdx++; cardFlipped = false; renderFlashcard(); };
+  document.getElementById('card-know-btn').onclick = () => { const w = cardDeck[cardIdx]; if (w) { markMastered(w.id, true); playChime('good'); } cardIdx++; cardFlipped = false; renderCards(); };
+
+  document.addEventListener('keydown', (e) => {
+    if (state.activeNav !== 'cards' || document.activeElement.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') { cardIdx++; cardFlipped = false; renderFlashcard(); }
+    if (e.key === 'ArrowLeft') { cardIdx--; cardFlipped = false; renderFlashcard(); }
+  });
+
+  // Reset confirmation
+  document.getElementById('reset-prompt-btn').onclick = () => { document.getElementById('reset-prompt-btn').classList.add('hidden'); document.getElementById('reset-confirm-bar').classList.remove('hidden'); };
+  document.getElementById('reset-cancel-btn').onclick = () => { document.getElementById('reset-confirm-bar').classList.add('hidden'); document.getElementById('reset-prompt-btn').classList.remove('hidden'); };
+  document.getElementById('reset-confirm-btn').onclick = () => {
+    stopAllAlphabet();
+    state = { ...defaultState, theme: state.theme, messages: [] };
+    saveState();
+    document.getElementById('reset-confirm-bar').classList.add('hidden');
+    document.getElementById('reset-prompt-btn').classList.remove('hidden');
+    updateHeader(); navigate(state.activeNav);
+    showToast('Progress cleared.');
+  };
+
+  async function boot() {
+    applyTheme();
+    try {
+      const [alpha, vocab, stages, sentences, meta] = await Promise.all([
+        fetch('data/alphabet.json').then((r) => r.json()),
+        fetch('data/vocab.json').then((r) => r.json()),
+        fetch('data/stages.json').then((r) => r.json()),
+        fetch('data/sentences.json').then((r) => r.json()),
+        fetch('data/audio-manifest.json').then((r) => r.json()).catch(() => null)
+      ]);
+      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences; AUDIO_META = meta;
+      cardDeck = [...VOCAB];
+      updateHeader();
+      navigate(state.activeNav || 'home');
+      // Quietly pre-warm the 44 tiny letter MP3s (~180KB!) so even the very first tap is instant!
+      setTimeout(() => preloadAlphabetAudio(), 400);
+    } catch (err) {
+      document.getElementById('home-soundboard').innerHTML = `<div class="card card-pad" style="grid-column:1/-1;">Please open this site through an HTTP server (e.g. <code>npx serve .</code> or Netlify/Vercel) so JSON data and instant MP3 audio load cleanly.</div>`;
+    }
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
+  boot();
+})();

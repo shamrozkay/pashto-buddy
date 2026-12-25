@@ -1,0 +1,178 @@
+[
+  {
+    "en": "I drink water",
+    "hint": "Subject → Object → Verb at the end!",
+    "tokens": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I"
+      },
+      {
+        "ps": "اوبه",
+        "soft": "ōbə",
+        "hard": "ōbə",
+        "en": "water"
+      },
+      {
+        "ps": "څښم",
+        "soft": "tsəṣham",
+        "hard": "tsəkham",
+        "en": "drink"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "ډوډۍ",
+        "soft": "ḍōḍəi",
+        "hard": "ḍōḍəi",
+        "en": "bread"
+      }
+    ],
+    "id": "sent-01",
+    "audioSentence": "audio/examples/sent-01.mp3"
+  },
+  {
+    "en": "I eat bread",
+    "hint": "Put \"I\" first, \"bread\" middle, \"eat\" last!",
+    "tokens": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I"
+      },
+      {
+        "ps": "ډوډۍ",
+        "soft": "ḍōḍəi",
+        "hard": "ḍōḍəi",
+        "en": "bread"
+      },
+      {
+        "ps": "خورم",
+        "soft": "khōram",
+        "hard": "khōram",
+        "en": "eat"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "شیدې",
+        "soft": "shēdē",
+        "hard": "shēdē",
+        "en": "milk"
+      }
+    ],
+    "id": "sent-02",
+    "audioSentence": "audio/examples/sent-02.mp3"
+  },
+  {
+    "en": "I am learning Pashto",
+    "hint": "زه + پښتو + زده کوم",
+    "tokens": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I"
+      },
+      {
+        "ps": "پښتو",
+        "soft": "paṣhtō",
+        "hard": "pakhtō",
+        "en": "Pashto"
+      },
+      {
+        "ps": "زده کوم",
+        "soft": "zdə kawəm",
+        "hard": "zdə kawəm",
+        "en": "am learning"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "کتاب",
+        "soft": "kitāb",
+        "hard": "kitāb",
+        "en": "book"
+      }
+    ],
+    "id": "sent-03",
+    "audioSentence": "audio/examples/sent-03.mp3"
+  },
+  {
+    "en": "I ate an apple (Past Ergative!)",
+    "hint": "Past tense: ما (by me) + apple + ate (fem. match)",
+    "tokens": [
+      {
+        "ps": "ما",
+        "soft": "mā",
+        "hard": "mā",
+        "en": "I (erg.)"
+      },
+      {
+        "ps": "مڼه",
+        "soft": "maṇa",
+        "hard": "maṇa",
+        "en": "apple"
+      },
+      {
+        "ps": "وخوړه",
+        "soft": "wəkhoṛa",
+        "hard": "wəkhoṛa",
+        "en": "ate"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I (pres.)"
+      }
+    ],
+    "id": "sent-04",
+    "audioSentence": "audio/examples/sent-04.mp3"
+  },
+  {
+    "en": "I will come tomorrow",
+    "hint": "Future marker به comes right after the subject!",
+    "tokens": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I"
+      },
+      {
+        "ps": "به",
+        "soft": "ba",
+        "hard": "ba",
+        "en": "will"
+      },
+      {
+        "ps": "سبا",
+        "soft": "sabā",
+        "hard": "sabā",
+        "en": "tomorrow"
+      },
+      {
+        "ps": "راشم",
+        "soft": "rāsham",
+        "hard": "rāsham",
+        "en": "come"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "نه",
+        "soft": "na",
+        "hard": "na",
+        "en": "no"
+      }
+    ],
+    "id": "sent-05",
+    "audioSentence": "audio/examples/sent-05.mp3"
+  }
+]

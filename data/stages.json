@@ -1,0 +1,121 @@
+[
+  {
+    "id": 1,
+    "badge": "🍼 Stage 1 · Age 2",
+    "title": "First Words & Warm Sounds",
+    "desc": "Start just like a toddler! Single joyful words for Mama, Papa, water, yes/no, hello, and praise.",
+    "wordIds": [
+      "w-salam",
+      "w-mor",
+      "w-plar",
+      "w-oba",
+      "w-shede",
+      "w-ho",
+      "w-na",
+      "w-radza",
+      "w-kha",
+      "w-der-kha",
+      "w-bye",
+      "w-loy",
+      "w-kuchnay",
+      "w-manana"
+    ],
+    "chatTrigger": "Start Toddler Lesson 1"
+  },
+  {
+    "id": 2,
+    "badge": "🧸 Stage 2 · Age 3",
+    "title": "My World: Family, Animals, Food, Colors & Numbers",
+    "desc": "Point at everything around you and name it in Pashto — count 1 to 10 and paint with colors!",
+    "wordIds": [
+      "w-wror",
+      "w-khor",
+      "w-pisho",
+      "w-spay",
+      "w-margha",
+      "w-as",
+      "w-dodai",
+      "w-chay",
+      "w-mana",
+      "w-wrizhe",
+      "w-sar",
+      "w-starga",
+      "w-las",
+      "w-ghwaz",
+      "w-zra",
+      "w-yaw",
+      "w-dwa",
+      "w-dre",
+      "w-tsalor",
+      "w-pinza",
+      "w-shpag",
+      "w-owa",
+      "w-ata",
+      "w-naha",
+      "w-lasnum",
+      "w-sur",
+      "w-shin",
+      "w-zarghun",
+      "w-zhir",
+      "w-spin",
+      "w-tor"
+    ],
+    "chatTrigger": "Teach me Stage 2"
+  },
+  {
+    "id": 3,
+    "badge": "🗣️ Stage 3 · Age 4–5",
+    "title": "Little Sentences & Polite Talk",
+    "desc": "Put 2–4 words together to greet warmly, ask \"What is this?\", share your name, and say please!",
+    "wordIds": [
+      "p-stary",
+      "p-tsanga",
+      "p-za-kha",
+      "p-num",
+      "p-mihrabani",
+      "p-bakhana",
+      "p-da-tse",
+      "p-learn",
+      "p-not-understand"
+    ],
+    "chatTrigger": "Teach me Stage 3"
+  },
+  {
+    "id": 4,
+    "badge": "🔤 Stage 4 · Building Blocks",
+    "title": "Full 44-Letter Pashto Alphabet with Sound",
+    "desc": "Hear and tap all 44 letters from ا to ئ — including the unique Pashto sounds (ټ ډ ړ ڼ ښ ږ څ ځ) and 5 Yē endings!",
+    "isLettersStage": true,
+    "wordIds": [],
+    "chatTrigger": "Teach me the Pashto alphabet"
+  },
+  {
+    "id": 5,
+    "badge": "💬 Stage 5 · Explorer",
+    "title": "Real Conversations & Simple Grammar",
+    "desc": "Unlock SOV sentence order, present vs past ergative (\"by me, the apple was eaten!\"), and future به (ba).",
+    "wordIds": [
+      "g-drink",
+      "g-ergative",
+      "g-future",
+      "g-market",
+      "g-where"
+    ],
+    "chatTrigger": "Explain past tense simply"
+  },
+  {
+    "id": 6,
+    "badge": "📜 Stage 6 · Fluent & Poetic",
+    "title": "Proverbs, Connectors & Tappa Spirit",
+    "desc": "Sound wise and natural with traditional Pashto proverbs (متلونه) and elegant linking phrases.",
+    "wordIds": [
+      "a-sabr",
+      "a-drops",
+      "a-clap",
+      "a-lang",
+      "a-even-though",
+      "a-therefore"
+    ],
+    "chatTrigger": "Tell me a Pashto proverb"
+  }
+]

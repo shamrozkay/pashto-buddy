@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pashto Buddy — Learn Pashto from Baby Steps to Fluent</title>
+  <meta name="description" content="A warm, interactive Pashto learning website and PWA with instant native audio for all 44 letters, 65 essential words, 6 stages, flashcards, tutor bot, and quizzes." />
+  <meta name="theme-color" content="#19607a" />
+  <meta property="og:title" content="Pashto Buddy — Learn Pashto from Baby Steps to Fluent" />
+  <meta property="og:description" content="Hear all 44 Pashto letters and 65 everyday phrases with crisp, zero-delay native audio." />
+  <meta property="og:image" content="assets/hero.jpg" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="tile-band" aria-hidden="true"></div>
+
+  <!-- Sticky Website Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-row">
+        <button class="brand" data-nav="home" type="button" aria-label="Go to Pashto Buddy home">
+          <img class="brand-logo" src="assets/icon-192.png" alt="Pashto Buddy mascot" width="42" height="42" />
+          <div class="brand-text">
+            <div class="brand-title">
+              <span>Pashto Buddy</span>
+              <span class="ps" lang="ps">پښتو ملګری</span>
+            </div>
+            <div class="brand-sub" id="level-subtitle">Lv 1 · Baby Steps (Age 2)</div>
+          </div>
+        </button>
+
+        <div class="header-actions">
+          <span class="stat-pill" title="Total XP earned">⭐ <span class="mono" id="xp-display">0</span><span class="hide-mobile"> XP</span></span>
+          <span class="stat-pill hide-mobile" title="Practice streak">🔥 <span class="mono" id="streak-display">0</span></span>
+          <button class="icon-btn" id="dialect-toggle" type="button" title="Switch Soft (Kandahari/Paṣhtō) vs Hard (Yousafzai/Pakhtō) transliteration">
+            <span id="dialect-label">Soft · Paṣhtō</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <nav class="primary-nav" role="tablist" aria-label="Main sections">
+        <button class="nav-link active" data-nav="home" role="tab" aria-selected="true" type="button">Home</button>
+        <button class="nav-link" data-nav="alpha" role="tab" aria-selected="false" type="button">Alphabet (44)</button>
+        <button class="nav-link" data-nav="path" role="tab" aria-selected="false" type="button">Learning Path</button>
+        <button class="nav-link" data-nav="chat" role="tab" aria-selected="false" type="button">Chat Tutor</button>
+        <button class="nav-link" data-nav="cards" role="tab" aria-selected="false" type="button">Word Cards</button>
+        <button class="nav-link" data-nav="quiz" role="tab" aria-selected="false" type="button">Play Quiz</button>
+        <button class="nav-link" data-nav="deploy" role="tab" aria-selected="false" type="button">Deploy &amp; App Guide</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ============ 1. HOME (LANDING WEBPAGE) ============ -->
+      <section id="view-home" class="view" aria-label="Welcome to Pashto Buddy">
+        <div class="hero">
+          <div>
+            <div class="hero-kicker">✨ Native Audio · Zero Lag · Offline Ready</div>
+            <h1>
+              Learn Pashto like a child — one joyful sound at a time.
+              <span class="ps" lang="ps">پښتو په مینه او اسانۍ زده کړئ</span>
+            </h1>
+            <p class="hero-desc">
+              Start with a 2-year-old's first words (Mama, Papa, water, hello), hear every single letter of the 44-letter alphabet with instant studio-quality native Pashto MP3 audio, and grow all the way to fluent grammar, dialogues, and classic proverbs.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary" data-action="start-toddler" type="button">🍼 Start Baby Steps (Age 2)</button>
+              <button class="btn" data-nav="alpha" type="button">🔊 Hear All 44 Letters</button>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-item"><strong>44</strong><span>Alphabet letters w/ MP3</span></div>
+              <div class="metric-item"><strong>65</strong><span>Words, phrases &amp; proverbs</span></div>
+              <div class="metric-item"><strong>223</strong><span>Instant audio clips</span></div>
+              <div class="metric-item"><strong>PWA</strong><span>Install on iPhone/Android</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art-wrap">
+            <img src="assets/hero.jpg" alt="Warm sunlit Afghan courtyard with Hindu Kush mountains, brass teapot, pomegranates, and an open storybook" width="1280" height="720" />
+            <div class="hero-caption">
+              <div><strong>Warm, playful &amp; built to deploy</strong><br/><span>Clean JSON data + MP3 audio ready for Web, iOS &amp; Android.</span></div>
+              <button class="btn btn-sm btn-accent" data-nav="deploy" type="button">App Kit →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Audio Preview Soundboard -->
+        <div class="home-block">
+          <h2 class="home-block-title">Tap &amp; Hear Native Pashto Instantly</h2>
+          <p class="home-block-sub">Pre-recorded, silence-trimmed Afghan Pashto (<span class="mono">ps-AF-LatifaNeural</span>) plays straight from local MP3 buffers — no robotic browser speech delay.</p>
+          <div class="soundboard-strip" id="home-soundboard"></div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="home-block">
+          <h2 class="home-block-title">How a 2-Year-Old Becomes Fluent</h2>
+          <p class="home-block-sub">Natural immersion in three gentle phases — zero pressure, just rhythm and repetition.</p>
+          <div class="steps-grid">
+            <article class="card step-card">
+              <div class="step-num">1</div>
+              <h3>Listen &amp; Echo First</h3>
+              <p>Tap giant letter tiles and baby words (<span class="ps" lang="ps">مور</span>, <span class="ps" lang="ps">پلار</span>, <span class="ps" lang="ps">اوبه</span>, <span class="ps" lang="ps">سلام</span>). Hear crisp native audio in under 20 milliseconds and repeat out loud.</p>
+            </article>
+            <article class="card step-card">
+              <div class="step-num">2</div>
+              <h3>Build Tiny Sentences</h3>
+              <p>Snap colors, family words, numbers 1–10, and polite phrases into Pashto's Subject–Object–Verb order using interactive word blocks.</p>
+            </article>
+            <article class="card step-card">
+              <div class="step-num">3</div>
+              <h3>Read, Converse &amp; Shine</h3>
+              <p>Master the 12 unique Pashto letters, 5 Yē endings, past-tense ergativity, Soft vs. Hard dialects, and beloved proverbs (<span class="ps" lang="ps">متلونه</span>).</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 6-Stage Roadmap Preview -->
+        <div class="home-block">
+          <h2 class="home-block-title">Your 6-Stage Curriculum</h2>
+          <p class="home-block-sub">Jump into any stage or track your mastery automatically on this device.</p>
+          <div class="stage-grid" id="home-stages"></div>
+        </div>
+
+        <!-- Open Data / Deploy Callout -->
+        <div class="home-block">
+          <div class="card card-pad" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+            <div>
+              <h2 class="home-block-title" style="margin-bottom:4px;">Ready to deploy or build a mobile app?</h2>
+              <p class="home-block-sub" style="margin:0;">Every word, letter, stage, sentence, and MP3 clip lives cleanly inside <span class="mono">data/*.json</span> and <span class="mono">audio/*.mp3</span> — ready for Netlify, Vercel, Flutter, React Native, or Capacitor.</p>
+            </div>
+            <button class="btn btn-primary" data-nav="deploy" type="button">Open Deploy &amp; App Guide →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. ALPHABET (44) ============ -->
+      <section id="view-alpha" class="view hidden" aria-label="Full 44-letter Pashto Alphabet">
+        <div class="section-head">
+          <div>
+            <h2>Pashto Alphabet (<span class="ps" lang="ps">پښتو الفبا</span>)</h2>
+            <p>All 44 letters in right-to-left reading order with instant native audio, connecting shapes, and dialect tips.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span class="audio-ready-pill" id="audio-cache-status"><span class="audio-dot"></span>Loading studio audio…</span>
+            <button class="btn btn-sm" id="alpha-slow-toggle" type="button" title="Toggle 0.72x slow speed">🐢 Slow: Off</button>
+            <button class="btn btn-sm btn-primary" id="alpha-play-all-btn" type="button">▶ Play All (ABC)</button>
+          </div>
+        </div>
+
+        <div class="alpha-toolbar">
+          <div class="filter-strip" id="alpha-filters"></div>
+          <div class="progress-row" style="min-width:170px;">
+            <div class="progress-track"><div class="progress-fill green" id="alpha-progress-bar" style="width:0%"></div></div>
+            <span class="mono" id="alpha-progress-text">0/44</span>
+          </div>
+        </div>
+
+        <article class="card alpha-spotlight" id="alpha-spotlight"></article>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--ink-muted); margin-bottom:8px;">
+          <span>Tap any tile to hear its name instantly (← reads right to left)</span>
+          <span>⭐ Unique Pashto · ✨ 5 Yē endings</span>
+        </div>
+        <div class="alpha-grid" id="alpha-grid"></div>
+      </section>
+
+      <!-- ============ 3. LEARNING PATH ============ -->
+      <section id="view-path" class="view hidden" aria-label="6-Stage Learning Path">
+        <div class="section-head">
+          <div>
+            <h2>Learning Path</h2>
+            <p>Six gentle stages from a 2-year-old's first words to fluent Pashto conversations and proverbs.</p>
+          </div>
+          <div class="progress-row" style="min-width:180px;">
+            <div class="progress-track"><div class="progress-fill" id="overall-progress-bar" style="width:0%"></div></div>
+            <span class="mono" id="overall-progress-pct">0%</span>
+          </div>
+        </div>
+        <div class="stage-grid" id="path-list"></div>
+        <div id="lesson-detail" class="hidden"></div>
+      </section>
+
+      <!-- ============ 4. CHAT TUTOR ============ -->
+      <section id="view-chat" class="view hidden" aria-label="Interactive Pashto Chat Tutor">
+        <div class="section-head">
+          <div>
+            <h2>Pashto Tutor Bot</h2>
+            <p>Practice one word at a time, ask "How do I say…?", explore grammar, or play an in-chat mini-quiz.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <button class="chip mode-btn" data-mode="toddler" type="button">🍼 Age 2</button>
+            <button class="chip mode-btn" data-mode="explorer" type="button">🧒 Explorer</button>
+            <button class="chip mode-btn" data-mode="scholar" type="button">🎓 Scholar</button>
+            <button class="btn btn-xs" id="clear-chat-btn" type="button">New chat</button>
+          </div>
+        </div>
+
+        <div class="chat-shell">
+          <div class="card chat-feed" id="chat-feed"></div>
+          <div class="filter-strip" id="quick-chips"></div>
+          <form class="chat-form" id="chat-form">
+            <input class="chat-input" id="chat-input" type="text" autocomplete="off"
+              placeholder="Say 'hi', 'water', 'teach me the alphabet', 'colors', 'past tense', or 'quiz me'…" />
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ 5. WORD CARDS ============ -->
+      <section id="view-cards" class="view hidden" aria-label="Pashto Flashcards">
+        <div class="section-head">
+          <div>
+            <h2>Flashcards</h2>
+            <p>Tap any card to flip between Pashto script and meaning. Use keyboard arrows ← / → and Space on desktop.</p>
+          </div>
+          <div class="mono" style="font-size:0.82rem; color:var(--ink-muted);" id="card-stats">0/65 mastered</div>
+        </div>
+
+        <div class="filter-strip" id="card-filters" style="margin-bottom:18px;"></div>
+
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="flashcard-stage" role="button" tabindex="0" aria-label="Flip flashcard"></div>
+          <div class="fc-controls">
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm" id="card-prev-btn" type="button">← Prev</button>
+              <button class="btn btn-sm" id="card-shuffle-btn" type="button">Shuffle</button>
+              <button class="btn btn-sm" id="card-next-btn" type="button">Next →</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm" id="card-again-btn" type="button">Keep Practicing</button>
+              <button class="btn btn-sm btn-primary" id="card-know-btn" type="button">✓ I Know It!</button>
+            </div>
+          </div>
+          <div class="mono" style="text-align:center; font-size:0.78rem; color:var(--ink-muted);" id="card-counter"></div>
+        </div>
+      </section>
+
+      <!-- ============ 6. PLAY QUIZ ============ -->
+      <section id="view-quiz" class="view hidden" aria-label="Play Pashto Quizzes">
+        <div class="section-head">
+          <div>
+            <h2>Play &amp; Practice</h2>
+            <p>Gentle games with real native audio and zero penalties — just stars, smiles, and steady fluency.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span class="stat-pill">Score: <span class="mono" id="quiz-score">0</span></span>
+            <span class="stat-pill">Best: <span class="mono" id="quiz-best">0</span></span>
+          </div>
+        </div>
+
+        <div class="quiz-grid" id="quiz-mode-picker">
+          <button class="quiz-mode-card" data-quiz="en-to-ps" type="button">
+            <div style="font-size:1.5rem;">🎯</div>
+            <h3>Word Match</h3>
+            <p>See the English word (like "Water") and pick the matching Pashto word.</p>
+          </button>
+          <button class="quiz-mode-card" data-quiz="ps-to-en" type="button">
+            <div style="font-size:1.5rem;">👂</div>
+            <h3>Listen &amp; Meaning</h3>
+            <p>Hear native Pashto audio, read the script, and choose the right English meaning.</p>
+          </button>
+          <button class="quiz-mode-card" data-quiz="builder" type="button">
+            <div style="font-size:1.5rem;">🧩</div>
+            <h3>Build a Sentence</h3>
+            <p>Snap Pashto blocks in Subject–Object–Verb order, then hear the complete sentence spoken aloud.</p>
+          </button>
+          <button class="quiz-mode-card" data-quiz="letters" type="button">
+            <div style="font-size:1.5rem;">🔤</div>
+            <h3>Letter Detective</h3>
+            <p>Listen to any of the 44 native Pashto letter sounds and spot the matching letter!</p>
+          </button>
+        </div>
+
+        <div class="card quiz-arena hidden" id="quiz-arena"></div>
+      </section>
+
+      <!-- ============ 7. DEPLOY & BUILD APP GUIDE ============ -->
+      <section id="view-deploy" class="view hidden" aria-label="Deployment and App Developer Guide">
+        <div class="section-head">
+          <div>
+            <h2>Deploy &amp; Build Your Mobile App</h2>
+            <p>Your entire curriculum and all 223 native Pashto MP3 clips are cleanly decoupled so you can deploy this website in 2 minutes or build a full iOS/Android app.</p>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="margin-bottom:16px;">
+          <h3 style="margin:0 0 4px;">1. Export &amp; Reuse Your Structured Data</h3>
+          <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">All JSON files include exact relative paths to each MP3 clip (<span class="mono">audioLetter</span>, <span class="mono">audioWord</span>, <span class="mono">audioExample</span>, <span class="mono">audioSentence</span>) — drop them straight into Flutter, React Native, Swift, or Kotlin.</p>
+          <div class="data-links" id="data-links"></div>
+        </div>
+
+        <div class="guide-grid">
+          <article class="card card-pad">
+            <h3 style="margin:0 0 6px;">2. Deploy Website Free (2 Minutes)</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">No build step required! Just drag &amp; drop the <span class="mono">pashto-buddy/</span> folder onto:</p>
+            <ul style="font-size:0.85rem; padding-left:18px; margin:10px 0 0; color:var(--ink-muted);">
+              <li><strong>Netlify Drop:</strong> app.netlify.com/drop → drag folder → instant HTTPS link!</li>
+              <li><strong>Vercel / Cloudflare Pages:</strong> Connect your GitHub repo → Output dir: <span class="mono">.</span></li>
+              <li><strong>GitHub Pages:</strong> Push folder to <span class="mono">main</span> → Settings → Pages → Deploy from root.</li>
+            </ul>
+            <p style="margin:10px 0 0; font-size:0.8rem; color:var(--ink-muted);">Tip: Always open over HTTPS (not <span class="mono">file://</span>) so <span class="mono">fetch()</span>, instant audio caching, and offline PWA mode work properly.</p>
+          </article>
+
+          <article class="card card-pad">
+            <h3 style="margin:0 0 6px;">3. Install on Phone as an App (PWA)</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">This project already includes <span class="mono">manifest.json</span> + <span class="mono">sw.js</span> + app icons:</p>
+            <ul style="font-size:0.85rem; padding-left:18px; margin:10px 0 0; color:var(--ink-muted);">
+              <li><strong>iPhone (Safari):</strong> Open your deployed link → Share → <em>Add to Home Screen</em>.</li>
+              <li><strong>Android (Chrome):</strong> Open link → Menu (⋮) → <em>Install app</em> / <em>Add to Home screen</em>.</li>
+            </ul>
+            <p style="margin:10px 0 0; font-size:0.8rem; color:var(--ink-muted);">Once opened once, the Service Worker caches all MP3 audio files for offline, instant-tap playback!</p>
+          </article>
+
+          <article class="card card-pad">
+            <h3 style="margin:0 0 6px;">4. Publish to Play Store / App Store</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">Wrap this exact website into a native app with <strong>Capacitor</strong> — or use the JSON + MP3 pack in Flutter/React Native:</p>
+            <pre class="code-block">npm init -y
+npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios
+npx cap init "Pashto Buddy" com.yourname.pashtobuddy --web-dir .
+npx cap add android
+npx cap add ios
+npx cap sync</pre>
+          </article>
+
+          <article class="card card-pad">
+            <h3 style="margin:0 0 6px;">5. Add Words or Swap Native Voice</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">Edit <span class="mono">data/vocab.json</span> or switch between the female (<span class="mono">Latifa</span>) and male (<span class="mono">GulNawaz</span>) Afghan Pashto neural voices anytime:</p>
+            <pre class="code-block">pip install edge-tts
+# Female (warm teacher, default)
+python3 scripts/generate_audio.py --voice ps-AF-LatifaNeural
+
+# Male voice (regenerate all MP3s)
+python3 scripts/generate_audio.py --voice ps-AF-GulNawazNeural --force</pre>
+          </article>
+        </div>
+
+        <div class="card card-pad" style="margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="font-size:0.85rem; color:var(--ink-muted);">
+            <strong>Progress data</strong> is stored privately in <span class="mono">localStorage</span> on this device.
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-sm" id="reset-prompt-btn" type="button" style="color:var(--danger);">Reset Progress</button>
+            <span id="reset-confirm-bar" class="hidden" style="display:inline-flex; gap:6px; align-items:center; font-size:0.8rem;">
+              Sure?
+              <button class="btn btn-xs btn-accent" id="reset-confirm-btn" type="button">Yes, reset</button>
+              <button class="btn btn-xs" id="reset-cancel-btn" type="button">Cancel</button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong style="color:var(--ink);">Pashto Buddy</strong> <span class="ps" lang="ps">پښتو ملګری</span> ·
+        Native audio: <span class="mono">ps-AF-LatifaNeural</span> (silence-trimmed MP3) · Written transliteration covers Soft (<span class="mono">ṣh/ž</span>) &amp; Hard (<span class="mono">kh/g</span>) dialects.
+      </div>
+      <div class="footer-links">
+        <button data-nav="alpha" type="button">Alphabet</button>
+        <button data-nav="path" type="button">Path</button>
+        <button data-nav="chat" type="button">Tutor Bot</button>
+        <button data-nav="deploy" type="button">Deploy &amp; App Guide</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
