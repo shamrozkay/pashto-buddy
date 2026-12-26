@@ -3285,5 +3285,1845 @@
     "exEn": "",
     "audioWord": "audio/words/a-khairat.mp3",
     "audioExample": null
+  },
+  {
+    "id": "n-11",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣1️⃣",
+    "ps": "يوولس",
+    "soft": "yawōlas",
+    "hard": "yawōlas",
+    "sylSoft": [
+      "yawōlas"
+    ],
+    "sylHard": [
+      "yawōlas"
+    ],
+    "en": "Eleven (11)",
+    "tip": "Think yaw (1) + las (10) blended smoothly!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-11.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-12",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣2️⃣",
+    "ps": "دولس",
+    "soft": "dōlas",
+    "hard": "dōlas",
+    "sylSoft": [
+      "dōlas"
+    ],
+    "sylHard": [
+      "dōlas"
+    ],
+    "en": "Twelve (12)",
+    "tip": "dwa (2) + las (10) = twelve!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-12.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-13",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣3️⃣",
+    "ps": "دیارلس",
+    "soft": "dyārlas",
+    "hard": "dyārlas",
+    "sylSoft": [
+      "dyārlas"
+    ],
+    "sylHard": [
+      "dyārlas"
+    ],
+    "en": "Thirteen (13)",
+    "tip": "Three + ten = dyārlas.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-13.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-14",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣4️⃣",
+    "ps": "څوارلس",
+    "soft": "tswārlas",
+    "hard": "tswārlas",
+    "sylSoft": [
+      "tswārlas"
+    ],
+    "sylHard": [
+      "tswārlas"
+    ],
+    "en": "Fourteen (14)",
+    "tip": "Uses unique Pashto څ (ts)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-14.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-15",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣5️⃣",
+    "ps": "پنځلس",
+    "soft": "pindzəlas",
+    "hard": "pindzəlas",
+    "sylSoft": [
+      "pindzəlas"
+    ],
+    "sylHard": [
+      "pindzəlas"
+    ],
+    "en": "Fifteen (15)",
+    "tip": "Uses unique Pashto ځ (dz)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-15.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-16",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣6️⃣",
+    "ps": "شپاړس",
+    "soft": "shpāṛas",
+    "hard": "shpāṛas",
+    "sylSoft": [
+      "shpāṛas"
+    ],
+    "sylHard": [
+      "shpāṛas"
+    ],
+    "en": "Sixteen (16)",
+    "tip": "Has the rolled retroflex ړ!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-16.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-17",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣7️⃣",
+    "ps": "اوولس",
+    "soft": "ōwəlas",
+    "hard": "ōwəlas",
+    "sylSoft": [
+      "ōwəlas"
+    ],
+    "sylHard": [
+      "ōwəlas"
+    ],
+    "en": "Seventeen (17)",
+    "tip": "Seven (ōwa) + ten (las).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-17.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-18",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣8️⃣",
+    "ps": "اتلس",
+    "soft": "atəlas",
+    "hard": "atəlas",
+    "sylSoft": [
+      "atəlas"
+    ],
+    "sylHard": [
+      "atəlas"
+    ],
+    "en": "Eighteen (18)",
+    "tip": "Eight (ata) + ten (las).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-18.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-19",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "1️⃣9️⃣",
+    "ps": "نولس",
+    "soft": "nūlas",
+    "hard": "nūlas",
+    "sylSoft": [
+      "nūlas"
+    ],
+    "sylHard": [
+      "nūlas"
+    ],
+    "en": "Nineteen (19)",
+    "tip": "Nine + ten = nūlas.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-19.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-20",
+    "stage": 2,
+    "cat": "Numbers",
+    "emoji": "2️⃣0️⃣",
+    "ps": "شل",
+    "soft": "shəl",
+    "hard": "shəl",
+    "sylSoft": [
+      "shəl"
+    ],
+    "sylHard": [
+      "shəl"
+    ],
+    "en": "Twenty (20)",
+    "tip": "Short crisp word — rhymes like 'shul'.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-20.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-30",
+    "stage": 3,
+    "cat": "Numbers",
+    "emoji": "3️⃣0️⃣",
+    "ps": "دېرش",
+    "soft": "dērsh",
+    "hard": "dērsh",
+    "sylSoft": [
+      "dērsh"
+    ],
+    "sylHard": [
+      "dērsh"
+    ],
+    "en": "Thirty (30)",
+    "tip": "Handy for shopping and telling time!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-30.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-50",
+    "stage": 3,
+    "cat": "Numbers",
+    "emoji": "5️⃣0️⃣",
+    "ps": "پنځوس",
+    "soft": "pindzōs",
+    "hard": "pindzōs",
+    "sylSoft": [
+      "pindzōs"
+    ],
+    "sylHard": [
+      "pindzōs"
+    ],
+    "en": "Fifty (50)",
+    "tip": "Starts with pindz (five)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-50.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "n-100",
+    "stage": 3,
+    "cat": "Numbers",
+    "emoji": "💯",
+    "ps": "سل",
+    "soft": "sal",
+    "hard": "sal",
+    "sylSoft": [
+      "sal"
+    ],
+    "sylHard": [
+      "sal"
+    ],
+    "en": "One hundred (100)",
+    "tip": "Useful at the bazaar: په سل افغانۍ (for 100 afghanis).",
+    "exPs": "یوه کیلو په سل افغانۍ ده",
+    "exSoft": "yawa kīlō pa sal afghānəi da",
+    "exHard": "yawa kīlō pa sal afghānəi da",
+    "exEn": "One kilo is one hundred afghanis.",
+    "audioWord": "audio/words/n-100.mp3",
+    "audioExample": "audio/examples/n-100.mp3"
+  },
+  {
+    "id": "n-1000",
+    "stage": 3,
+    "cat": "Numbers",
+    "emoji": "🔢",
+    "ps": "زر",
+    "soft": "zər",
+    "hard": "zər",
+    "sylSoft": [
+      "zər"
+    ],
+    "sylHard": [
+      "zər"
+    ],
+    "en": "One thousand (1,000)",
+    "tip": "Say زر مننه (zər manana) for 'a thousand thanks!'",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/n-1000.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "day-sat",
+    "stage": 3,
+    "cat": "Days & Seasons",
+    "emoji": "📅",
+    "ps": "شنبه",
+    "soft": "shamba",
+    "hard": "shamba",
+    "sylSoft": [
+      "shamba"
+    ],
+    "sylHard": [
+      "shamba"
+    ],
+    "en": "Saturday",
+    "tip": "Many regions start the week on Saturday (shamba)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/day-sat.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "day-sun",
+    "stage": 3,
+    "cat": "Days & Seasons",
+    "emoji": "🌞",
+    "ps": "یکشنبه",
+    "soft": "yakshamba",
+    "hard": "yakshamba",
+    "sylSoft": [
+      "yakshamba"
+    ],
+    "sylHard": [
+      "yakshamba"
+    ],
+    "en": "Sunday",
+    "tip": "yak (1) + shamba.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/day-sun.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "day-mon",
+    "stage": 3,
+    "cat": "Days & Seasons",
+    "emoji": "📅",
+    "ps": "دوشنبه",
+    "soft": "dōshamba",
+    "hard": "dōshamba",
+    "sylSoft": [
+      "dōshamba"
+    ],
+    "sylHard": [
+      "dōshamba"
+    ],
+    "en": "Monday",
+    "tip": "dō (2) + shamba.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/day-mon.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "day-tue",
+    "stage": 3,
+    "cat": "Days & Seasons",
+    "emoji": "📅",
+    "ps": "سه‌شنبه",
+    "soft": "sēshamba",
+    "hard": "sēshamba",
+    "sylSoft": [
+      "sēshamba"
+    ],
+    "sylHard": [
+      "sēshamba"
+    ],
+    "en": "Tuesday",
+    "tip": "sē (3) + shamba.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/day-tue.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "day-wed",
+    "stage": 3,
+    "cat": "Days & Seasons",
+    "emoji": "📅",
+    "ps": "چهارشنبه",
+    "soft": "chahārshamba",
+    "hard": "chahārshamba",
+    "sylSoft": [
+      "chahārshamba"
+    ],
+    "sylHard": [
+      "chahārshamba"
+    ],
+    "en": "Wednesday",
+    "tip": "chahār (4) + shamba.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/day-wed.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "day-thu",
+    "stage": 3,
+    "cat": "Days & Seasons",
+    "emoji": "📅",
+    "ps": "پنجشنبه",
+    "soft": "panjshamba",
+    "hard": "panjshamba",
+    "sylSoft": [
+      "panjshamba"
+    ],
+    "sylHard": [
+      "panjshamba"
+    ],
+    "en": "Thursday",
+    "tip": "panj (5) + shamba.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/day-thu.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "day-fri",
+    "stage": 3,
+    "cat": "Days & Seasons",
+    "emoji": "🕌",
+    "ps": "جمعه",
+    "soft": "jum'a",
+    "hard": "jum'a",
+    "sylSoft": [
+      "jum'a"
+    ],
+    "sylHard": [
+      "jum'a"
+    ],
+    "en": "Friday",
+    "tip": "Day of gathering and warm family meals.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/day-fri.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "sea-spring",
+    "stage": 2,
+    "cat": "Days & Seasons",
+    "emoji": "🌸",
+    "ps": "پسرلی",
+    "soft": "psarlay",
+    "hard": "psarlay",
+    "sylSoft": [
+      "psarlay"
+    ],
+    "sylHard": [
+      "psarlay"
+    ],
+    "en": "Spring",
+    "tip": "Beloved season in Pashto poetry and songs!",
+    "exPs": "پسرلی ډېر ښکلی دی",
+    "exSoft": "psarlay ḍēr ṣhkulay day",
+    "exHard": "psarlay ḍēr khkulay day",
+    "exEn": "Spring is very beautiful.",
+    "audioWord": "audio/words/sea-spring.mp3",
+    "audioExample": "audio/examples/sea-spring.mp3"
+  },
+  {
+    "id": "sea-summer",
+    "stage": 2,
+    "cat": "Days & Seasons",
+    "emoji": "☀️",
+    "ps": "اوړی",
+    "soft": "ōṛay",
+    "hard": "ōṛay",
+    "sylSoft": [
+      "ōṛay"
+    ],
+    "sylHard": [
+      "ōṛay"
+    ],
+    "en": "Summer",
+    "tip": "Uses retroflex ړ — O-ray!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/sea-summer.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "sea-autumn",
+    "stage": 2,
+    "cat": "Days & Seasons",
+    "emoji": "🍂",
+    "ps": "منی",
+    "soft": "manay",
+    "hard": "manay",
+    "sylSoft": [
+      "manay"
+    ],
+    "sylHard": [
+      "manay"
+    ],
+    "en": "Autumn / Fall",
+    "tip": "When leaves turn yellow (زېړې پاڼې).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/sea-autumn.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "sea-winter",
+    "stage": 2,
+    "cat": "Days & Seasons",
+    "emoji": "❄️",
+    "ps": "ژمی",
+    "soft": "žəmay",
+    "hard": "žəmay",
+    "sylSoft": [
+      "žəmay"
+    ],
+    "sylHard": [
+      "žəmay"
+    ],
+    "en": "Winter",
+    "tip": "Starts with the soft French 'zh' letter ژ!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/sea-winter.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-salt",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🧂",
+    "ps": "مالګه",
+    "soft": "mālga",
+    "hard": "mālga",
+    "sylSoft": [
+      "mālga"
+    ],
+    "sylHard": [
+      "mālga"
+    ],
+    "en": "Salt",
+    "tip": "Uses the unique Pashto ګ (g)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-salt.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-sugar",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🍬",
+    "ps": "بوره",
+    "soft": "būra",
+    "hard": "būra",
+    "sylSoft": [
+      "būra"
+    ],
+    "sylHard": [
+      "būra"
+    ],
+    "en": "Sugar",
+    "tip": "Ask for sweet tea with لږ بوره (a little sugar).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-sugar.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-honey",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🍯",
+    "ps": "شات",
+    "soft": "shāt",
+    "hard": "shāt",
+    "sylSoft": [
+      "shāt"
+    ],
+    "sylHard": [
+      "shāt"
+    ],
+    "en": "Honey",
+    "tip": "Short and sweet — literally!",
+    "exPs": "شات ډېر خوږ دی",
+    "exSoft": "shāt ḍēr khōž day",
+    "exHard": "shāt ḍēr khōg day",
+    "exEn": "Honey is very sweet.",
+    "audioWord": "audio/words/f-honey.mp3",
+    "audioExample": "audio/examples/f-honey.mp3"
+  },
+  {
+    "id": "f-butter",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🧈",
+    "ps": "کوچ",
+    "soft": "kūch",
+    "hard": "kūch",
+    "sylSoft": [
+      "kūch"
+    ],
+    "sylHard": [
+      "kūch"
+    ],
+    "en": "Butter",
+    "tip": "Delicious on warm morning bread.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-butter.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-yogurt",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🥣",
+    "ps": "ماستې",
+    "soft": "māstē",
+    "hard": "māstē",
+    "sylSoft": [
+      "māstē"
+    ],
+    "sylHard": [
+      "māstē"
+    ],
+    "en": "Yogurt",
+    "tip": "Plural feminine — ends with long ې (ē)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-yogurt.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-egg",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🥚",
+    "ps": "هګۍ",
+    "soft": "hagəi",
+    "hard": "hagəi",
+    "sylSoft": [
+      "hagəi"
+    ],
+    "sylHard": [
+      "hagəi"
+    ],
+    "en": "Egg",
+    "tip": "Ends with the feminine ۍ (əi)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-egg.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-meat",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🍖",
+    "ps": "غوښه",
+    "soft": "ghwaṣha",
+    "hard": "ghwakha",
+    "sylSoft": [
+      "ghwaṣha"
+    ],
+    "sylHard": [
+      "ghwakha"
+    ],
+    "en": "Meat",
+    "tip": "Soft: ghwaṣha · Hard: ghwakha!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-meat.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-veg",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🥬",
+    "ps": "سبزي",
+    "soft": "sabzī",
+    "hard": "sabzī",
+    "sylSoft": [
+      "sabzī"
+    ],
+    "sylHard": [
+      "sabzī"
+    ],
+    "en": "Vegetable",
+    "tip": "Everyday bazaar word across the region.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-veg.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-pom",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🍎",
+    "ps": "انار",
+    "soft": "anār",
+    "hard": "anār",
+    "sylSoft": [
+      "anār"
+    ],
+    "sylHard": [
+      "anār"
+    ],
+    "en": "Pomegranate",
+    "tip": "Kandahar is famous worldwide for ruby-red anār!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-pom.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-grape",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🍇",
+    "ps": "انګور",
+    "soft": "angūr",
+    "hard": "angūr",
+    "sylSoft": [
+      "angūr"
+    ],
+    "sylHard": [
+      "angūr"
+    ],
+    "en": "Grapes",
+    "tip": "Another prized Afghan orchard fruit!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-grape.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-spoon",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🥄",
+    "ps": "قاشوغه",
+    "soft": "qāshūgha",
+    "hard": "qāshūgha",
+    "sylSoft": [
+      "qāshūgha"
+    ],
+    "sylHard": [
+      "qāshūgha"
+    ],
+    "en": "Spoon",
+    "tip": "Handy word at the dinner table.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/f-spoon.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "f-cup",
+    "stage": 2,
+    "cat": "Kitchen & Food",
+    "emoji": "🍵",
+    "ps": "پیاله",
+    "soft": "pyāla",
+    "hard": "pyāla",
+    "sylSoft": [
+      "pyāla"
+    ],
+    "sylHard": [
+      "pyāla"
+    ],
+    "en": "Cup / Teacup",
+    "tip": "Pair with شنه چای for green tea!",
+    "exPs": "یوه پیاله چای راوړه",
+    "exSoft": "yawa pyāla chāy rāwṛa",
+    "exHard": "yawa pyāla chāy rāwṛa",
+    "exEn": "Bring one cup of tea.",
+    "audioWord": "audio/words/f-cup.mp3",
+    "audioExample": "audio/examples/f-cup.mp3"
+  },
+  {
+    "id": "tr-bazaar",
+    "stage": 3,
+    "cat": "Travel & City",
+    "emoji": "🛍️",
+    "ps": "بازار",
+    "soft": "bāzār",
+    "hard": "bāzār",
+    "sylSoft": [
+      "bāzār"
+    ],
+    "sylHard": [
+      "bāzār"
+    ],
+    "en": "Market / Bazaar",
+    "tip": "Heart of daily community life.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-bazaar.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-car",
+    "stage": 2,
+    "cat": "Travel & City",
+    "emoji": "🚗",
+    "ps": "موټر",
+    "soft": "mōṭar",
+    "hard": "mōṭar",
+    "sylSoft": [
+      "mōṭar"
+    ],
+    "sylHard": [
+      "mōṭar"
+    ],
+    "en": "Car",
+    "tip": "Notice the retroflex ٹ/ټ sound!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-car.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-bus",
+    "stage": 3,
+    "cat": "Travel & City",
+    "emoji": "🚌",
+    "ps": "بس",
+    "soft": "bas",
+    "hard": "bas",
+    "sylSoft": [
+      "bas"
+    ],
+    "sylHard": [
+      "bas"
+    ],
+    "en": "Bus",
+    "tip": "Same word as English 'bus' (and also means 'enough!').",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-bus.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-road",
+    "stage": 3,
+    "cat": "Travel & City",
+    "emoji": "🛣️",
+    "ps": "سړک",
+    "soft": "saṛak",
+    "hard": "saṛak",
+    "sylSoft": [
+      "saṛak"
+    ],
+    "sylHard": [
+      "saṛak"
+    ],
+    "en": "Street / Paved road",
+    "tip": "Uses retroflex ړ!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-road.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-bridge",
+    "stage": 3,
+    "cat": "Travel & City",
+    "emoji": "🌉",
+    "ps": "پل",
+    "soft": "pul",
+    "hard": "pul",
+    "sylSoft": [
+      "pul"
+    ],
+    "sylHard": [
+      "pul"
+    ],
+    "en": "Bridge",
+    "tip": "Short word: rhymes with 'pull'.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-bridge.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-city",
+    "stage": 3,
+    "cat": "Travel & City",
+    "emoji": "🏙️",
+    "ps": "ښار",
+    "soft": "ṣhār",
+    "hard": "khār",
+    "sylSoft": [
+      "ṣhār"
+    ],
+    "sylHard": [
+      "khār"
+    ],
+    "en": "City",
+    "tip": "Classic Soft/Hard pair: ṣhār vs khār!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-city.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-village",
+    "stage": 3,
+    "cat": "Travel & City",
+    "emoji": "🏡",
+    "ps": "کلی",
+    "soft": "kalay",
+    "hard": "kalay",
+    "sylSoft": [
+      "kalay"
+    ],
+    "sylHard": [
+      "kalay"
+    ],
+    "en": "Village",
+    "tip": "Ends in soft ی (ay).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-village.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-mountain",
+    "stage": 2,
+    "cat": "Travel & City",
+    "emoji": "⛰️",
+    "ps": "غر",
+    "soft": "ghar",
+    "hard": "ghar",
+    "sylSoft": [
+      "ghar"
+    ],
+    "sylHard": [
+      "ghar"
+    ],
+    "en": "Mountain",
+    "tip": "Plural: غرونه (ghrūna — mountains)!",
+    "exPs": "غرونه ډېر لوړ دي",
+    "exSoft": "ghrūna ḍēr lwəṛ dī",
+    "exHard": "ghrūna ḍēr lwəṛ dī",
+    "exEn": "The mountains are very tall.",
+    "audioWord": "audio/words/tr-mountain.mp3",
+    "audioExample": "audio/examples/tr-mountain.mp3"
+  },
+  {
+    "id": "tr-river",
+    "stage": 2,
+    "cat": "Travel & City",
+    "emoji": "🏞️",
+    "ps": "سیند",
+    "soft": "sīnd",
+    "hard": "sīnd",
+    "sylSoft": [
+      "sīnd"
+    ],
+    "sylHard": [
+      "sīnd"
+    ],
+    "en": "River",
+    "tip": "Rhymes with 'seen' + d.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-river.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-mosque",
+    "stage": 3,
+    "cat": "Travel & City",
+    "emoji": "🕌",
+    "ps": "جومات",
+    "soft": "jōmāt",
+    "hard": "jōmāt",
+    "sylSoft": [
+      "jōmāt"
+    ],
+    "sylHard": [
+      "jōmāt"
+    ],
+    "en": "Mosque",
+    "tip": "Common everyday place word.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-mosque.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "tr-pharm",
+    "stage": 5,
+    "cat": "Travel & City",
+    "emoji": "💊",
+    "ps": "درملتون",
+    "soft": "darmaltūn",
+    "hard": "darmaltūn",
+    "sylSoft": [
+      "darmaltūn"
+    ],
+    "sylHard": [
+      "darmaltūn"
+    ],
+    "en": "Pharmacy",
+    "tip": "درمل (medicine) + تون (place of).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/tr-pharm.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-nose",
+    "stage": 2,
+    "cat": "Body & Health",
+    "emoji": "👃",
+    "ps": "پزه",
+    "soft": "paza",
+    "hard": "paza",
+    "sylSoft": [
+      "paza"
+    ],
+    "sylHard": [
+      "paza"
+    ],
+    "en": "Nose",
+    "tip": "Great toddler game: point and say پزه!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-nose.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-mouth",
+    "stage": 2,
+    "cat": "Body & Health",
+    "emoji": "👄",
+    "ps": "خوله",
+    "soft": "khōla",
+    "hard": "khōla",
+    "sylSoft": [
+      "khōla"
+    ],
+    "sylHard": [
+      "khōla"
+    ],
+    "en": "Mouth",
+    "tip": "Same spelling as 'sweet tongue' proverb!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-mouth.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-tooth",
+    "stage": 2,
+    "cat": "Body & Health",
+    "emoji": "🦷",
+    "ps": "غاښ",
+    "soft": "ghāṣh",
+    "hard": "ghākh",
+    "sylSoft": [
+      "ghāṣh"
+    ],
+    "sylHard": [
+      "ghākh"
+    ],
+    "en": "Tooth",
+    "tip": "Soft: ghāṣh · Hard: ghākh!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-tooth.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-foot",
+    "stage": 2,
+    "cat": "Body & Health",
+    "emoji": "🦶",
+    "ps": "پښه",
+    "soft": "pṣha",
+    "hard": "pkha",
+    "sylSoft": [
+      "pṣha"
+    ],
+    "sylHard": [
+      "pkha"
+    ],
+    "en": "Foot / Leg",
+    "tip": "Appears in Rahman Baba's 'Sow Flowers' couplet!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-foot.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-stomach",
+    "stage": 3,
+    "cat": "Body & Health",
+    "emoji": "🫄",
+    "ps": "ګېډه",
+    "soft": "gēḍa",
+    "hard": "gēḍa",
+    "sylSoft": [
+      "gēḍa"
+    ],
+    "sylHard": [
+      "gēḍa"
+    ],
+    "en": "Stomach / Belly",
+    "tip": "Has both ګ (g) and retroflex ډ (ḍ)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-stomach.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-doctor",
+    "stage": 3,
+    "cat": "Body & Health",
+    "emoji": "🩺",
+    "ps": "ډاکټر",
+    "soft": "ḍākṭar",
+    "hard": "ḍākṭar",
+    "sylSoft": [
+      "ḍākṭar"
+    ],
+    "sylHard": [
+      "ḍākṭar"
+    ],
+    "en": "Doctor",
+    "tip": "Uses both ډ and ټ!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-doctor.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-med",
+    "stage": 3,
+    "cat": "Body & Health",
+    "emoji": "💊",
+    "ps": "درمل",
+    "soft": "darmal",
+    "hard": "darmal",
+    "sylSoft": [
+      "darmal"
+    ],
+    "sylHard": [
+      "darmal"
+    ],
+    "en": "Medicine",
+    "tip": "Also common in spoken Pashto: دوا (dawā).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-med.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-fever",
+    "stage": 3,
+    "cat": "Body & Health",
+    "emoji": "🤒",
+    "ps": "تبه",
+    "soft": "taba",
+    "hard": "taba",
+    "sylSoft": [
+      "taba"
+    ],
+    "sylHard": [
+      "taba"
+    ],
+    "en": "Fever",
+    "tip": "Say تبه لرم (I have a fever).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-fever.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "b-pain",
+    "stage": 3,
+    "cat": "Body & Health",
+    "emoji": "🤕",
+    "ps": "درد",
+    "soft": "dard",
+    "hard": "dard",
+    "sylSoft": [
+      "dard"
+    ],
+    "sylHard": [
+      "dard"
+    ],
+    "en": "Pain / Ache",
+    "tip": "Say سر مې درد کوي (my head hurts).",
+    "exPs": "سر مې درد کوي",
+    "exSoft": "sar mē dard kawī",
+    "exHard": "sar mē dard kawī",
+    "exEn": "My head hurts.",
+    "audioWord": "audio/words/b-pain.mp3",
+    "audioExample": "audio/examples/b-pain.mp3"
+  },
+  {
+    "id": "b-healthy",
+    "stage": 3,
+    "cat": "Body & Health",
+    "emoji": "💪",
+    "ps": "روغ",
+    "soft": "rōgh",
+    "hard": "rōgh",
+    "sylSoft": [
+      "rōgh"
+    ],
+    "sylHard": [
+      "rōgh"
+    ],
+    "en": "Healthy / Well",
+    "tip": "Heard constantly in greetings: جوړ او روغ اوسې!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/b-healthy.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-fast",
+    "stage": 2,
+    "cat": "Adjectives",
+    "emoji": "⚡",
+    "ps": "چټک",
+    "soft": "chaṭak",
+    "hard": "chaṭak",
+    "sylSoft": [
+      "chaṭak"
+    ],
+    "sylHard": [
+      "chaṭak"
+    ],
+    "en": "Fast / Quick",
+    "tip": "Handy opposite of ورو (slow)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-fast.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-slow",
+    "stage": 2,
+    "cat": "Adjectives",
+    "emoji": "🐢",
+    "ps": "ورو",
+    "soft": "wrō",
+    "hard": "wrō",
+    "sylSoft": [
+      "wrō"
+    ],
+    "sylHard": [
+      "wrō"
+    ],
+    "en": "Slow / Softly",
+    "tip": "Say ورو ورو (slowly, slowly!).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-slow.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-new",
+    "stage": 2,
+    "cat": "Adjectives",
+    "emoji": "✨",
+    "ps": "نوی",
+    "soft": "nəway",
+    "hard": "nəway",
+    "sylSoft": [
+      "nəway"
+    ],
+    "sylHard": [
+      "nəway"
+    ],
+    "en": "New",
+    "tip": "Feminine form: نوې (nəwē).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-new.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-old",
+    "stage": 2,
+    "cat": "Adjectives",
+    "emoji": "🕰️",
+    "ps": "زوړ",
+    "soft": "zōṛ",
+    "hard": "zōṛ",
+    "sylSoft": [
+      "zōṛ"
+    ],
+    "sylHard": [
+      "zōṛ"
+    ],
+    "en": "Old",
+    "tip": "Uses retroflex ړ!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-old.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-easy",
+    "stage": 3,
+    "cat": "Adjectives",
+    "emoji": "😊",
+    "ps": "آسان",
+    "soft": "āsān",
+    "hard": "āsān",
+    "sylSoft": [
+      "āsān"
+    ],
+    "sylHard": [
+      "āsān"
+    ],
+    "en": "Easy",
+    "tip": "پښتو آسانه ده — Pashto is easy!",
+    "exPs": "پښتو آسانه ده",
+    "exSoft": "paṣhtō āsāna da",
+    "exHard": "pakhtō āsāna da",
+    "exEn": "Pashto is easy.",
+    "audioWord": "audio/words/adj-easy.mp3",
+    "audioExample": "audio/examples/adj-easy.mp3"
+  },
+  {
+    "id": "adj-hard",
+    "stage": 3,
+    "cat": "Adjectives",
+    "emoji": "🧱",
+    "ps": "سخت",
+    "soft": "sakht",
+    "hard": "sakht",
+    "sylSoft": [
+      "sakht"
+    ],
+    "sylHard": [
+      "sakht"
+    ],
+    "en": "Hard / Difficult",
+    "tip": "Opposite of آسان (easy).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-hard.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-clean",
+    "stage": 2,
+    "cat": "Adjectives",
+    "emoji": "🧼",
+    "ps": "پاک",
+    "soft": "pāk",
+    "hard": "pāk",
+    "sylSoft": [
+      "pāk"
+    ],
+    "sylHard": [
+      "pāk"
+    ],
+    "en": "Clean / Pure",
+    "tip": "Very common family word.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-clean.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-sweet",
+    "stage": 2,
+    "cat": "Adjectives",
+    "emoji": "🍯",
+    "ps": "خوږ",
+    "soft": "khōž",
+    "hard": "khōg",
+    "sylSoft": [
+      "khōž"
+    ],
+    "sylHard": [
+      "khōg"
+    ],
+    "en": "Sweet",
+    "tip": "Famous Soft/Hard pair: khōž vs khōg!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-sweet.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-near",
+    "stage": 3,
+    "cat": "Adjectives",
+    "emoji": "📍",
+    "ps": "نږدې",
+    "soft": "nəždē",
+    "hard": "nəgdē",
+    "sylSoft": [
+      "nəždē"
+    ],
+    "sylHard": [
+      "nəgdē"
+    ],
+    "en": "Near / Close",
+    "tip": "Soft: nəždē · Hard: nəgdē!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-near.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-far",
+    "stage": 3,
+    "cat": "Adjectives",
+    "emoji": "🔭",
+    "ps": "لرې",
+    "soft": "larē",
+    "hard": "larē",
+    "sylSoft": [
+      "larē"
+    ],
+    "sylHard": [
+      "larē"
+    ],
+    "en": "Far / Distant",
+    "tip": "Opposite of نږدې (near).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-far.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-full",
+    "stage": 2,
+    "cat": "Adjectives",
+    "emoji": "🫗",
+    "ps": "ډک",
+    "soft": "ḍak",
+    "hard": "ḍak",
+    "sylSoft": [
+      "ḍak"
+    ],
+    "sylHard": [
+      "ḍak"
+    ],
+    "en": "Full",
+    "tip": "Starts with retroflex ډ!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-full.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "adj-empty",
+    "stage": 2,
+    "cat": "Adjectives",
+    "emoji": "⭕",
+    "ps": "خالي",
+    "soft": "khālī",
+    "hard": "khālī",
+    "sylSoft": [
+      "khālī"
+    ],
+    "sylHard": [
+      "khālī"
+    ],
+    "en": "Empty",
+    "tip": "Opposite of ډک (full).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/adj-empty.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-baby",
+    "stage": 1,
+    "cat": "Kids & Nature",
+    "emoji": "👶",
+    "ps": "ماشوم",
+    "soft": "māshūm",
+    "hard": "māshūm",
+    "sylSoft": [
+      "māshūm"
+    ],
+    "sylHard": [
+      "māshūm"
+    ],
+    "en": "Child / Baby",
+    "tip": "Sweet everyday word for a little one!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-baby.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-ball",
+    "stage": 1,
+    "cat": "Kids & Nature",
+    "emoji": "⚽",
+    "ps": "توپ",
+    "soft": "tōp",
+    "hard": "tōp",
+    "sylSoft": [
+      "tōp"
+    ],
+    "sylHard": [
+      "tōp"
+    ],
+    "en": "Ball",
+    "tip": "Classic toddler first-play word!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-ball.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-fish",
+    "stage": 2,
+    "cat": "Kids & Nature",
+    "emoji": "🐟",
+    "ps": "کب",
+    "soft": "kab",
+    "hard": "kab",
+    "sylSoft": [
+      "kab"
+    ],
+    "sylHard": [
+      "kab"
+    ],
+    "en": "Fish",
+    "tip": "Plural: کبان (kabān).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-fish.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-lion",
+    "stage": 2,
+    "cat": "Kids & Nature",
+    "emoji": "🦁",
+    "ps": "زمری",
+    "soft": "zmaray",
+    "hard": "zmaray",
+    "sylSoft": [
+      "zmaray"
+    ],
+    "sylHard": [
+      "zmaray"
+    ],
+    "en": "Lion",
+    "tip": "Appears in our new short story!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-lion.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-rabbit",
+    "stage": 2,
+    "cat": "Kids & Nature",
+    "emoji": "🐰",
+    "ps": "سوی",
+    "soft": "sōyay",
+    "hard": "sōyay",
+    "sylSoft": [
+      "sōyay"
+    ],
+    "sylHard": [
+      "sōyay"
+    ],
+    "en": "Rabbit / Hare",
+    "tip": "Clever hero of our folk tale!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-rabbit.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-flower",
+    "stage": 1,
+    "cat": "Kids & Nature",
+    "emoji": "🌸",
+    "ps": "ګل",
+    "soft": "gul",
+    "hard": "gul",
+    "sylSoft": [
+      "gul"
+    ],
+    "sylHard": [
+      "gul"
+    ],
+    "en": "Flower / Rose",
+    "tip": "One of the most loved words in Pashto poetry!",
+    "exPs": "سور ګل ښکلی دی",
+    "exSoft": "sūr gul ṣhkulay day",
+    "exHard": "sūr gul khkulay day",
+    "exEn": "The red flower is pretty.",
+    "audioWord": "audio/words/kn-flower.mp3",
+    "audioExample": "audio/examples/kn-flower.mp3"
+  },
+  {
+    "id": "kn-tree",
+    "stage": 2,
+    "cat": "Kids & Nature",
+    "emoji": "🌳",
+    "ps": "ونه",
+    "soft": "wana",
+    "hard": "wana",
+    "sylSoft": [
+      "wana"
+    ],
+    "sylHard": [
+      "wana"
+    ],
+    "en": "Tree",
+    "tip": "Rhymes like 'wuh-nuh'.",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-tree.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-leaf",
+    "stage": 2,
+    "cat": "Kids & Nature",
+    "emoji": "🍃",
+    "ps": "پاڼه",
+    "soft": "pāṇa",
+    "hard": "pāṇa",
+    "sylSoft": [
+      "pāṇa"
+    ],
+    "sylHard": [
+      "pāṇa"
+    ],
+    "en": "Leaf",
+    "tip": "Uses the unique Pashto retroflex ڼ!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-leaf.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-cloud",
+    "stage": 2,
+    "cat": "Kids & Nature",
+    "emoji": "☁️",
+    "ps": "ورېځ",
+    "soft": "wrēdz",
+    "hard": "wrēdz",
+    "sylSoft": [
+      "wrēdz"
+    ],
+    "sylHard": [
+      "wrēdz"
+    ],
+    "en": "Cloud",
+    "tip": "Has both long ې and unique ځ (dz)!",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-cloud.mp3",
+    "audioExample": null
+  },
+  {
+    "id": "kn-snow",
+    "stage": 2,
+    "cat": "Kids & Nature",
+    "emoji": "❄️",
+    "ps": "واوره",
+    "soft": "wāwra",
+    "hard": "wāwra",
+    "sylSoft": [
+      "wāwra"
+    ],
+    "sylHard": [
+      "wāwra"
+    ],
+    "en": "Snow",
+    "tip": "Say واوره ورېږي (it is snowing!).",
+    "exPs": "",
+    "exSoft": "",
+    "exHard": "",
+    "exEn": "",
+    "audioWord": "audio/words/kn-snow.mp3",
+    "audioExample": null
   }
 ]

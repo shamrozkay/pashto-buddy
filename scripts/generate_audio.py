@@ -139,6 +139,10 @@ async def run_pack(voice: str, out_root: pathlib.Path, concurrency: int, force: 
     dialogues = json.loads(dialogues_path.read_text(encoding="utf-8")) if (include_dialogues and dialogues_path.exists()) else []
     poetry_path = DATA_DIR / "poetry.json"
     poetry = json.loads(poetry_path.read_text(encoding="utf-8")) if poetry_path.exists() else []
+    stories_path = DATA_DIR / "stories.json"
+    stories = json.loads(stories_path.read_text(encoding="utf-8")) if (include_dialogues and stories_path.exists()) else []
+    verbs_path = DATA_DIR / "verbs.json"
+    verbs = json.loads(verbs_path.read_text(encoding="utf-8")) if verbs_path.exists() else []
 
     jobs: list[tuple[str, pathlib.Path, str, str]] = []
     def map_dst(rel_path: str) -> pathlib.Path:
@@ -174,6 +178,15 @@ async def run_pack(voice: str, out_root: pathlib.Path, concurrency: int, force: 
         for line in p.get("lines", []):
             if line.get("ps") and line.get("audio"):
                 jobs.append((line["ps"], map_dst(line["audio"]), "-12%", voice))
+
+    for st in stories:
+        for line in st.get("lines", []):
+            spk_voice = "ps-AF-GulNawazNeural" if line.get("voice") == "male" else "ps-AF-LatifaNeural"
+            jobs.append((line["ps"], map_dst(line["audio"]), "-10%", spk_voice))
+
+    for vb in verbs:
+        if vb.get("sampleText") and vb.get("sampleAudio"):
+            jobs.append((vb["sampleText"], map_dst(vb["sampleAudio"]), "-8%", voice))
 
     sem = asyncio.Semaphore(concurrency)
     tasks = [synth_one(sem, text, dst, vname, rate, has_ffmpeg, force) for text, dst, rate, vname in jobs]

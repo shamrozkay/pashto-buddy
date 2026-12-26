@@ -6,23 +6,26 @@ A warm, responsive Pashto learning **website, tutor bot, and offline-ready PWA**
 
 ```text
 pashto-buddy/
-├── index.html              # Full editorial webpage + 10 interactive views
-├── styles.css              # Warm parchment, lapis-teal & saffron design system (Light + Dark)
+├── index.html              # Full editorial webpage + 11 interactive views
+├── styles.css              # Warm parchment, lapis-teal & saffron design system (Light + Dark + Print)
 ├── app.js                  # Instant Web Audio MP3 buffer engine, SM-2 SRS, Tutor, Dialogues, Poetry & Quiz
+├── extras.js               # Tracing, Shadowing, Search, Stories, Verbs, Dictation, Hands-Free, Badges & Backup
 ├── manifest.json           # PWA manifest for iPhone/Android home-screen installation
 ├── sw.js                   # Offline Service Worker (caches app + both native voice packs)
 ├── assets/                 # Custom mascot icon (192/512/favicon) & hero illustration
 ├── data/                   # Clean, reusable JSON curriculum (drop into ANY app!)
 │   ├── alphabet.json       # All 44 Pashto letters, shapes, sounds, dialect tips & MP3 paths
-│   ├── vocab.json          # 125 words, everyday phrases & proverbs with examples & MP3 paths
+│   ├── vocab.json          # 205 words, everyday phrases & proverbs with examples & MP3 paths
 │   ├── grammar.json        # 7 interactive grammar lessons, tables, quizzes & MP3 paths
+│   ├── verbs.json          # 8 core verbs (Present, Past ergative, Future به, Command) + sample audio
+│   ├── stories.json        # 4 graded short stories & folk tales with glosses & dual-voice audio
 │   ├── dialogues.json      # 10 real-life dual-voice conversations + comprehension checks
-│   ├── poetry.json         # 12 Rahman Baba couplets, Khushal Khan, classic tappas & traditional folk songs
+│   ├── poetry.json         # 16 Rahman Baba, Khushal Khan, Abdul Hamid, tappas & folk songs
 │   ├── stages.json         # 6 progressive learning stages (Age 2 → Fluent)
 │   ├── sentences.json      # 10 SOV & past-ergative sentence-builder challenges
-│   └── audio-manifest.json # Dual-voice metadata & total audio pack size
-├── audio/                  # 449 clips — Female (ps-AF-LatifaNeural) + dual-voice dialogues
-├── audio_male/             # 389 clips — Male (ps-AF-GulNawazNeural), mirroring audio/ paths
+│   └── audio-manifest.json # Dual-voice metadata & total audio pack size (1,070 MP3 clips)
+├── audio/                  # 577 clips — Female (ps-AF-LatifaNeural) + dual-voice dialogues & stories
+├── audio_male/             # 493 clips — Male (ps-AF-GulNawazNeural), mirroring audio/ paths
 └── scripts/
     └── generate_audio.py   # Regenerate both voice packs with --both-voices
 ```
@@ -31,11 +34,11 @@ pashto-buddy/
 
 ## Why Sound Is Now Instant & Crystal Clear
 
-Instead of slow, inconsistent browser `speechSynthesis`, every single letter, word, and example sentence is now a **real, pre-generated native Afghan Pashto MP3** (`ps-AF-LatifaNeural`), processed with `ffmpeg` to strip dead leading silence while preserving a 50–80ms cushion for quiet consonants (`س`, `ش`, `ښ`, `خ`, `ف`, `ح`).
+Instead of slow, inconsistent browser `speechSynthesis`, every single letter, word, verb sample, story line, poem line, dialogue line, and example sentence is a **real, pre-generated native Afghan Pashto MP3** (`ps-AF-LatifaNeural` & `ps-AF-GulNawazNeural`), processed with `ffmpeg` to strip dead leading silence while preserving a 50–80ms cushion for quiet consonants (`س`, `ش`, `ښ`, `خ`, `ف`, `ح`).
 
 `app.js` preloads all 44 alphabet letter MP3s into a **Web Audio `AudioBuffer` memory cache** so tapping any tile on iPhone or Android plays instantaneously (**< 20ms latency**), even offline via `sw.js`.
 
-> **Dialect note:** Studio MP3 audio uses Afghan standard Pashto (`ps-AF-LatifaNeural`). Toggle **Soft · Paṣhtō** vs. **Hard · Pakhtō** in the header anytime to switch written phonetic guides (`ṣh/ž` vs. `kh/g`).
+> **Dialect note:** Studio MP3 audio uses Afghan standard Pashto (`ps-AF-LatifaNeural` / `ps-AF-GulNawazNeural`). Toggle **Soft · Paṣhtō** vs. **Hard · Pakhtō** in the header anytime to switch written phonetic guides (`ṣh/ž` vs. `kh/g`).
 
 ---
 
@@ -133,18 +136,15 @@ Import `data/alphabet.json` and `data/vocab.json` directly, create a small asset
 
 ---
 
-## 5. Add More Words or Switch Pashto Voice
+## 5. Add More Words or Regenerate Both Voices
 
-Edit `data/vocab.json` (follow the existing object shape) and run:
+Edit any JSON inside `data/` (`vocab.json`, `grammar.json`, `verbs.json`, `stories.json`, `dialogues.json`, `poetry.json`) and regenerate missing clips for both voices:
 
 ```bash
 pip install edge-tts
 # Ensure ffmpeg is installed for silence trimming:
 # macOS: brew install ffmpeg | Ubuntu: sudo apt install ffmpeg
 
-# Generate only missing clips (default warm female voice):
-python3 scripts/generate_audio.py --voice ps-AF-LatifaNeural
-
-# Or switch ALL clips to the friendly male voice:
-python3 scripts/generate_audio.py --voice ps-AF-GulNawazNeural --force
+# Generate missing clips for both Latifa (audio/) and GulNawaz (audio_male/):
+python3 scripts/generate_audio.py --both-voices --concurrency 8
 ```

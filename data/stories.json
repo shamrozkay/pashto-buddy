@@ -1,0 +1,310 @@
+[
+  {
+    "id": "story-grandma-tea",
+    "order": 1,
+    "icon": "🍵",
+    "level": "Beginner",
+    "title": "Grandmother's Sweet Tea",
+    "psTitle": "د انا خوږه چای",
+    "summary": "Little Zara visits her grandmother's sunlit courtyard for warm green tea, bread, and honey.",
+    "lines": [
+      {
+        "id": "st1-1",
+        "voice": "female",
+        "ps": "نن سهار هوا ډېره ښه وه.",
+        "soft": "nan sahār hawā ḍēra ṣha wa.",
+        "hard": "nan sahār hawā ḍēra kha wa.",
+        "en": "This morning the weather was very nice.",
+        "gloss": [["نن", "today"], ["سهار", "morning"], ["هوا", "weather"], ["ډېره ښه", "very good"], ["وه", "was (fem.)"]],
+        "audio": "audio/stories/st1-1.mp3"
+      },
+      {
+        "id": "st1-2",
+        "voice": "female",
+        "ps": "کوچنۍ زارا د خپلې انا کور ته لاړه.",
+        "soft": "kuchnəi Zārā da khpəlē anā kōr ta lāṛa.",
+        "hard": "kuchnəi Zārā da khpəlē anā kōr ta lāṛa.",
+        "en": "Little Zara went to her grandmother's house.",
+        "gloss": [["کوچنۍ", "little (fem.)"], ["انا", "grandmother"], ["کور ته", "to the house"], ["لاړه", "went (fem.)"]],
+        "audio": "audio/stories/st1-2.mp3"
+      },
+      {
+        "id": "st1-3",
+        "voice": "male",
+        "ps": "په باغ کې سره ګلونه او شنې ونې وې.",
+        "soft": "pa bāgh kē srə gulūna aw shnē wanē wē.",
+        "hard": "pa bāgh kē srə gulūna aw shnē wanē wē.",
+        "en": "In the garden there were red flowers and green trees.",
+        "gloss": [["په باغ کې", "in the garden"], ["سره ګلونه", "red flowers"], ["شنې ونې", "green trees"], ["وې", "were (fem. pl.)"]],
+        "audio": "audio/stories/st1-3.mp3"
+      },
+      {
+        "id": "st1-4",
+        "voice": "female",
+        "ps": "انا ګرمه ډوډۍ، شات او شنه چای راوړله.",
+        "soft": "anā garma ḍōḍəi, shāt aw shna chāy rāwṛəla.",
+        "hard": "anā garma ḍōḍəi, shāt aw shna chāy rāwṛəla.",
+        "en": "Grandmother brought warm bread, honey, and green tea.",
+        "gloss": [["انا", "grandmother"], ["ګرمه ډوډۍ", "warm bread"], ["شات", "honey"], ["شنه چای", "green tea"], ["راوړله", "brought"]],
+        "audio": "audio/stories/st1-4.mp3"
+      },
+      {
+        "id": "st1-5",
+        "voice": "female",
+        "ps": "زارا وویل: مننه انا! دا چای ډېره خوږه ده.",
+        "soft": "Zārā wuwəyal: manana anā! dā chāy ḍēra khōža da.",
+        "hard": "Zārā wuwəyal: manana anā! dā chāy ḍēra khōga da.",
+        "en": "Zara said: Thank you, Grandma! This tea is very sweet.",
+        "gloss": [["وویل", "said"], ["مننه", "thank you"], ["خوږه", "sweet (fem.)"], ["ده", "is (fem.)"]],
+        "audio": "audio/stories/st1-5.mp3"
+      },
+      {
+        "id": "st1-6",
+        "voice": "male",
+        "ps": "دواړه ډېرې خوښې شوې او په خندا یې چای وڅښله.",
+        "soft": "dwāṛa ḍērē khwaṣhē shwē aw pa khandā yē chāy wutsṣhəla.",
+        "hard": "dwāṛa ḍērē khwakhē shwē aw pa khandā yē chāy wutskhəla.",
+        "en": "Both were very happy and drank their tea with laughter.",
+        "gloss": [["دواړه", "both"], ["خوښې شوې", "became happy"], ["په خندا", "with laughter"], ["وڅښله", "drank"]],
+        "audio": "audio/stories/st1-6.mp3"
+      }
+    ],
+    "quiz": {
+      "prompt": "What sweet food did Grandmother bring with warm bread?",
+      "options": ["شات (honey)", "مالګه (salt)", "باران (rain)"],
+      "answerIndex": 0,
+      "explain": "شات (shāt) = honey!"
+    }
+  },
+  {
+    "id": "story-clever-rabbit",
+    "order": 2,
+    "icon": "🐰",
+    "level": "Beginner",
+    "title": "The Clever Rabbit & the Lion",
+    "psTitle": "هوښیار سوی او زمری",
+    "summary": "A classic fable retold in simple Pashto: wit beats brute strength by the well.",
+    "lines": [
+      {
+        "id": "st2-1",
+        "voice": "male",
+        "ps": "په لوی ځنګل کې یو زورور زمری اوسېده.",
+        "soft": "pa lōy dzangal kē yaw zōrawar zmaray ōsēdə.",
+        "hard": "pa lōy dzangal kē yaw zōrawar zmaray ōsēdə.",
+        "en": "In a big forest lived a strong lion.",
+        "gloss": [["لوی ځنګل", "big forest"], ["زورور", "strong"], ["زمری", "lion"], ["اوسېده", "lived"]],
+        "audio": "audio/stories/st2-1.mp3"
+      },
+      {
+        "id": "st2-2",
+        "voice": "female",
+        "ps": "یوه ورځ یو کوچنی خو هوښیار سوی ورته راغی.",
+        "soft": "yawa wradz yaw kuchnay khō hōṣhyār sōyay warta rāghay.",
+        "hard": "yawa wradz yaw kuchnay khō hōkhyār sōyay warta rāghay.",
+        "en": "One day a small but clever rabbit came to him.",
+        "gloss": [["یوه ورځ", "one day"], ["کوچنی", "small"], ["هوښیار", "clever / wise"], ["سوی", "rabbit"], ["راغی", "came"]],
+        "audio": "audio/stories/st2-2.mp3"
+      },
+      {
+        "id": "st2-3",
+        "voice": "female",
+        "ps": "سوی وویل: په دې کوهي کې بل زمری ناست دی!",
+        "soft": "sōyay wuwəyal: pa dē kūhī kē bal zmaray nāst day!",
+        "hard": "sōyay wuwəyal: pa dē kūhī kē bal zmaray nāst day!",
+        "en": "The rabbit said: Another lion is sitting in this well!",
+        "gloss": [["په دې کوهي کې", "in this well"], ["بل", "another"], ["ناست دی", "is sitting"]],
+        "audio": "audio/stories/st2-3.mp3"
+      },
+      {
+        "id": "st2-4",
+        "voice": "male",
+        "ps": "زمری په قهر کوهي ته نږدې شو او اوبو ته یې وکتل.",
+        "soft": "zmaray pa qahr kūhī ta nəždē shō aw ōbō ta yē wukatal.",
+        "hard": "zmaray pa qahr kūhī ta nəgdē shō aw ōbō ta yē wukatal.",
+        "en": "The lion angrily stepped near the well and looked into the water.",
+        "gloss": [["په قهر", "angrily"], ["نږدې شو", "came close"], ["اوبو ته", "at the water"], ["وکتل", "looked"]],
+        "audio": "audio/stories/st2-4.mp3"
+      },
+      {
+        "id": "st2-5",
+        "voice": "male",
+        "ps": "هغه خپل عکس په اوبو کې ولید او پکې ولوېد!",
+        "soft": "haghə khpəl aks pa ōbō kē wulīd aw pakē wulwēd!",
+        "hard": "haghə khpəl aks pa ōbō kē wulīd aw pakē wulwēd!",
+        "en": "He saw his own reflection in the water and fell right in!",
+        "gloss": [["خپل عکس", "his own reflection"], ["ولید", "saw"], ["پکې", "into it"], ["ولوېد", "fell"]],
+        "audio": "audio/stories/st2-5.mp3"
+      },
+      {
+        "id": "st2-6",
+        "voice": "female",
+        "ps": "هوښیار سوی وویل: د طاقت نه مهارت ښه دی!",
+        "soft": "hōṣhyār sōyay wuwəyal: da ṭāqat na mahārat ṣha day!",
+        "hard": "hōkhyār sōyay wuwəyal: da ṭāqat na mahārat kha day!",
+        "en": "The clever rabbit said: Skill is better than brute strength!",
+        "gloss": [["د طاقت نه", "than strength"], ["مهارت", "skill / cleverness"], ["ښه دی", "is better"]],
+        "audio": "audio/stories/st2-6.mp3"
+      }
+    ],
+    "quiz": {
+      "prompt": "Which classic Pashto proverb ends this story?",
+      "options": ["د طاقت نه مهارت ښه دی", "باران ورېږي", "یوه پیاله چای غواړم"],
+      "answerIndex": 0,
+      "explain": "Skill and wisdom beat brute force!"
+    }
+  },
+  {
+    "id": "story-nasruddin-donkey",
+    "order": 3,
+    "icon": "😄",
+    "level": "Intermediate",
+    "title": "Nasruddin's Counting Trick",
+    "psTitle": "د ملا نصرالدین کیسه",
+    "summary": "A beloved regional folk joke in clear Pashto — count the donkeys carefully!",
+    "lines": [
+      {
+        "id": "st3-1",
+        "voice": "male",
+        "ps": "ملا نصرالدین له بازاره لس خره کور ته روان کړل.",
+        "soft": "Mullā Naṣrudīn lə bāzāra las khrə kōr ta rawān kṛəl.",
+        "hard": "Mullā Naṣrudīn lə bāzāra las khrə kōr ta rawān kṛəl.",
+        "en": "Mullah Nasruddin started driving ten donkeys home from the market.",
+        "gloss": [["له بازاره", "from the market"], ["لس", "ten"], ["خره", "donkeys"], ["کور ته", "toward home"]],
+        "audio": "audio/stories/st3-1.mp3"
+      },
+      {
+        "id": "st3-2",
+        "voice": "male",
+        "ps": "په لاره کې هغه ستړی شو او پر یوه خر سپور شو.",
+        "soft": "pa lāra kē haghə stəṛay shō aw par yawa khər spōr shō.",
+        "hard": "pa lāra kē haghə stəṛay shō aw par yawa khər spōr shō.",
+        "en": "On the road he got tired and climbed onto one donkey.",
+        "gloss": [["په لاره کې", "on the road"], ["ستړی شو", "got tired"], ["سپور شو", "mounted / rode"]],
+        "audio": "audio/stories/st3-2.mp3"
+      },
+      {
+        "id": "st3-3",
+        "voice": "female",
+        "ps": "کله یې چې خپل خره وشمېرل، یوازې نهه وو!",
+        "soft": "kala yē chē khpəl khrə wushmērəl, yawāzē naha wū!",
+        "hard": "kala yē chē khpəl khrə wushmērəl, yawāzē naha wū!",
+        "en": "When he counted his donkeys, there were only nine!",
+        "gloss": [["کله یې چې", "when he"], ["وشمېرل", "counted"], ["یوازې", "only"], ["نهه", "nine"]],
+        "audio": "audio/stories/st3-3.mp3"
+      },
+      {
+        "id": "st3-4",
+        "voice": "male",
+        "ps": "ملا ژر کوز شو او بیا یې وشمېرل — ټول لس وو!",
+        "soft": "Mullā žər kūz shō aw byā yē wushmērəl — ṭōl las wū!",
+        "hard": "Mullā žər kūz shō aw byā yē wushmērəl — ṭōl las wū!",
+        "en": "Mullah quickly climbed down and counted again — all ten were there!",
+        "gloss": [["ژر", "quickly"], ["کوز شو", "got down"], ["بیا", "again"], ["ټول لس", "all ten"]],
+        "audio": "audio/stories/st3-4.mp3"
+      },
+      {
+        "id": "st3-5",
+        "voice": "female",
+        "ps": "هغه وویل: شکر دی، پښې مې ستړې دي خو خر نه دی ورک شوی!",
+        "soft": "haghə wuwəyal: shukr day, pṣhē mē stəṛē dī khō khər na day wrak shaway!",
+        "hard": "haghə wuwəyal: shukr day, pkhē mē stəṛē dī khō khər na day wrak shaway!",
+        "en": "He laughed: Thank God, my feet are tired, but no donkey is lost!",
+        "gloss": [["شکر دی", "thank God"], ["پښې مې", "my feet"], ["ورک شوی", "lost"]],
+        "audio": "audio/stories/st3-5.mp3"
+      },
+      {
+        "id": "st3-6",
+        "voice": "male",
+        "ps": "هغه هېره کړه چې دی پخپله په لسم خر سپور و!",
+        "soft": "haghə hēra kṛa chē day pakhpəla pa lasəm khər spōr wō!",
+        "hard": "haghə hēra kṛa chē day pakhpəla pa lasəm khər spōr wō!",
+        "en": "He forgot he himself was sitting on the tenth donkey!",
+        "gloss": [["هېره کړه", "forgot"], ["پخپله", "himself"], ["لسم", "tenth"]],
+        "audio": "audio/stories/st3-6.mp3"
+      }
+    ],
+    "quiz": {
+      "prompt": "Why did Nasruddin count only 9 donkeys at first?",
+      "options": ["He forgot to count the donkey he was riding", "One donkey flew away", "It was raining too hard"],
+      "answerIndex": 0,
+      "explain": "Classic Nasruddin humor — he forgot the one under him!"
+    }
+  },
+  {
+    "id": "story-spring-mountains",
+    "order": 4,
+    "icon": "⛰️",
+    "level": "Intermediate",
+    "title": "Spring in the Mountains",
+    "psTitle": "په غرونو کې پسرلی",
+    "summary": "A gentle seasonal story practicing nature words, rain, rivers, and future tense.",
+    "lines": [
+      {
+        "id": "st4-1",
+        "voice": "female",
+        "ps": "کله چې ژمی پای ته ورسېږي، پسرلی راځي.",
+        "soft": "kala chē žəmay pāy ta warsēžī, psarlay rādzī.",
+        "hard": "kala chē žəmay pāy ta warsēgī, psarlay rādzī.",
+        "en": "When winter comes to an end, spring arrives.",
+        "gloss": [["ژمی", "winter"], ["پای ته", "to the end"], ["پسرلی", "spring"], ["راځي", "arrives / comes"]],
+        "audio": "audio/stories/st4-1.mp3"
+      },
+      {
+        "id": "st4-2",
+        "voice": "male",
+        "ps": "د غرونو واوره ویلې کېږي او سیندونه ډک کېږي.",
+        "soft": "da ghrūnō wāwra wilē kēžī aw sīndūna ḍak kēžī.",
+        "hard": "da ghrūnō wāwra wilē kēgī aw sīndūna ḍak kēgī.",
+        "en": "The mountain snow melts and the rivers become full.",
+        "gloss": [["د غرونو", "of the mountains"], ["واوره", "snow"], ["سیندونه", "rivers"], ["ډک", "full"]],
+        "audio": "audio/stories/st4-2.mp3"
+      },
+      {
+        "id": "st4-3",
+        "voice": "female",
+        "ps": "سپینې ورېځې راځي او نرم باران ورېږي.",
+        "soft": "spīnē wrēdzē rādzī aw narm bārān wrēžī.",
+        "hard": "spīnē wrēdzē rādzī aw narm bārān wrēgī.",
+        "en": "White clouds arrive and a gentle rain falls.",
+        "gloss": [["سپینې", "white"], ["ورېځې", "clouds"], ["نرم باران", "gentle rain"], ["ورېږي", "falls / rains"]],
+        "audio": "audio/stories/st4-3.mp3"
+      },
+      {
+        "id": "st4-4",
+        "voice": "male",
+        "ps": "ماشومان له توپ سره په شنو باغونو کې لوبې کوي.",
+        "soft": "māshūmān lə tōp sara pa shnō bāghūnō kē lōbē kawī.",
+        "hard": "māshūmān lə tōp sara pa shnō bāghūnō kē lōbē kawī.",
+        "en": "Children play with a ball in the green gardens.",
+        "gloss": [["ماشومان", "children"], ["توپ", "ball"], ["شنو باغونو", "green gardens"], ["لوبې کوي", "play"]],
+        "audio": "audio/stories/st4-4.mp3"
+      },
+      {
+        "id": "st4-5",
+        "voice": "female",
+        "ps": "سبا به موږ هم د انارو باغ ته لاړ شو.",
+        "soft": "sabā ba mūž ham da anārō bāgh ta lāṛ shū.",
+        "hard": "sabā ba mūg ham da anārō bāgh ta lāṛ shū.",
+        "en": "Tomorrow we will also go to the pomegranate garden.",
+        "gloss": [["سبا به", "tomorrow (will)"], ["موږ", "we"], ["انارو باغ", "pomegranate orchard"], ["لاړ شو", "we will go"]],
+        "audio": "audio/stories/st4-5.mp3"
+      },
+      {
+        "id": "st4-6",
+        "voice": "male",
+        "ps": "څومره ښکلې دنیا ده، که موږ مینه او سوله ولرو!",
+        "soft": "tsōmra ṣhkulē dunyā da, ka mūž mīna aw sōla wularū!",
+        "hard": "tsōmra khkulē dunyā da, ka mūg mīna aw sōla wularū!",
+        "en": "How beautiful the world is, when we keep love and peace!",
+        "gloss": [["څومره", "how"], ["ښکلې", "beautiful"], ["مینه", "love"], ["سوله", "peace"]],
+        "audio": "audio/stories/st4-6.mp3"
+      }
+    ],
+    "quiz": {
+      "prompt": "What happens to the mountain snow (واوره) in spring?",
+      "options": ["It melts and fills the rivers", "It turns into bread", "It blows into the tea"],
+      "answerIndex": 0,
+      "explain": "سیندونه ډک کېږي — \"the rivers become full!\""
+    }
+  }
+]

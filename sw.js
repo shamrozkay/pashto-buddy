@@ -1,9 +1,10 @@
-const CACHE_NAME = 'pashto-buddy-v4';
+const CACHE_NAME = 'pashto-buddy-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './extras.js',
   './manifest.json',
   './assets/favicon.png',
   './assets/icon-192.png',
@@ -15,7 +16,9 @@ const CORE_ASSETS = [
   './data/sentences.json',
   './data/grammar.json',
   './data/dialogues.json',
-  './data/poetry.json'
+  './data/poetry.json',
+  './data/stories.json',
+  './data/verbs.json'
 ];
 
 self.addEventListener('install', (event) => {

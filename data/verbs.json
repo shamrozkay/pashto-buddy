@@ -1,0 +1,322 @@
+[
+  {
+    "id": "vb-eat",
+    "infinitive": "خوړل",
+    "soft": "khwaṛəl",
+    "hard": "khwaṛəl",
+    "en": "to eat",
+    "icon": "🍽️",
+    "ergative": true,
+    "tip": "Transitive verb! Past tense flips subject to ergative (زه → ما) and agrees with the food object.",
+    "command": { "ps": "وخوره / وخورئ", "soft": "wukhōra / wukhōrəi", "hard": "wukhōra / wukhōrəi", "en": "Eat! (sg. / polite)" },
+    "sampleAudio": "audio/verbs/vb-eat.mp3",
+    "sampleText": "زه ډوډۍ خورم",
+    "sampleEn": "I eat bread",
+    "forms": {
+      "present": [
+        { "pro": "زه (I)", "ps": "خورم", "soft": "khōram", "hard": "khōram", "en": "I eat" },
+        { "pro": "ته (you sg.)", "ps": "خورې", "soft": "khōrē", "hard": "khōrē", "en": "you eat" },
+        { "pro": "هغه (he/she)", "ps": "خوري", "soft": "khōrī", "hard": "khōrī", "en": "he/she eats" },
+        { "pro": "موږ (we)", "ps": "خورو", "soft": "khōrū", "hard": "khōrū", "en": "we eat" },
+        { "pro": "تاسو (you pl.)", "ps": "خورئ", "soft": "khōrəi", "hard": "khōrəi", "en": "you eat" },
+        { "pro": "دوی (they)", "ps": "خوري", "soft": "khōrī", "hard": "khōrī", "en": "they eat" }
+      ],
+      "past": [
+        { "pro": "ما (by me)", "ps": "مڼه وخوړه", "soft": "maṇa wukhwaṛa", "hard": "maṇa wukhwaṛa", "en": "I ate an apple (fem.)" },
+        { "pro": "تا (by you)", "ps": "ډوډۍ وخوړه", "soft": "ḍōḍəi wukhwaṛa", "hard": "ḍōḍəi wukhwaṛa", "en": "you ate bread (fem.)" },
+        { "pro": "هغه (by him/her)", "ps": "وریژې وخوړې", "soft": "wrīžē wukhwaṛē", "hard": "wrīžē wukhwaṛē", "en": "he/she ate rice (pl.)" },
+        { "pro": "موږ (by us)", "ps": "انار وخوړ", "soft": "anār wukhwaṛ", "hard": "anār wukhwaṛ", "en": "we ate a pomegranate (masc.)" },
+        { "pro": "تاسو (by you pl.)", "ps": "مڼه وخوړه", "soft": "maṇa wukhwaṛa", "hard": "maṇa wukhwaṛa", "en": "you ate an apple" },
+        { "pro": "دوی (by them)", "ps": "ډوډۍ وخوړه", "soft": "ḍōḍəi wukhwaṛa", "hard": "ḍōḍəi wukhwaṛa", "en": "they ate bread" }
+      ],
+      "future": [
+        { "pro": "زه به (I will)", "ps": "وخورم", "soft": "wukhōram", "hard": "wukhōram", "en": "I will eat" },
+        { "pro": "ته به (you will)", "ps": "وخورې", "soft": "wukhōrē", "hard": "wukhōrē", "en": "you will eat" },
+        { "pro": "هغه به (he/she will)", "ps": "وخوري", "soft": "wukhōrī", "hard": "wukhōrī", "en": "he/she will eat" },
+        { "pro": "موږ به (we will)", "ps": "وخورو", "soft": "wukhōrū", "hard": "wukhōrū", "en": "we will eat" },
+        { "pro": "تاسو به (you pl.)", "ps": "وخورئ", "soft": "wukhōrəi", "hard": "wukhōrəi", "en": "you will eat" },
+        { "pro": "دوی به (they will)", "ps": "وخوري", "soft": "wukhōrī", "hard": "wukhōrī", "en": "they will eat" }
+      ]
+    }
+  },
+  {
+    "id": "vb-drink",
+    "infinitive": "څښل",
+    "soft": "tsṣhəl",
+    "hard": "tskhəl",
+    "en": "to drink",
+    "icon": "💧",
+    "ergative": true,
+    "tip": "Great Soft/Hard showcase: څښم = Soft tsṣham · Hard tskham!",
+    "command": { "ps": "وڅښه / وڅښئ", "soft": "wutsṣha / wutsṣhəi", "hard": "wutskha / wutskhəi", "en": "Drink! (sg. / polite)" },
+    "sampleAudio": "audio/verbs/vb-drink.mp3",
+    "sampleText": "زه شنه چای څښم",
+    "sampleEn": "I drink green tea",
+    "forms": {
+      "present": [
+        { "pro": "زه (I)", "ps": "څښم", "soft": "tsṣham", "hard": "tskham", "en": "I drink" },
+        { "pro": "ته (you sg.)", "ps": "څښې", "soft": "tsṣhē", "hard": "tskhē", "en": "you drink" },
+        { "pro": "هغه (he/she)", "ps": "څښي", "soft": "tsṣhī", "hard": "tskhī", "en": "he/she drinks" },
+        { "pro": "موږ (we)", "ps": "څښو", "soft": "tsṣhū", "hard": "tskhū", "en": "we drink" },
+        { "pro": "تاسو (you pl.)", "ps": "څښئ", "soft": "tsṣhəi", "hard": "tskhəi", "en": "you drink" },
+        { "pro": "دوی (they)", "ps": "څښي", "soft": "tsṣhī", "hard": "tskhī", "en": "they drink" }
+      ],
+      "past": [
+        { "pro": "ما (by me)", "ps": "چای وڅښله", "soft": "chāy wutsṣhəla", "hard": "chāy wutskhəla", "en": "I drank tea (fem.)" },
+        { "pro": "تا (by you)", "ps": "اوبه وڅښلې", "soft": "ōbə wutsṣhəlē", "hard": "ōbə wutskhəlē", "en": "you drank water (pl.)" },
+        { "pro": "هغه (by him/her)", "ps": "شیدې وڅښلې", "soft": "shēdē wutsṣhəlē", "hard": "shēdē wutskhəlē", "en": "he/she drank milk (pl.)" },
+        { "pro": "موږ (by us)", "ps": "چای وڅښله", "soft": "chāy wutsṣhəla", "hard": "chāy wutskhəla", "en": "we drank tea" },
+        { "pro": "تاسو (by you pl.)", "ps": "اوبه وڅښلې", "soft": "ōbə wutsṣhəlē", "hard": "ōbə wutskhəlē", "en": "you drank water" },
+        { "pro": "دوی (by them)", "ps": "چای وڅښله", "soft": "chāy wutsṣhəla", "hard": "chāy wutskhəla", "en": "they drank tea" }
+      ],
+      "future": [
+        { "pro": "زه به (I will)", "ps": "وڅښم", "soft": "wutsṣham", "hard": "wutskham", "en": "I will drink" },
+        { "pro": "ته به (you will)", "ps": "وڅښې", "soft": "wutsṣhē", "hard": "wutskhē", "en": "you will drink" },
+        { "pro": "هغه به (he/she will)", "ps": "وڅښي", "soft": "wutsṣhī", "hard": "wutskhī", "en": "he/she will drink" },
+        { "pro": "موږ به (we will)", "ps": "وڅښو", "soft": "wutsṣhū", "hard": "wutskhū", "en": "we will drink" },
+        { "pro": "تاسو به (you pl.)", "ps": "وڅښئ", "soft": "wutsṣhəi", "hard": "wutskhəi", "en": "you will drink" },
+        { "pro": "دوی به (they will)", "ps": "وڅښي", "soft": "wutsṣhī", "hard": "wutskhī", "en": "they will drink" }
+      ]
+    }
+  },
+  {
+    "id": "vb-go",
+    "infinitive": "تلل",
+    "soft": "tləl",
+    "hard": "tləl",
+    "en": "to go",
+    "icon": "🚶",
+    "ergative": false,
+    "tip": "Intransitive! Past tense uses normal زه/ته/هغه (no ergative switch!) with لاړ (went).",
+    "command": { "ps": "لاړ شه / لاړ شئ", "soft": "lāṛ sha / lāṛ shəi", "hard": "lāṛ sha / lāṛ shəi", "en": "Go! (sg. / polite)" },
+    "sampleAudio": "audio/verbs/vb-go.mp3",
+    "sampleText": "زه سبا بازار ته ځم",
+    "sampleEn": "Tomorrow I am going to the market",
+    "forms": {
+      "present": [
+        { "pro": "زه (I)", "ps": "ځم", "soft": "dzəm", "hard": "dzəm", "en": "I go" },
+        { "pro": "ته (you sg.)", "ps": "ځې", "soft": "dzē", "hard": "dzē", "en": "you go" },
+        { "pro": "هغه (he/she)", "ps": "ځي", "soft": "dzī", "hard": "dzī", "en": "he/she goes" },
+        { "pro": "موږ (we)", "ps": "ځو", "soft": "dzū", "hard": "dzū", "en": "we go" },
+        { "pro": "تاسو (you pl.)", "ps": "ځئ", "soft": "dzəi", "hard": "dzəi", "en": "you go" },
+        { "pro": "دوی (they)", "ps": "ځي", "soft": "dzī", "hard": "dzī", "en": "they go" }
+      ],
+      "past": [
+        { "pro": "زه (I m./f.)", "ps": "لاړم / لاړه شوم", "soft": "lāṛəm / lāṛa shwəm", "hard": "lāṛəm / lāṛa shwəm", "en": "I went (m. / f.)" },
+        { "pro": "ته (you sg.)", "ps": "لاړې", "soft": "lāṛē", "hard": "lāṛē", "en": "you went" },
+        { "pro": "هغه (he/she)", "ps": "لاړ / لاړه", "soft": "lāṛ / lāṛa", "hard": "lāṛ / lāṛa", "en": "he / she went" },
+        { "pro": "موږ (we)", "ps": "لاړو", "soft": "lāṛū", "hard": "lāṛū", "en": "we went" },
+        { "pro": "تاسو (you pl.)", "ps": "لاړئ", "soft": "lāṛəi", "hard": "lāṛəi", "en": "you went" },
+        { "pro": "دوی (they)", "ps": "لاړل", "soft": "lāṛəl", "hard": "lāṛəl", "en": "they went" }
+      ],
+      "future": [
+        { "pro": "زه به (I will)", "ps": "لاړ شم", "soft": "lāṛ sham", "hard": "lāṛ sham", "en": "I will go" },
+        { "pro": "ته به (you will)", "ps": "لاړ شې", "soft": "lāṛ shē", "hard": "lāṛ shē", "en": "you will go" },
+        { "pro": "هغه به (he/she will)", "ps": "لاړ شي", "soft": "lāṛ shī", "hard": "lāṛ shī", "en": "he/she will go" },
+        { "pro": "موږ به (we will)", "ps": "لاړ شو", "soft": "lāṛ shū", "hard": "lāṛ shū", "en": "we will go" },
+        { "pro": "تاسو به (you pl.)", "ps": "لاړ شئ", "soft": "lāṛ shəi", "hard": "lāṛ shəi", "en": "you will go" },
+        { "pro": "دوی به (they will)", "ps": "لاړ شي", "soft": "lāṛ shī", "hard": "lāṛ shī", "en": "they will go" }
+      ]
+    }
+  },
+  {
+    "id": "vb-come",
+    "infinitive": "راتلل",
+    "soft": "rātləl",
+    "hard": "rātləl",
+    "en": "to come",
+    "icon": "🤗",
+    "ergative": false,
+    "tip": "Prefix را (rā) means 'toward me'! Swap it for در (dar, toward you) or ور (war, toward them).",
+    "command": { "ps": "راشه / راشئ", "soft": "rāsha / rāshəi", "hard": "rāsha / rāshəi", "en": "Come! (sg. / polite)" },
+    "sampleAudio": "audio/verbs/vb-come.mp3",
+    "sampleText": "زه به سبا ستا کور ته راشم",
+    "sampleEn": "I will come to your house tomorrow",
+    "forms": {
+      "present": [
+        { "pro": "زه (I)", "ps": "راځم", "soft": "rādzəm", "hard": "rādzəm", "en": "I come" },
+        { "pro": "ته (you sg.)", "ps": "راځې", "soft": "rādzē", "hard": "rādzē", "en": "you come" },
+        { "pro": "هغه (he/she)", "ps": "راځي", "soft": "rādzī", "hard": "rādzī", "en": "he/she comes" },
+        { "pro": "موږ (we)", "ps": "راځو", "soft": "rādzū", "hard": "rādzū", "en": "we come" },
+        { "pro": "تاسو (you pl.)", "ps": "راځئ", "soft": "rādzəi", "hard": "rādzəi", "en": "you come" },
+        { "pro": "دوی (they)", "ps": "راځي", "soft": "rādzī", "hard": "rādzī", "en": "they come" }
+      ],
+      "past": [
+        { "pro": "زه (I)", "ps": "راغلم", "soft": "rāghləm", "hard": "rāghləm", "en": "I came" },
+        { "pro": "ته (you sg.)", "ps": "راغلې", "soft": "rāghlē", "hard": "rāghlē", "en": "you came" },
+        { "pro": "هغه (he/she)", "ps": "راغی / راغله", "soft": "rāghay / rāghla", "hard": "rāghay / rāghla", "en": "he / she came" },
+        { "pro": "موږ (we)", "ps": "راغلو", "soft": "rāghlū", "hard": "rāghlū", "en": "we came" },
+        { "pro": "تاسو (you pl.)", "ps": "راغلئ", "soft": "rāghləi", "hard": "rāghləi", "en": "you came" },
+        { "pro": "دوی (they)", "ps": "راغلل", "soft": "rāghləl", "hard": "rāghləl", "en": "they came" }
+      ],
+      "future": [
+        { "pro": "زه به (I will)", "ps": "راشم", "soft": "rāsham", "hard": "rāsham", "en": "I will come" },
+        { "pro": "ته به (you will)", "ps": "راشې", "soft": "rāshē", "hard": "rāshē", "en": "you will come" },
+        { "pro": "هغه به (he/she will)", "ps": "راشي", "soft": "rāshī", "hard": "rāshī", "en": "he/she will come" },
+        { "pro": "موږ به (we will)", "ps": "راشو", "soft": "rāshū", "hard": "rāshū", "en": "we will come" },
+        { "pro": "تاسو به (you pl.)", "ps": "راشئ", "soft": "rāshəi", "hard": "rāshəi", "en": "you will come" },
+        { "pro": "دوی به (they will)", "ps": "راشي", "soft": "rāshī", "hard": "rāshī", "en": "they will come" }
+      ]
+    }
+  },
+  {
+    "id": "vb-see",
+    "infinitive": "لیدل",
+    "soft": "līdəl",
+    "hard": "līdəl",
+    "en": "to see",
+    "icon": "👀",
+    "ergative": true,
+    "tip": "Notice the root changes: وین- (wīn-) in present, لید- (līd-) in past!",
+    "command": { "ps": "وګوره / وګورئ", "soft": "wugōra / wugōrəi", "hard": "wugōra / wugōrəi", "en": "Look! (sg. / polite)" },
+    "sampleAudio": "audio/verbs/vb-see.mp3",
+    "sampleText": "ما سپوږمۍ ولیده",
+    "sampleEn": "I saw the moon",
+    "forms": {
+      "present": [
+        { "pro": "زه (I)", "ps": "وینم", "soft": "wīnam", "hard": "wīnam", "en": "I see" },
+        { "pro": "ته (you sg.)", "ps": "وینې", "soft": "wīnē", "hard": "wīnē", "en": "you see" },
+        { "pro": "هغه (he/she)", "ps": "ویني", "soft": "wīnī", "hard": "wīnī", "en": "he/she sees" },
+        { "pro": "موږ (we)", "ps": "وینو", "soft": "wīnū", "hard": "wīnū", "en": "we see" },
+        { "pro": "تاسو (you pl.)", "ps": "وینئ", "soft": "wīnəi", "hard": "wīnəi", "en": "you see" },
+        { "pro": "دوی (they)", "ps": "ویني", "soft": "wīnī", "hard": "wīnī", "en": "they see" }
+      ],
+      "past": [
+        { "pro": "ما (by me)", "ps": "کتاب ولید", "soft": "kitāb wulīd", "hard": "kitāb wulīd", "en": "I saw a book (masc.)" },
+        { "pro": "تا (by you)", "ps": "سپوږمۍ ولیده", "soft": "spōžməi wulīda", "hard": "spōgməi wulīda", "en": "you saw the moon (fem.)" },
+        { "pro": "هغه (by him/her)", "ps": "ګلونه ولیدل", "soft": "gulūna wulīdəl", "hard": "gulūna wulīdəl", "en": "he/she saw flowers (pl.)" },
+        { "pro": "موږ (by us)", "ps": "ملګری ولید", "soft": "malgaray wulīd", "hard": "malgaray wulīd", "en": "we saw a friend" },
+        { "pro": "تاسو (by you pl.)", "ps": "غرونه ولیدل", "soft": "ghrūna wulīdəl", "hard": "ghrūna wulīdəl", "en": "you saw the mountains" },
+        { "pro": "دوی (by them)", "ps": "سپوږمۍ ولیده", "soft": "spōžməi wulīda", "hard": "spōgməi wulīda", "en": "they saw the moon" }
+      ],
+      "future": [
+        { "pro": "زه به (I will)", "ps": "ووینم", "soft": "wuwīnam", "hard": "wuwīnam", "en": "I will see" },
+        { "pro": "ته به (you will)", "ps": "ووینې", "soft": "wuwīnē", "hard": "wuwīnē", "en": "you will see" },
+        { "pro": "هغه به (he/she will)", "ps": "وویني", "soft": "wuwīnī", "hard": "wuwīnī", "en": "he/she will see" },
+        { "pro": "موږ به (we will)", "ps": "ووینو", "soft": "wuwīnū", "hard": "wuwīnū", "en": "we will see" },
+        { "pro": "تاسو به (you pl.)", "ps": "ووینئ", "soft": "wuwīnəi", "hard": "wuwīnəi", "en": "you will see" },
+        { "pro": "دوی به (they will)", "ps": "وویني", "soft": "wuwīnī", "hard": "wuwīnī", "en": "they will see" }
+      ]
+    }
+  },
+  {
+    "id": "vb-read",
+    "infinitive": "لوستل",
+    "soft": "lwastəl",
+    "hard": "lwastəl",
+    "en": "to read / study",
+    "icon": "📖",
+    "ergative": true,
+    "tip": "Present uses لول- (lwal-); past uses ولوست (wulwast — read!).",
+    "command": { "ps": "ولوله / ولولئ", "soft": "wulwala / wulwaləi", "hard": "wulwala / wulwaləi", "en": "Read! (sg. / polite)" },
+    "sampleAudio": "audio/verbs/vb-read.mp3",
+    "sampleText": "زه پښتو کتاب لولم",
+    "sampleEn": "I read a Pashto book",
+    "forms": {
+      "present": [
+        { "pro": "زه (I)", "ps": "لولم", "soft": "lwalam", "hard": "lwalam", "en": "I read" },
+        { "pro": "ته (you sg.)", "ps": "لولې", "soft": "lwalē", "hard": "lwalē", "en": "you read" },
+        { "pro": "هغه (he/she)", "ps": "لولي", "soft": "lwalī", "hard": "lwalī", "en": "he/she reads" },
+        { "pro": "موږ (we)", "ps": "لولو", "soft": "lwalū", "hard": "lwalū", "en": "we read" },
+        { "pro": "تاسو (you pl.)", "ps": "لولئ", "soft": "lwaləi", "hard": "lwaləi", "en": "you read" },
+        { "pro": "دوی (they)", "ps": "لولي", "soft": "lwalī", "hard": "lwalī", "en": "they read" }
+      ],
+      "past": [
+        { "pro": "ما (by me)", "ps": "کتاب ولوست", "soft": "kitāb wulwast", "hard": "kitāb wulwast", "en": "I read a book (masc.)" },
+        { "pro": "تا (by you)", "ps": "کیسه ولوسته", "soft": "kīsa wulwasta", "hard": "kīsa wulwasta", "en": "you read a story (fem.)" },
+        { "pro": "هغه (by him/her)", "ps": "شعرونه ولوستل", "soft": "shi'rūna wulwastəl", "hard": "shi'rūna wulwastəl", "en": "he/she read poems (pl.)" },
+        { "pro": "موږ (by us)", "ps": "کتاب ولوست", "soft": "kitāb wulwast", "hard": "kitāb wulwast", "en": "we read a book" },
+        { "pro": "تاسو (by you pl.)", "ps": "کیسه ولوسته", "soft": "kīsa wulwasta", "hard": "kīsa wulwasta", "en": "you read a story" },
+        { "pro": "دوی (by them)", "ps": "کتابونه ولوستل", "soft": "kitābūna wulwastəl", "hard": "kitābūna wulwastəl", "en": "they read books" }
+      ],
+      "future": [
+        { "pro": "زه به (I will)", "ps": "ولولم", "soft": "wulwalam", "hard": "wulwalam", "en": "I will read" },
+        { "pro": "ته به (you will)", "ps": "ولولې", "soft": "wulwalē", "hard": "wulwalē", "en": "you will read" },
+        { "pro": "هغه به (he/she will)", "ps": "ولولي", "soft": "wulwalī", "hard": "wulwalī", "en": "he/she will read" },
+        { "pro": "موږ به (we will)", "ps": "ولولو", "soft": "wulwalū", "hard": "wulwalū", "en": "we will read" },
+        { "pro": "تاسو به (you pl.)", "ps": "ولولئ", "soft": "wulwaləi", "hard": "wulwaləi", "en": "you will read" },
+        { "pro": "دوی به (they will)", "ps": "ولولي", "soft": "wulwalī", "hard": "wulwalī", "en": "they will read" }
+      ]
+    }
+  },
+  {
+    "id": "vb-do",
+    "infinitive": "کول",
+    "soft": "kawəl",
+    "hard": "kawəl",
+    "en": "to do / make",
+    "icon": "🛠️",
+    "ergative": true,
+    "tip": "The #1 helper verb in Pashto! Combine with nouns like تمرین کول (to practice) or مرسته کول (to help).",
+    "command": { "ps": "وکړه / وکړئ", "soft": "wukṛa / wukṛəi", "hard": "wukṛa / wukṛəi", "en": "Do! (sg. / polite)" },
+    "sampleAudio": "audio/verbs/vb-do.mp3",
+    "sampleText": "زه هره ورځ تمرین کوم",
+    "sampleEn": "I practice every day",
+    "forms": {
+      "present": [
+        { "pro": "زه (I)", "ps": "کوم", "soft": "kawəm", "hard": "kawəm", "en": "I do" },
+        { "pro": "ته (you sg.)", "ps": "کوې", "soft": "kawē", "hard": "kawē", "en": "you do" },
+        { "pro": "هغه (he/she)", "ps": "کوي", "soft": "kawī", "hard": "kawī", "en": "he/she does" },
+        { "pro": "موږ (we)", "ps": "کوو", "soft": "kawū", "hard": "kawū", "en": "we do" },
+        { "pro": "تاسو (you pl.)", "ps": "کوئ", "soft": "kawəi", "hard": "kawəi", "en": "you do" },
+        { "pro": "دوی (they)", "ps": "کوي", "soft": "kawī", "hard": "kawī", "en": "they do" }
+      ],
+      "past": [
+        { "pro": "ما (by me)", "ps": "کار وکړ", "soft": "kār wukəṛ", "hard": "kār wukəṛ", "en": "I did the work (masc.)" },
+        { "pro": "تا (by you)", "ps": "مرسته وکړه", "soft": "marasta wukṛa", "hard": "marasta wukṛa", "en": "you helped (fem.)" },
+        { "pro": "هغه (by him/her)", "ps": "تمرین وکړ", "soft": "tamrīn wukəṛ", "hard": "tamrīn wukəṛ", "en": "he/she practiced" },
+        { "pro": "موږ (by us)", "ps": "خبرې وکړې", "soft": "khabarē wukṛē", "hard": "khabarē wukṛē", "en": "we talked (pl.)" },
+        { "pro": "تاسو (by you pl.)", "ps": "کار وکړ", "soft": "kār wukəṛ", "hard": "kār wukəṛ", "en": "you did the work" },
+        { "pro": "دوی (by them)", "ps": "مرسته وکړه", "soft": "marasta wukṛa", "hard": "marasta wukṛa", "en": "they helped" }
+      ],
+      "future": [
+        { "pro": "زه به (I will)", "ps": "وکړم", "soft": "wukṛam", "hard": "wukṛam", "en": "I will do" },
+        { "pro": "ته به (you will)", "ps": "وکړې", "soft": "wukṛē", "hard": "wukṛē", "en": "you will do" },
+        { "pro": "هغه به (he/she will)", "ps": "وکړي", "soft": "wukṛī", "hard": "wukṛī", "en": "he/she will do" },
+        { "pro": "موږ به (we will)", "ps": "وکړو", "soft": "wukṛū", "hard": "wukṛū", "en": "we will do" },
+        { "pro": "تاسو به (you pl.)", "ps": "وکړئ", "soft": "wukṛəi", "hard": "wukṛəi", "en": "you will do" },
+        { "pro": "دوی به (they will)", "ps": "وکړي", "soft": "wukṛī", "hard": "wukṛī", "en": "they will do" }
+      ]
+    }
+  },
+  {
+    "id": "vb-say",
+    "infinitive": "ویل",
+    "soft": "wəyəl",
+    "hard": "wəyəl",
+    "en": "to say / speak",
+    "icon": "🗣️",
+    "ergative": true,
+    "tip": "Essential phrase verb: څه وایې؟ (what are you saying?) and ورو ورو ووایه (say it slowly!).",
+    "command": { "ps": "ووایه / ووایاست", "soft": "wuwāya / wuwāyāst", "hard": "wuwāya / wuwāyāst", "en": "Say! (sg. / polite)" },
+    "sampleAudio": "audio/verbs/vb-say.mp3",
+    "sampleText": "زه رښتیا وایم",
+    "sampleEn": "I speak the truth",
+    "forms": {
+      "present": [
+        { "pro": "زه (I)", "ps": "وایم", "soft": "wāyam", "hard": "wāyam", "en": "I say" },
+        { "pro": "ته (you sg.)", "ps": "وایې", "soft": "wāyē", "hard": "wāyē", "en": "you say" },
+        { "pro": "هغه (he/she)", "ps": "وايي", "soft": "wāyī", "hard": "wāyī", "en": "he/she says" },
+        { "pro": "موږ (we)", "ps": "وایو", "soft": "wāyū", "hard": "wāyū", "en": "we say" },
+        { "pro": "تاسو (you pl.)", "ps": "وایاست", "soft": "wāyāst", "hard": "wāyāst", "en": "you say" },
+        { "pro": "دوی (they)", "ps": "وايي", "soft": "wāyī", "hard": "wāyī", "en": "they say" }
+      ],
+      "past": [
+        { "pro": "ما (by me)", "ps": "وویل", "soft": "wuwəyal", "hard": "wuwəyal", "en": "I said" },
+        { "pro": "تا (by you)", "ps": "وویل", "soft": "wuwəyal", "hard": "wuwəyal", "en": "you said" },
+        { "pro": "هغه (by him/her)", "ps": "وویل", "soft": "wuwəyal", "hard": "wuwəyal", "en": "he/she said" },
+        { "pro": "موږ (by us)", "ps": "وویل", "soft": "wuwəyal", "hard": "wuwəyal", "en": "we said" },
+        { "pro": "تاسو (by you pl.)", "ps": "وویل", "soft": "wuwəyal", "hard": "wuwəyal", "en": "you said" },
+        { "pro": "دوی (by them)", "ps": "وویل", "soft": "wuwəyal", "hard": "wuwəyal", "en": "they said" }
+      ],
+      "future": [
+        { "pro": "زه به (I will)", "ps": "ووایم", "soft": "wuwāyam", "hard": "wuwāyam", "en": "I will say" },
+        { "pro": "ته به (you will)", "ps": "ووایې", "soft": "wuwāyē", "hard": "wuwāyē", "en": "you will say" },
+        { "pro": "هغه به (he/she will)", "ps": "ووايي", "soft": "wuwāyī", "hard": "wuwāyī", "en": "he/she will say" },
+        { "pro": "موږ به (we will)", "ps": "ووایو", "soft": "wuwāyū", "hard": "wuwāyū", "en": "we will say" },
+        { "pro": "تاسو به (you pl.)", "ps": "ووایاست", "soft": "wuwāyāst", "hard": "wuwāyāst", "en": "you will say" },
+        { "pro": "دوی به (they will)", "ps": "ووايي", "soft": "wuwāyī", "hard": "wuwāyī", "en": "they will say" }
+      ]
+    }
+  }
+]

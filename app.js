@@ -22,6 +22,12 @@
     masteredGrammar: [],
     masteredDialogues: [],
     masteredPoetry: [],
+    masteredStories: [],
+    favorites: [],         // array of "type:id" strings e.g. "vocab:w-salam", "poetry:..."
+    dailyGoal: 10,         // 5 | 10 | 20
+    dailyLog: {},          // "YYYY-MM-DD" -> integer activity count
+    shadowCount: 0,
+    tracedLetters: [],     // array of letter chars traced on canvas
     srs: {},               // wordId -> { reps, interval, ease, due, lapses, lastRated }
     srsReviews: 0,
     slowAudio: false,
@@ -47,6 +53,12 @@
         masteredGrammar: Array.isArray(p.masteredGrammar) ? p.masteredGrammar : [],
         masteredDialogues: Array.isArray(p.masteredDialogues) ? p.masteredDialogues : [],
         masteredPoetry: Array.isArray(p.masteredPoetry) ? p.masteredPoetry : [],
+        masteredStories: Array.isArray(p.masteredStories) ? p.masteredStories : [],
+        favorites: Array.isArray(p.favorites) ? p.favorites : [],
+        dailyGoal: [5, 10, 20].includes(Number(p.dailyGoal)) ? Number(p.dailyGoal) : 10,
+        dailyLog: p.dailyLog && typeof p.dailyLog === 'object' && !Array.isArray(p.dailyLog) ? p.dailyLog : {},
+        shadowCount: Number.isFinite(p.shadowCount) ? p.shadowCount : 0,
+        tracedLetters: Array.isArray(p.tracedLetters) ? p.tracedLetters : [],
         srs: p.srs && typeof p.srs === 'object' ? p.srs : {},
         srsReviews: Number.isFinite(p.srsReviews) ? p.srsReviews : 0,
         messages: Array.isArray(p.messages) ? p.messages.slice(-40) : []
@@ -67,11 +79,13 @@
   let GRAMMAR = [];
   let DIALOGUES = [];
   let POETRY = [];
+  let STORIES = [];
+  let VERBS = [];
   let AUDIO_META = null;
 
   // Map audio/... -> audio_male/... when user selects GulNawaz (male voice)
   const voiceUrl = (url) => {
-    if (!url || !url.startsWith('audio/') || url.startsWith('audio/dialogues/')) return url;
+    if (!url || !url.startsWith('audio/') || url.startsWith('audio/dialogues/') || url.startsWith('audio/stories/')) return url;
     return state.voice === 'male' ? url.replace(/^audio\//, 'audio_male/') : url;
   };
 
@@ -313,7 +327,39 @@
   }
 
   function isBlindQuizActive() {
-    return !!(quiz && !quiz.answered && (quiz.type === 'audio-word' || quiz.type === 'audio-letter'));
+    return !!(quiz && !quiz.answered && (quiz.type === 'audio-word' || quiz.type === 'audio-letter' || quiz.type === 'dictation'));
+  }
+
+  function todayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function logDailyActivity(count = 1) {
+    const k = todayKey();
+    state.dailyLog[k] = (Number(state.dailyLog[k]) || 0) + count;
+    saveState();
+    window.PashtoExtras?.renderHabit?.();
+  }
+
+  function favKey(type, id) { return `${type}:${id}`; }
+  function isFav(type, id) { return state.favorites.includes(favKey(type, id)); }
+  function toggleFav(type, id) {
+    const k = favKey(type, id);
+    const idx = state.favorites.indexOf(k);
+    let added = false;
+    if (idx >= 0) state.favorites.splice(idx, 1);
+    else { state.favorites.push(k); added = true; }
+    saveState();
+    showToast(added ? '★ Saved to Favorites!' : '☆ Removed from Favorites');
+    return added;
+  }
+  function favBtnHtml(type, id, label = '') {
+    const active = isFav(type, id);
+    return `<button class="fav-btn ${active ? 'active' : ''}" type="button" data-fav-type="${esc(type)}" data-fav-id="${esc(id)}" aria-label="${active ? 'Remove from favorites' : 'Save to favorites'}" title="${active ? 'Saved in Favorites' : 'Save to Favorites'}">${active ? '★' : '☆'}${label ? ` ${esc(label)}` : ''}</button>`;
   }
 
   function speakLetter(l, opts = {}) {
@@ -331,7 +377,7 @@
     const rate = opts.slow ? 0.74 : (state.slowAudio ? 0.78 : 1.0);
     const url = voiceUrl(opts.example && w.audioExample ? w.audioExample : w.audioWord);
     const label = isBlindQuizActive()
-      ? '🎧 Listen closely & pick the meaning!'
+      ? (quiz && quiz.type === 'dictation' ? '🎧 Listen & spell the word!' : '🎧 Listen closely & pick the meaning!')
       : (opts.example ? `🔊 ${w.exPs}` : `🔊 ${w.ps} (${tr(w)})`);
     playClip(url, { rate, label, onDone: opts.onDone });
   }
@@ -350,8 +396,11 @@
 
   function addXP(pts) {
     state.xp += pts;
+    const k = todayKey();
+    state.dailyLog[k] = (Number(state.dailyLog[k]) || 0) + 1;
     saveState();
     updateHeader();
+    window.PashtoExtras?.renderHabit?.();
   }
 
   function markMastered(id, pts = true) {
@@ -401,6 +450,12 @@
     const gTxt = document.getElementById('grammar-progress-text');
     if (gBar) gBar.style.width = `${gPct}%`;
     if (gTxt) gTxt.textContent = `${state.masteredGrammar.length}/${GRAMMAR.length}`;
+
+    const sPct = STORIES.length ? Math.round((state.masteredStories.length / STORIES.length) * 100) : 0;
+    const sBar = document.getElementById('story-progress-bar');
+    const sTxt = document.getElementById('story-progress-text');
+    if (sBar) sBar.style.width = `${sPct}%`;
+    if (sTxt) sTxt.textContent = `${state.masteredStories.length}/${STORIES.length}`;
 
     const dPct = DIALOGUES.length ? Math.round((state.masteredDialogues.length / DIALOGUES.length) * 100) : 0;
     const dBar = document.getElementById('dlg-progress-bar');
@@ -455,7 +510,7 @@
     if (view !== 'poetry' && poetryPlaying) stopPoetryPlay();
     state.activeNav = view;
     saveState();
-    ['home', 'alpha', 'path', 'grammar', 'dialogues', 'poetry', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
+    ['home', 'alpha', 'path', 'grammar', 'stories', 'dialogues', 'poetry', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
       const el = document.getElementById(`view-${v}`);
       if (el) el.classList.toggle('hidden', v !== view);
     });
@@ -475,6 +530,7 @@
     if (view === 'cards') renderCards();
     if (view === 'quiz') updateQuizStats();
     if (view === 'deploy') renderDeploy();
+    window.PashtoExtras?.onNavigate?.(view);
   }
 
   // ============================================================
@@ -541,10 +597,12 @@
             </div>
             <p style="margin:12px 0 0; font-size:0.86rem; color:var(--ink-muted);">💡 ${esc(w.tip)}</p>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <button class="btn btn-sm btn-primary" data-speak-id="${w.id}" type="button">🔊 Hear Word</button>
+            <button class="btn btn-sm" type="button" data-shadow-url="${esc(w.audioWord)}" data-shadow-text="${esc(w.ps)}" data-shadow-tr="${esc(tr(w))}" data-shadow-en="${esc(w.en)}">🎙️ Shadow</button>
             <button class="btn btn-sm ${inQueue ? 'btn-done' : ''}" data-add-srs="${w.id}" type="button">${inQueue ? '⏰ In SM-2 Queue' : '🧠 Add to Review'}</button>
             <button class="btn btn-sm ${learned ? 'btn-done' : ''}" data-learn-id="${w.id}" type="button">${learned ? '✓ Learned' : 'Mark Learned'}</button>
+            ${favBtnHtml('vocab', w.id)}
           </div>
         </div>
 
@@ -705,7 +763,10 @@
           <div class="spot-controls">
             <button class="btn btn-sm btn-primary" id="alpha-hear-btn" type="button">🔊 Hear Letter</button>
             <button class="btn btn-sm" id="alpha-slow-btn" type="button">🐢 Slow</button>
+            <button class="btn btn-sm" type="button" data-trace-char="${esc(l.char)}">✍️ Trace</button>
+            <button class="btn btn-sm" type="button" data-shadow-url="${esc(l.audioLetter)}" data-shadow-text="${esc(l.char)}" data-shadow-tr="${esc(sound)}" data-shadow-en="${esc(l.name)}">🎙️ Shadow</button>
             <button class="btn btn-sm ${learned ? 'btn-done' : ''}" id="alpha-learn-btn" type="button">${learned ? '✓ Learned' : 'Mark Learned (+8 XP)'}</button>
+            ${favBtnHtml('letter', l.char)}
           </div>
         </div>
         <div class="spot-side">
@@ -857,7 +918,11 @@
                       <div class="word-en">${esc(w.en)}</div>
                     </div>
                   </div>
-                  <button class="btn btn-xs" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <button class="btn btn-xs" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+                    <button class="btn btn-xs" type="button" data-shadow-url="${esc(w.audioWord)}" data-shadow-text="${esc(w.ps)}" data-shadow-tr="${esc(tr(w))}" data-shadow-en="${esc(w.en)}" title="Record & compare">🎙️</button>
+                    ${favBtnHtml('vocab', w.id)}
+                  </div>
                 </div>
                 <p class="word-tip" style="margin-top:8px;">💡 ${esc(w.tip)}</p>
               </div>
@@ -1110,7 +1175,8 @@
     detailEl.innerHTML = `
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:14px;">
         <button class="btn btn-sm" id="back-to-dlg" type="button">← All Dialogues</button>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          ${favBtnHtml('dialogue', d.id, 'Save')}
           <button class="btn btn-sm" id="dlg-hide-btn" type="button">${dlgHideHints ? '👁️ Show English' : '🙈 Hide English (Ear Test)'}</button>
           <button class="btn btn-sm btn-primary" id="dlg-play-all" type="button">▶ Play Full Conversation</button>
         </div>
@@ -1125,7 +1191,7 @@
 
         <div class="dlg-lines ${dlgHideHints ? 'dlg-blur' : ''}" id="dlg-lines-box">
           ${d.lines.map((line, i) => `
-            <div class="dlg-row ${line.voice === 'female' ? 'right' : ''}">
+            <div class="dlg-row ${line.voice === 'female' ? 'right' : ''}" style="flex-direction:column; gap:4px; align-items:${line.voice === 'female' ? 'flex-end' : 'flex-start'};">
               <button class="dlg-bubble ${line.voice}" type="button" data-dlg-line="${i}">
                 <div class="dlg-speaker">
                   <span>${line.voice === 'female' ? '👩' : '👨'} ${esc(line.speaker)}</span>
@@ -1135,6 +1201,7 @@
                 <div class="mono dlg-tr">${esc(state.dialect === 'hard' ? line.hard : line.soft)}</div>
                 <div class="dlg-en">${esc(line.en)}</div>
               </button>
+              <button class="btn btn-xs" type="button" data-shadow-url="${esc(line.audio)}" data-shadow-raw="1" data-shadow-text="${esc(line.ps)}" data-shadow-tr="${esc(state.dialect === 'hard' ? line.hard : line.soft)}" data-shadow-en="${esc(line.en)}">🎙️ Shadow</button>
             </div>
           `).join('')}
         </div>
@@ -1280,7 +1347,7 @@
     detailEl.classList.add('hidden');
     filterEl.classList.remove('hidden');
 
-    const cats = ['All', 'Rahman Baba', 'Khushal Khan', 'Tappas', 'Folk Songs'];
+    const cats = ['All', 'Rahman Baba', 'Khushal Khan', 'Abdul Hamid', 'Tappas', 'Folk Songs'];
     filterEl.innerHTML = cats.map((c) =>
       `<button class="chip ${c === poetryFilter ? 'active' : ''}" data-poetry-filter="${esc(c)}" type="button">${esc(c)}</button>`
     ).join('');
@@ -1294,7 +1361,10 @@
           <div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
               <span class="poetry-form-pill ${pillCls}">${esc(p.form)}</span>
-              ${done ? '<span class="stage-badge" style="background:var(--success-soft); color:var(--success);">✓ Completed</span>' : `<span class="mono" style="font-size:0.74rem; color:var(--ink-subtle);">${p.lines.length} lines</span>`}
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${favBtnHtml('poetry', p.id)}
+                ${done ? '<span class="stage-badge" style="background:var(--success-soft); color:var(--success);">✓ Completed</span>' : `<span class="mono" style="font-size:0.74rem; color:var(--ink-subtle);">${p.lines.length} lines</span>`}
+              </div>
             </div>
             <h3>${p.icon} ${esc(p.title)} <span class="ps" style="font-size:0.95rem; color:var(--primary); font-weight:600;" lang="ps">(${esc(p.psTitle)})</span></h3>
             <div class="poetry-card-meta">${esc(p.author)} · ${esc(p.era)} · ${esc(p.theme)}</div>
@@ -1327,7 +1397,8 @@
     detailEl.innerHTML = `
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:14px;">
         <button class="btn btn-sm" id="back-to-poetry" type="button">← All Poetry &amp; Songs</button>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          ${favBtnHtml('poetry', p.id, 'Save')}
           <button class="btn btn-sm" id="poetry-hide-btn" type="button">${poetryHideHints ? '👁️ Show Translation' : '🙈 Hide English (Listen)'}</button>
           <button class="btn btn-sm btn-primary" id="poetry-play-all" type="button">▶ Recite Full Piece</button>
         </div>
@@ -1342,11 +1413,14 @@
 
         <div class="poetry-lines ${poetryHideHints ? 'poetry-blur' : ''}" id="poetry-lines-box">
           ${p.lines.map((line, i) => `
-            <button class="poetry-line" type="button" data-poetry-line="${i}">
-              <div class="ps ps-verse" dir="rtl" lang="ps">${esc(line.ps)}</div>
-              <div class="mono verse-tr">${esc(state.dialect === 'hard' ? line.hard : line.soft)}</div>
-              <div class="verse-en">${esc(line.en)}</div>
-            </button>
+            <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
+              <button class="poetry-line" type="button" data-poetry-line="${i}">
+                <div class="ps ps-verse" dir="rtl" lang="ps">${esc(line.ps)}</div>
+                <div class="mono verse-tr">${esc(state.dialect === 'hard' ? line.hard : line.soft)}</div>
+                <div class="verse-en">${esc(line.en)}</div>
+              </button>
+              <button class="btn btn-xs" type="button" data-shadow-url="${esc(line.audio)}" data-shadow-text="${esc(line.ps)}" data-shadow-tr="${esc(state.dialect === 'hard' ? line.hard : line.soft)}" data-shadow-en="${esc(line.en)}">🎙️ Shadow Verse ${i + 1}</button>
+            </div>
           `).join('')}
         </div>
 
@@ -1674,7 +1748,38 @@
     if (/(past tense|ergative)/.test(low)) {
       return pushBot({ text: '🧠 **Past Tense Secret (Split Ergativity):**\nIn past tense with an object, **زه → ما** ("by me"), and the verb matches the **object**!\n• *ما مڼه وخوړه* = By me, the apple (fem.) was eaten.\n• *ما کتاب ولوست* = By me, the book (masc.) was read.', cardId: 'g-ergative', compact: true, extraHtml: '<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-open-gram="gram-ergative" type="button">Open Past Tense Grammar Lesson →</button></div>' });
     }
-    if (/(sov|word order|grammar|pronoun|gender|plural|future|postposition|verb)/.test(low)) {
+    if (/(story|stories|tale|fable|nasruddin|rabbit)/.test(low) && STORIES.length) {
+      const pick = STORIES[Math.floor(Math.random() * STORIES.length)];
+      return pushBot({
+        text: `📖 **Short Story:** **${pick.title}** (*${pick.level}*) — ${pick.summary}`,
+        extraHtml: `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;"><button class="btn btn-xs btn-primary" data-open-story="${esc(pick.id)}" type="button">${pick.icon} Read &amp; Listen →</button><button class="btn btn-xs" data-nav="stories" type="button">All ${STORIES.length} Stories</button></div>`
+      });
+    }
+    if (/(verb|conjugat)/.test(low) && VERBS.length) {
+      return pushBot({
+        text: `⚡ **Interactive Verb Conjugator (${VERBS.length} core verbs):** Practice Present, Past (ergative!), Future **به**, and Commands!`,
+        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" id="bot-open-verbs" data-nav="grammar" type="button">Open Verb Conjugator →</button></div>`
+      });
+    }
+    if (/(search|dictionary|lookup|find word)/.test(low)) {
+      return pushBot({
+        text: '🔍 Press **Ctrl/Cmd+K** (or **`/`**) anytime — or tap the **Search** button in the top bar — to search all letters, words, verbs, grammar, stories, dialogues, and poetry!',
+        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" onclick="window.PashtoExtras?.openSearch('')" type="button">🔍 Open Dictionary Search</button></div>`
+      });
+    }
+    if (/(trace|writing|write|draw|handwrit)/.test(low)) {
+      return pushBot({
+        text: '✍️ Trace any of the **44 Pashto letters** across Alone, Start, Middle, and End shapes on our touch canvas!',
+        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-trace-char="ا" type="button">✍️ Open Tracing Canvas</button></div>`
+      });
+    }
+    if (/(backup|export|import|print|sheet)/.test(low)) {
+      return pushBot({
+        text: '💾 Back up your XP, streaks & SM-2 queue as JSON or a Share Code — or print alphabet tracing & flashcard sheets — inside **App & Data**!',
+        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-nav="deploy" type="button">Open App &amp; Data →</button></div>`
+      });
+    }
+    if (/(sov|word order|grammar|pronoun|gender|plural|future|postposition)/.test(low)) {
       return pushBot({ text: '🧩 **Pashto Grammar Hub** covers Gender & Plurals, Pronouns, Present Tense, SOV Questions, Split Ergativity, Future `به`, and Sandwich Phrases!', cardId: 'g-drink', compact: true, extraHtml: '<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-nav="grammar" type="button">Open Grammar Guide (7 Lessons) →</button></div>' });
     }
     if (/(dialect|soft|hard|kandahar|peshawar|pakhto)/.test(low)) {
@@ -1700,7 +1805,7 @@
       addXP(3);
       return pushBot({ text: `Here is **${hit.en}** in Pashto:`, cardId: hit.id });
     }
-    pushBot({ text: `I know ${VOCAB.length} words & proverbs, ${ALPHABET.length} letters, ${GRAMMAR.length} grammar lessons, ${DIALOGUES.length} dialogues, and ${POETRY.length} poems, tappas & songs! Try **"Word of the day"**, **"Rahman Baba poem"**, **"Tell me a tappa"**, **"Traditional song"**, or **"Quiz me!"**` });
+    pushBot({ text: `I know ${VOCAB.length} words & proverbs, ${ALPHABET.length} letters, ${GRAMMAR.length} grammar lessons, ${VERBS.length} verbs, ${STORIES.length} stories, ${DIALOGUES.length} dialogues, and ${POETRY.length} poems, tappas & songs! Try **"Word of the day"**, **"story"**, **"verbs"**, **"trace"**, **"Rahman Baba poem"**, or **"Quiz me!"**` });
   }
 
   // ============================================================
@@ -1803,6 +1908,7 @@
   }
 
   function buildBrowseDeck() {
+    if (cardFilter === 'Favorites') return VOCAB.filter((v) => isFav('vocab', v.id));
     if (cardFilter === 'Due') return getDueIds().map((id) => VOCAB.find((v) => v.id === id)).filter(Boolean);
     if (cardFilter === 'Missed') return getMissedIds().map((id) => VOCAB.find((v) => v.id === id)).filter(Boolean);
     if (cardFilter === 'All') return [...VOCAB];
@@ -1846,6 +1952,7 @@
 
     if (q < 3) {
       playChime('oops');
+      logDailyActivity(1);
       // Remove current occurrence and re-insert 2–3 cards ahead so missed words come back right away!
       cardDeck.splice(cardIdx, 1);
       const insertAt = Math.min(cardIdx + 2, cardDeck.length);
@@ -1881,9 +1988,11 @@
       filterEl.classList.remove('hidden');
       const dueN = getDueIds().length;
       const missN = getMissedIds().length;
+      const favN = VOCAB.filter((v) => isFav('vocab', v.id)).length;
       const cats = [
         { id: 'Due', label: `⏰ Due (${dueN})` },
         { id: 'Missed', label: `🔁 Missed (${missN})` },
+        { id: 'Favorites', label: `★ Favorites (${favN})` },
         { id: 'All', label: 'All' },
         ...[...new Set(VOCAB.map((v) => v.cat))].map((c) => ({ id: c, label: c }))
       ];
@@ -1942,6 +2051,14 @@
         ? `<span class="stage-badge fc-badge-tr" style="background:var(--accent-soft); color:var(--danger);">🔁 Review${rec.lapses ? ` · ${rec.lapses}×` : ''}</span>`
         : `<span class="stage-badge fc-badge-tr" style="background:var(--success-soft); color:var(--success);">✓ ${rec.interval}d</span>`;
 
+    const fcControls = `
+      <div class="fc-hear-br" style="display:flex; gap:6px; align-items:center;">
+        ${favBtnHtml('vocab', w.id)}
+        <button class="btn btn-xs" type="button" data-shadow-url="${esc(w.audioWord)}" data-shadow-text="${esc(w.ps)}" data-shadow-tr="${esc(tr(w))}" data-shadow-en="${esc(w.en)}" title="Record & compare">🎙️</button>
+        <button class="btn btn-xs btn-primary" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+      </div>
+    `;
+
     if (!cardFlipped) {
       srsBar.classList.add('hidden');
       flipBtn.textContent = 'Show Answer (Space)';
@@ -1953,7 +2070,7 @@
         <div class="mono word-tr" style="font-size:0.95rem;">${esc(tr(w))}</div>
         <div style="font-size:0.8rem; color:var(--ink-subtle); margin-top:16px;">Tap card or press Space to reveal meaning</div>
         <span class="fc-srs-meta">Ease ${rec.ease.toFixed(2)} · ${learned ? 'Seen' : 'Unseen'}</span>
-        <button class="btn btn-xs btn-primary fc-hear-br" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+        ${fcControls}
       `;
     } else {
       srsBar.classList.remove('hidden');
@@ -1973,7 +2090,7 @@
         <p style="margin:0 0 14px; font-size:0.86rem; color:var(--ink-muted); max-width:46ch;">💡 ${esc(w.tip)}</p>
         ${w.exPs ? `<button class="btn btn-xs" data-speak-ex="${w.id}" type="button">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span> — ${esc(w.exEn)}</button>` : ''}
         <span class="fc-srs-meta">Interval ${rec.interval}d · Ease ${rec.ease.toFixed(2)}</span>
-        <button class="btn btn-xs btn-primary fc-hear-br" data-speak-id="${w.id}" type="button">🔊 Hear</button>
+        ${fcControls}
       `;
     }
     counter.textContent = `Card ${cardIdx + 1} of ${cardDeck.length}${cardMode === 'srs' ? ' · Smart SM-2 Queue' : ''}`;
@@ -2003,7 +2120,10 @@
     quiz = { type, idx: 0, score: 0, answered: false, built: [], items: [] };
     if (type === 'builder') quiz.items = shuffle(SENTENCES);
     else if (type === 'letters') quiz.items = shuffle(ALPHABET).slice(0, 6);
-    else if (type === 'audio-letter') {
+    else if (type === 'dictation') {
+      const pool = VOCAB.filter((v) => v.stage <= 3 && !v.ps.includes(' ') && v.ps.length <= 7);
+      quiz.items = shuffle(pool.length >= 6 ? pool : VOCAB.filter((v) => !v.ps.includes(' '))).slice(0, 6);
+    } else if (type === 'audio-letter') {
       quiz.items = shuffle(TRICKY_LETTER_GROUPS).slice(0, 6).map((grp) => {
         const targetChar = grp[Math.floor(Math.random() * grp.length)];
         const letter = ALPHABET.find((l) => l.char === targetChar) || ALPHABET[0];
@@ -2163,6 +2283,11 @@
           showQuizFb(ok, `${q.char} (${q.name}): ${q.tip}`);
         };
       });
+    } else if (quiz.type === 'dictation') {
+      if (window.PashtoExtras?.renderDictationQuiz) {
+        window.PashtoExtras.renderDictationQuiz(arena, topBar, q);
+      }
+      return;
     } else if (quiz.type === 'builder') {
       quiz.pool = shuffle([...q.tokens, ...q.distractors].map((t, i) => ({ ...t, uid: `${i}-${t.ps}` })));
       quiz.built = [];
@@ -2232,6 +2357,8 @@
       { file: 'data/alphabet.json', desc: `${ALPHABET.length} letters + shapes + MP3 paths` },
       { file: 'data/vocab.json', desc: `${VOCAB.length} words, phrases & proverbs` },
       { file: 'data/grammar.json', desc: `${GRAMMAR.length} grammar lessons + MP3 paths` },
+      { file: 'data/verbs.json', desc: `${VERBS.length} core verbs + sample MP3 paths` },
+      { file: 'data/stories.json', desc: `${STORIES.length} graded stories + dual-voice audio` },
       { file: 'data/dialogues.json', desc: `${DIALOGUES.length} dual-voice conversations` },
       { file: 'data/poetry.json', desc: `${POETRY.length} poems, tappas & folk songs` },
       { file: 'data/stages.json', desc: `${STAGES.length} curriculum stages` },
@@ -2253,7 +2380,11 @@
 
   document.addEventListener('click', (e) => {
     const navBtn = e.target.closest('[data-nav]');
-    if (navBtn) { navigate(navBtn.dataset.nav); return; }
+    if (navBtn) {
+      navigate(navBtn.dataset.nav);
+      if (navBtn.id === 'bot-open-verbs') window.PashtoExtras?.setGrammarTab?.('verbs');
+      return;
+    }
 
     const startTod = e.target.closest('[data-action="start-toddler"]');
     if (startTod) { navigate('chat'); startChatStage(1); return; }
@@ -2415,6 +2546,7 @@
     if (state.activeNav === 'poetry') renderPoetry();
     if (state.activeNav === 'chat') renderChat();
     if (state.activeNav === 'cards') renderFlashcard();
+    window.PashtoExtras?.onDialectChange?.();
     showToast(state.dialect === 'hard' ? 'Dialect: Hard · Pakhtō (kh/g)' : 'Dialect: Soft · Paṣhtō (ṣh/ž)');
   };
 
@@ -2456,7 +2588,9 @@
     stopAllAlphabet();
     stopDialoguePlay();
     stopPoetryPlay();
-    state = { ...defaultState, theme: state.theme, voice: state.voice, messages: [] };
+    window.PashtoExtras?.stopStoryPlay?.();
+    window.PashtoExtras?.stopHandsFree?.();
+    state = { ...defaultState, theme: state.theme, voice: state.voice, dailyLog: {}, favorites: [], tracedLetters: [], masteredStories: [], messages: [] };
     saveState();
     document.getElementById('reset-confirm-bar').classList.add('hidden');
     document.getElementById('reset-prompt-btn').classList.remove('hidden');
@@ -2464,10 +2598,61 @@
     showToast('Progress cleared.');
   };
 
+  window.PashtoBuddy = {
+    getState: () => state,
+    setState: (next) => { state = next; },
+    defaultState,
+    saveState,
+    loadState,
+    getData: () => ({ ALPHABET, VOCAB, STAGES, SENTENCES, GRAMMAR, DIALOGUES, POETRY, STORIES, VERBS, AUDIO_META }),
+    esc,
+    tr,
+    syl,
+    exTr,
+    shuffle,
+    voiceUrl,
+    showToast,
+    playClip,
+    stopCurrentAudio,
+    playChime,
+    speakLetter,
+    speakWord,
+    unlockAudio,
+    addXP,
+    markMastered,
+    markLetterMastered,
+    recordSrsMiss,
+    addToSrsQueue,
+    getDueIds,
+    getSrs,
+    updateHeader,
+    applyTheme,
+    navigate,
+    getLetterForms,
+    getSelectedAlphaChar: () => alphaSelectedChar,
+    selectAlphaChar: (ch) => { alphaSelectedChar = ch; },
+    openStage,
+    openGrammarLesson,
+    openDialogue,
+    openPoetry,
+    renderAlphabet,
+    renderCards,
+    renderHome,
+    renderWotd,
+    renderQuiz,
+    showQuizFb,
+    exitQuiz,
+    getQuiz: () => quiz,
+    isFav,
+    toggleFav,
+    favBtnHtml,
+    logDailyActivity
+  };
+
   async function boot() {
     applyTheme();
     try {
-      const [alpha, vocab, stages, sentences, grammar, dialogues, poetry, meta] = await Promise.all([
+      const [alpha, vocab, stages, sentences, grammar, dialogues, poetry, stories, verbs, meta] = await Promise.all([
         fetch('data/alphabet.json').then((r) => r.json()),
         fetch('data/vocab.json').then((r) => r.json()),
         fetch('data/stages.json').then((r) => r.json()),
@@ -2475,12 +2660,16 @@
         fetch('data/grammar.json').then((r) => r.json()),
         fetch('data/dialogues.json').then((r) => r.json()),
         fetch('data/poetry.json').then((r) => r.json()),
+        fetch('data/stories.json').then((r) => r.json()),
+        fetch('data/verbs.json').then((r) => r.json()),
         fetch('data/audio-manifest.json').then((r) => r.json()).catch(() => null)
       ]);
-      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences; GRAMMAR = grammar; DIALOGUES = dialogues; POETRY = poetry; AUDIO_META = meta;
+      ALPHABET = alpha; VOCAB = vocab; STAGES = stages; SENTENCES = sentences;
+      GRAMMAR = grammar; DIALOGUES = dialogues; POETRY = poetry; STORIES = stories; VERBS = verbs; AUDIO_META = meta;
       cardDeck = buildSmartDeck();
       updateHeader();
       navigate(state.activeNav || 'home');
+      window.PashtoExtras?.init?.();
       // Quietly pre-warm active voice's 44 tiny letter MP3s (~196KB!) for zero-delay taps!
       setTimeout(() => preloadAlphabetAudio(), 400);
     } catch (err) {

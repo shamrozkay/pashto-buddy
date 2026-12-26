@@ -795,6 +795,7 @@ main { flex: 1; padding: 26px 0 60px; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
+.guide-grid > *, .card { min-width: 0; }
 .code-block {
   margin: 10px 0 0;
   padding: 12px 14px;
@@ -803,6 +804,7 @@ main { flex: 1; padding: 26px 0 60px; }
   border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.78rem;
+  max-width: 100%;
   overflow-x: auto;
   white-space: pre;
   line-height: 1.5;
@@ -1252,13 +1254,13 @@ main { flex: 1; padding: 26px 0 60px; }
 @media (max-width: 680px) {
   .container { padding: 0 14px; }
   .nav-row { gap: 8px; flex-wrap: nowrap; }
-  .brand { gap: 8px; }
-  .brand-logo { width: 34px; height: 34px; border-radius: 10px; }
-  .brand-title { flex-direction: column; gap: 0; font-size: 0.96rem; line-height: 1.15; }
-  .brand-title .ps { font-size: 0.84rem; }
-  .header-actions { gap: 5px; }
-  .stat-pill { padding: 4px 8px; font-size: 0.72rem; }
-  .icon-btn { padding: 5px 8px; font-size: 0.72rem; }
+  .brand { gap: 7px; flex-shrink: 0; }
+  .brand-logo { width: 32px; height: 32px; border-radius: 9px; }
+  .brand-title { flex-direction: column; gap: 0; font-size: 0.9rem; line-height: 1.15; white-space: nowrap; }
+  .brand-title .ps { font-size: 0.78rem; white-space: nowrap; }
+  .header-actions { gap: 4px; flex-shrink: 1; min-width: 0; }
+  .stat-pill { padding: 4px 7px; font-size: 0.7rem; }
+  .icon-btn { padding: 5px 7px; font-size: 0.7rem; }
   .filter-strip { flex-wrap: wrap; overflow-x: visible; }
   .steps-grid, .stage-grid, .words-grid, .quiz-grid, .guide-grid, .grammar-grid, .grammar-quiz-opts, .dialogue-grid, .poetry-grid { grid-template-columns: 1fr; }
   .srs-stats, .srs-ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1274,4 +1276,346 @@ main { flex: 1; padding: 26px 0 60px; }
   .alpha-spotlight { padding: 16px; }
   .hero-metrics { flex-wrap: wrap; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
   .metric-item span { white-space: normal; }
+}
+
+/* ============================================================
+   NEW POWER FEATURES (Tracing, Shadowing, Search, Stories,
+   Verbs, Dictation, Hands-Free, Habits/Badges, Print Sheets)
+   ============================================================ */
+
+/* ---- Modal System ---- */
+.pb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: hsla(220, 28%, 10%, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.pb-modal-backdrop.hidden { display: none; }
+.pb-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeUp 0.16s ease both;
+}
+.pb-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pb-modal-head h3 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+
+/* ---- Global Dictionary Search ---- */
+.search-input-lg {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+.search-input-lg:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px hsla(195, 66%, 29%, 0.16); }
+.search-results { display: flex; flex-direction: column; gap: 8px; max-height: 55vh; overflow-y: auto; }
+.search-hit {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.search-hit-main { min-width: 0; flex: 1; }
+.search-hit-type { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); }
+.search-hit-ps { font-size: 1.35rem; font-weight: 700; line-height: 1.45; }
+.search-hit-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---- Favorite Star Button ---- */
+.fav-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.fav-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--accent); }
+.fav-btn:hover { border-color: var(--gold); }
+
+/* ---- Daily Goal, Streak Heatmap & Badges ---- */
+.habit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 16px;
+}
+.habit-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.goal-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.heatmap-wrap { overflow-x: auto; padding-bottom: 4px; }
+.heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-flow: column;
+  grid-auto-columns: 12px;
+  gap: 3px;
+  width: fit-content;
+}
+.hm-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+.hm-cell.lv1 { background: hsla(195, 66%, 29%, 0.28); border-color: transparent; }
+.hm-cell.lv2 { background: hsla(195, 66%, 29%, 0.52); border-color: transparent; }
+.hm-cell.lv3 { background: hsla(195, 66%, 29%, 0.78); border-color: transparent; }
+.hm-cell.lv4 { background: var(--success); border-color: transparent; }
+.badges-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 8px;
+}
+.badge-tile {
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  text-align: center;
+  opacity: 0.52;
+  transition: opacity 0.16s ease, border-color 0.16s ease;
+}
+.badge-tile.earned {
+  opacity: 1;
+  background: linear-gradient(155deg, var(--bg-elevated), var(--gold-soft));
+  border-color: hsla(38, 84%, 44%, 0.5);
+}
+.badge-tile .b-ico { font-size: 1.45rem; }
+.badge-tile strong { display: block; font-size: 0.78rem; margin-top: 2px; }
+.badge-tile span { display: block; font-size: 0.68rem; color: var(--ink-muted); }
+
+/* ---- Letter Tracing Canvas ---- */
+.trace-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.trace-box {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: 2px dashed var(--border-strong);
+  background: var(--bg-soft);
+  overflow: hidden;
+  touch-action: none;
+}
+.trace-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ps);
+  font-size: 10.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.trace-canvas { position: relative; z-index: 2; width: 100%; height: 100%; cursor: crosshair; display: block; }
+.trace-baseline { position: absolute; left: 16px; right: 16px; bottom: 26%; border-bottom: 1.5px dotted var(--border-strong); pointer-events: none; }
+
+/* ---- Voice Shadowing ---- */
+.shadow-box {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.shadow-rec-btn.recording {
+  background: var(--danger) !important;
+  border-color: var(--danger) !important;
+  color: #fff !important;
+  animation: tilePulse 0.8s ease-in-out infinite;
+}
+
+/* ---- Stories Hub ---- */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.story-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.story-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+.story-card h3 { margin: 8px 0 3px; font-size: 1.08rem; font-weight: 700; }
+.story-card p { margin: 0; font-size: 0.86rem; color: var(--ink-muted); }
+.story-stage { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.story-line-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.story-line-card.playing { border-color: var(--gold); box-shadow: 0 0 0 3px hsla(38, 84%, 48%, 0.24); }
+.story-gloss-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.gloss-chip {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 0.76rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gloss-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+/* ---- Verb Conjugator ---- */
+.verb-seg-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.verb-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.verb-stage { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ---- Pashto Virtual Keyboard (Dictation Quiz) ---- */
+.ps-input-box {
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-soft);
+  font-family: var(--font-ps);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  direction: rtl;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.ps-kbd {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  direction: rtl;
+}
+.ps-kbd-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.ps-key {
+  min-width: 38px;
+  height: 42px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: var(--font-ps);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+.ps-key:hover { border-color: var(--primary); background: var(--primary-soft); }
+.ps-key:active { transform: scale(0.94); }
+.ps-key.special { font-family: var(--font-sans); font-size: 0.78rem; min-width: 58px; }
+.ps-key.unique { border-color: hsla(38, 84%, 44%, 0.55); background: var(--gold-soft); }
+.dict-diff { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: rtl; }
+.dict-ch {
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-family: var(--font-ps);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+.dict-ch.ok { background: var(--success-soft); color: var(--success); }
+.dict-ch.miss { background: var(--accent-soft); color: var(--danger); }
+
+/* ---- Hands-Free Audio Player ---- */
+.hf-stage {
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.hf-countdown { font-family: var(--font-mono); font-size: 0.84rem; color: var(--primary); font-weight: 700; }
+
+/* ---- Mobile Overrides for New Modules ---- */
+@media (max-width: 780px) {
+  .habit-grid, .story-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .story-stage, .verb-stage { padding: 16px; }
+  .ps-key { min-width: 34px; height: 39px; font-size: 1.2rem; }
+}
+
+/* ---- Printable Alphabet & Flashcard Sheets ---- */
+#print-sheet-area { display: none; }
+@media print {
+  .tile-band, .site-header, main, .site-footer, #toast, #pb-modals { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  #print-sheet-area { display: block !important; padding: 12px; font-family: var(--font-sans); }
+  .print-title { font-size: 1.4rem; font-weight: 800; margin: 0 0 6px; color: #000; }
+  .print-sub { font-size: 0.82rem; color: #444; margin: 0 0 14px; }
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    direction: rtl;
+  }
+  .print-card {
+    border: 1.5px dashed #666;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .print-card .p-glyph { font-family: var(--font-ps); font-size: 3rem; color: #bbb; line-height: 1.2; }
+  .print-card .p-ps { font-family: var(--font-ps); font-size: 1.65rem; font-weight: 700; color: #000; }
+  .print-card .p-en { direction: ltr; font-size: 0.78rem; color: #222; margin-top: 3px; }
+  .print-card .p-tr { direction: ltr; font-size: 0.72rem; color: #555; }
 }

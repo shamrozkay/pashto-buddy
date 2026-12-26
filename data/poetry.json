@@ -31,14 +31,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "ګلزار", "soft": "gulzār", "hard": "gulzār", "en": "rose garden / blooming land" },
-      { "ps": "اغزي", "soft": "aghzī", "hard": "aghzī", "en": "thorns" },
-      { "ps": "پښې", "soft": "pṣhē", "hard": "pkhē", "en": "feet" },
-      { "ps": "خار", "soft": "khār", "hard": "khār", "en": "thorn / splinter" }
+      {
+        "ps": "ګلزار",
+        "soft": "gulzār",
+        "hard": "gulzār",
+        "en": "rose garden / blooming land"
+      },
+      {
+        "ps": "اغزي",
+        "soft": "aghzī",
+        "hard": "aghzī",
+        "en": "thorns"
+      },
+      {
+        "ps": "پښې",
+        "soft": "pṣhē",
+        "hard": "pkhē",
+        "en": "feet"
+      },
+      {
+        "ps": "خار",
+        "soft": "khār",
+        "hard": "khār",
+        "en": "thorn / splinter"
+      }
     ],
     "quiz": {
       "prompt": "What does Rahman Baba warn will happen if you plant thorns (اغزي)?",
-      "options": ["They will pierce your own feet", "They will turn into gold", "Rain will stop falling"],
+      "options": [
+        "They will pierce your own feet",
+        "They will turn into gold",
+        "Rain will stop falling"
+      ],
       "answerIndex": 0,
       "explain": "په پښو کې به دې خار شي — \"they will become a thorn in your own feet!\""
     }
@@ -75,14 +99,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "نخل", "soft": "nakhal", "hard": "nakhal", "en": "tree / palm tree" },
-      { "ps": "میوه", "soft": "mēwa", "hard": "mēwa", "en": "fruit" },
-      { "ps": "ور سره", "soft": "war sara", "hard": "war sara", "en": "with him / with her" },
-      { "ps": "سنګ سار", "soft": "sang-sār", "hard": "sang-sār", "en": "struck with stones" }
+      {
+        "ps": "نخل",
+        "soft": "nakhal",
+        "hard": "nakhal",
+        "en": "tree / palm tree"
+      },
+      {
+        "ps": "میوه",
+        "soft": "mēwa",
+        "hard": "mēwa",
+        "en": "fruit"
+      },
+      {
+        "ps": "ور سره",
+        "soft": "war sara",
+        "hard": "war sara",
+        "en": "with him / with her"
+      },
+      {
+        "ps": "سنګ سار",
+        "soft": "sang-sār",
+        "hard": "sang-sār",
+        "en": "struck with stones"
+      }
     ],
     "quiz": {
       "prompt": "Why does Rahman Baba compare a good person to a fruit-bearing tree?",
-      "options": ["Because fruit is expensive", "Because people throw stones at it, yet it keeps giving", "Because trees grow slowly"],
+      "options": [
+        "Because fruit is expensive",
+        "Because people throw stones at it, yet it keeps giving",
+        "Because trees grow slowly"
+      ],
       "answerIndex": 1,
       "explain": "هر یو نخل چې میوه لري سنګ سار شي — good deeds still draw envy, yet stay noble!"
     }
@@ -119,14 +167,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "سیم و زر", "soft": "sīm wa zar", "hard": "sīm wa zar", "en": "silver and gold" },
-      { "ps": "هنرمند", "soft": "hunarmand", "hard": "hunarmand", "en": "artist / skilled person" },
-      { "ps": "ګنج", "soft": "ganj", "hard": "ganj", "en": "treasure" },
-      { "ps": "خپل", "soft": "khpəl", "hard": "khpəl", "en": "one's own" }
+      {
+        "ps": "سیم و زر",
+        "soft": "sīm wa zar",
+        "hard": "sīm wa zar",
+        "en": "silver and gold"
+      },
+      {
+        "ps": "هنرمند",
+        "soft": "hunarmand",
+        "hard": "hunarmand",
+        "en": "artist / skilled person"
+      },
+      {
+        "ps": "ګنج",
+        "soft": "ganj",
+        "hard": "ganj",
+        "en": "treasure"
+      },
+      {
+        "ps": "خپل",
+        "soft": "khpəl",
+        "hard": "khpəl",
+        "en": "one's own"
+      }
     ],
     "quiz": {
       "prompt": "What does ګنج د خپل هنر mean?",
-      "options": ["Treasure of one's own skill/art", "A house of stone", "A bag of silver"],
+      "options": [
+        "Treasure of one's own skill/art",
+        "A house of stone",
+        "A bag of silver"
+      ],
       "answerIndex": 0,
       "explain": "ګنج = treasure, خپل = one's own, هنر = skill / art / craft!"
     }
@@ -179,14 +251,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "دنیا", "soft": "dunyā", "hard": "dunyā", "en": "world" },
-      { "ps": "توښه", "soft": "tōṣha", "hard": "tōkha", "en": "travel provisions / nourishment" },
-      { "ps": "بدي", "soft": "badī", "hard": "badī", "en": "badness / harm" },
-      { "ps": "نشته", "soft": "nishta", "hard": "nishta", "en": "there is not" }
+      {
+        "ps": "دنیا",
+        "soft": "dunyā",
+        "hard": "dunyā",
+        "en": "world"
+      },
+      {
+        "ps": "توښه",
+        "soft": "tōṣha",
+        "hard": "tōkha",
+        "en": "travel provisions / nourishment"
+      },
+      {
+        "ps": "بدي",
+        "soft": "badī",
+        "hard": "badī",
+        "en": "badness / harm"
+      },
+      {
+        "ps": "نشته",
+        "soft": "nishta",
+        "hard": "nishta",
+        "en": "there is not"
+      }
     ],
     "quiz": {
       "prompt": "According to the second couplet, where does fault actually come from?",
-      "options": ["The mountains", "Ourselves (که بدي نه وي له تا)", "The weather"],
+      "options": [
+        "The mountains",
+        "Ourselves (که بدي نه وي له تا)",
+        "The weather"
+      ],
       "answerIndex": 1,
       "explain": "He uses a gentle mirror: the world holds no harm unless we put harm into it!"
     }
@@ -239,14 +335,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "لښکرې", "soft": "laṣhkarē", "hard": "lakhkarē", "en": "armies" },
-      { "ps": "تورې", "soft": "tūrē", "hard": "tūrē", "en": "swords (plural)" },
-      { "ps": "صادقان", "soft": "ṣādiqān", "hard": "ṣādiqān", "en": "truthful / sincere ones" },
-      { "ps": "لېرې", "soft": "lērē", "hard": "lērē", "en": "far away" }
+      {
+        "ps": "لښکرې",
+        "soft": "laṣhkarē",
+        "hard": "lakhkarē",
+        "en": "armies"
+      },
+      {
+        "ps": "تورې",
+        "soft": "tūrē",
+        "hard": "tūrē",
+        "en": "swords (plural)"
+      },
+      {
+        "ps": "صادقان",
+        "soft": "ṣādiqān",
+        "hard": "ṣādiqān",
+        "en": "truthful / sincere ones"
+      },
+      {
+        "ps": "لېرې",
+        "soft": "lērē",
+        "hard": "lērē",
+        "en": "far away"
+      }
     ],
     "quiz": {
       "prompt": "Notice the dialect word لښکرې (armies). How is ښ pronounced in Soft vs Hard Pashto?",
-      "options": ["Soft: laṣhkarē · Hard: lakhkarē", "Soft: lāzkarē · Hard: lāskarē", "It stays silent"],
+      "options": [
+        "Soft: laṣhkarē · Hard: lakhkarē",
+        "Soft: lāzkarē · Hard: lāskarē",
+        "It stays silent"
+      ],
       "answerIndex": 0,
       "explain": "Toggle the dialect button in the header to see ښ flip between ṣh and kh right inside the poem!"
     }
@@ -283,14 +403,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "کمر", "soft": "kamar", "hard": "kamar", "en": "cliff / steep mountainside" },
-      { "ps": "ولاړه", "soft": "walāṛa", "hard": "walāṛa", "en": "standing (fem.)" },
-      { "ps": "نصیب", "soft": "naṣīb", "hard": "naṣīb", "en": "destiny / fortune" },
-      { "ps": "درخېژومه", "soft": "darkhēžəma", "hard": "darkhēgəma", "en": "I bring/climb up to you" }
+      {
+        "ps": "کمر",
+        "soft": "kamar",
+        "hard": "kamar",
+        "en": "cliff / steep mountainside"
+      },
+      {
+        "ps": "ولاړه",
+        "soft": "walāṛa",
+        "hard": "walāṛa",
+        "en": "standing (fem.)"
+      },
+      {
+        "ps": "نصیب",
+        "soft": "naṣīb",
+        "hard": "naṣīb",
+        "en": "destiny / fortune"
+      },
+      {
+        "ps": "درخېژومه",
+        "soft": "darkhēžəma",
+        "hard": "darkhēgəma",
+        "en": "I bring/climb up to you"
+      }
     ],
     "quiz": {
       "prompt": "How many syllables make up a traditional Pashto tappa / landay?",
-      "options": ["9 in line 1, 13 in line 2 (22 total)", "5-7-5 (17 total)", "14 lines of 10 syllables"],
+      "options": [
+        "9 in line 1, 13 in line 2 (22 total)",
+        "5-7-5 (17 total)",
+        "14 lines of 10 syllables"
+      ],
       "answerIndex": 0,
       "explain": "Every classic tappa/landay follows the iconic 9 + 13 syllable heartbeat!"
     }
@@ -327,14 +471,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "ګلاب", "soft": "gulāb", "hard": "gulāb", "en": "rose" },
-      { "ps": "لاس", "soft": "lās", "hard": "lās", "en": "hand" },
-      { "ps": "جار شم", "soft": "jār sham", "hard": "jār sham", "en": "bless you / I cherish you" },
-      { "ps": "ولیدمه", "soft": "wulīdama", "hard": "wulīdama", "en": "saw me (past tense)" }
+      {
+        "ps": "ګلاب",
+        "soft": "gulāb",
+        "hard": "gulāb",
+        "en": "rose"
+      },
+      {
+        "ps": "لاس",
+        "soft": "lās",
+        "hard": "lās",
+        "en": "hand"
+      },
+      {
+        "ps": "جار شم",
+        "soft": "jār sham",
+        "hard": "jār sham",
+        "en": "bless you / I cherish you"
+      },
+      {
+        "ps": "ولیدمه",
+        "soft": "wulīdama",
+        "hard": "wulīdama",
+        "en": "saw me (past tense)"
+      }
     ],
     "quiz": {
       "prompt": "What warm Pashto idiom appears in the second line?",
-      "options": ["تر لاس دې جار شم (bless your hand!)", "ستړی مه شئ (don't be tired)", "ډوډۍ تیاره ده (dinner is ready)"],
+      "options": [
+        "تر لاس دې جار شم (bless your hand!)",
+        "ستړی مه شئ (don't be tired)",
+        "ډوډۍ تیاره ده (dinner is ready)"
+      ],
       "answerIndex": 0,
       "explain": "جار شم (jār sham / dzār sham) is a beloved term of gratitude and affection in Pashto!"
     }
@@ -371,14 +539,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "پسرلی", "soft": "psarlay", "hard": "psarlay", "en": "spring season" },
-      { "ps": "تازه", "soft": "tāza", "hard": "tāza", "en": "fresh" },
-      { "ps": "بېلتون", "soft": "bēltūn", "hard": "bēltūn", "en": "separation / longing" },
-      { "ps": "پاڼه", "soft": "pāṇa", "hard": "pāṇa", "en": "leaf (with retroflex ڼ!)" }
+      {
+        "ps": "پسرلی",
+        "soft": "psarlay",
+        "hard": "psarlay",
+        "en": "spring season"
+      },
+      {
+        "ps": "تازه",
+        "soft": "tāza",
+        "hard": "tāza",
+        "en": "fresh"
+      },
+      {
+        "ps": "بېلتون",
+        "soft": "bēltūn",
+        "hard": "bēltūn",
+        "en": "separation / longing"
+      },
+      {
+        "ps": "پاڼه",
+        "soft": "pāṇa",
+        "hard": "pāṇa",
+        "en": "leaf (with retroflex ڼ!)"
+      }
     ],
     "quiz": {
       "prompt": "Which word in line 2 uses the unique retroflex Pashto letter ڼ?",
-      "options": ["پاڼه (leaf)", "زېړه (yellow)", "لکه (like)"],
+      "options": [
+        "پاڼه (leaf)",
+        "زېړه (yellow)",
+        "لکه (like)"
+      ],
       "answerIndex": 0,
       "explain": "پاڼه (pāṇa) has ڼ — curl your tongue back gently to pronounce it!"
     }
@@ -415,14 +607,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "مخ", "soft": "makh", "hard": "makh", "en": "face" },
-      { "ps": "سترګې", "soft": "stargē", "hard": "stargē", "en": "eyes" },
-      { "ps": "بورا", "soft": "bōrā", "hard": "bōrā", "en": "bumblebee (drawn to roses)" },
-      { "ps": "پتنګه", "soft": "patanga", "hard": "patanga", "en": "moth (drawn to candlelight)" }
+      {
+        "ps": "مخ",
+        "soft": "makh",
+        "hard": "makh",
+        "en": "face"
+      },
+      {
+        "ps": "سترګې",
+        "soft": "stargē",
+        "hard": "stargē",
+        "en": "eyes"
+      },
+      {
+        "ps": "بورا",
+        "soft": "bōrā",
+        "hard": "bōrā",
+        "en": "bumblebee (drawn to roses)"
+      },
+      {
+        "ps": "پتنګه",
+        "soft": "patanga",
+        "hard": "patanga",
+        "en": "moth (drawn to candlelight)"
+      }
     ],
     "quiz": {
       "prompt": "Why does the speaker debate between becoming a بورا (bee) or پتنګه (moth)?",
-      "options": ["Because roses attract bees and candles attract moths", "Because they are hungry", "Because it is raining"],
+      "options": [
+        "Because roses attract bees and candles attract moths",
+        "Because they are hungry",
+        "Because it is raining"
+      ],
       "answerIndex": 0,
       "explain": "Classic poetic symmetry linking \"rose face\" → bee and \"candle eyes\" → moth!"
     }
@@ -475,14 +691,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "لاړ شه", "soft": "lāṛ sha", "hard": "lāṛ sha", "en": "go! / head off to" },
-      { "ps": "راوړه", "soft": "rāwṛa", "hard": "rāwṛa", "en": "bring (to me)" },
-      { "ps": "ګودر", "soft": "gūdar", "hard": "gūdar", "en": "village water-spring gathering spot" },
-      { "ps": "درې څلور", "soft": "drē tsalōr", "hard": "drē tsalōr", "en": "three or four" }
+      {
+        "ps": "لاړ شه",
+        "soft": "lāṛ sha",
+        "hard": "lāṛ sha",
+        "en": "go! / head off to"
+      },
+      {
+        "ps": "راوړه",
+        "soft": "rāwṛa",
+        "hard": "rāwṛa",
+        "en": "bring (to me)"
+      },
+      {
+        "ps": "ګودر",
+        "soft": "gūdar",
+        "hard": "gūdar",
+        "en": "village water-spring gathering spot"
+      },
+      {
+        "ps": "درې څلور",
+        "soft": "drē tsalōr",
+        "hard": "drē tsalōr",
+        "en": "three or four"
+      }
     ],
     "quiz": {
       "prompt": "What two gifts does the famous chorus ask to be brought back from Peshawar?",
-      "options": ["A black shirt and 3–4 fresh flowers", "Tea and a horse", "A book and a pen"],
+      "options": [
+        "A black shirt and 3–4 fresh flowers",
+        "Tea and a horse",
+        "A book and a pen"
+      ],
       "answerIndex": 0,
       "explain": "کمیس تور (black shirt) + تازه تازه ګلونه درې څلور (3–4 fresh flowers)!"
     }
@@ -519,14 +759,38 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "سر", "soft": "sar", "hard": "sar", "en": "head" },
-      { "ps": "سامان", "soft": "sāmān", "hard": "sāmān", "en": "goods / belongings" },
-      { "ps": "ځار", "soft": "dzār", "hard": "dzār", "en": "sacrificed / devoted" },
-      { "ps": "جانان", "soft": "jānān", "hard": "jānān", "en": "beloved (often the Divine in Sufi verse)" }
+      {
+        "ps": "سر",
+        "soft": "sar",
+        "hard": "sar",
+        "en": "head"
+      },
+      {
+        "ps": "سامان",
+        "soft": "sāmān",
+        "hard": "sāmān",
+        "en": "goods / belongings"
+      },
+      {
+        "ps": "ځار",
+        "soft": "dzār",
+        "hard": "dzār",
+        "en": "sacrificed / devoted"
+      },
+      {
+        "ps": "جانان",
+        "soft": "jānān",
+        "hard": "jānān",
+        "en": "beloved (often the Divine in Sufi verse)"
+      }
     ],
     "quiz": {
       "prompt": "What poetic trick makes this sung ghazal feel so catchy and rhythmic?",
-      "options": ["The two halves reverse order in line 2", "It uses numbers 1–10", "Every word rhymes with water"],
+      "options": [
+        "The two halves reverse order in line 2",
+        "It uses numbers 1–10",
+        "Every word rhymes with water"
+      ],
       "answerIndex": 0,
       "explain": "Mirroring (A B / B A) makes classical kalam easy to chant and remember aloud!"
     }
@@ -579,16 +843,312 @@
       }
     ],
     "vocabNotes": [
-      { "ps": "بې وفا", "soft": "bē-wafā", "hard": "bē-wafā", "en": "unfaithful / fleeting" },
-      { "ps": "بې بقا", "soft": "bē-baqā", "hard": "bē-baqā", "en": "impermanent" },
-      { "ps": "خندا", "soft": "khandā", "hard": "khandā", "en": "laughter" },
-      { "ps": "ژړا", "soft": "žaṛā", "hard": "žaṛā", "en": "tears / weeping" }
+      {
+        "ps": "بې وفا",
+        "soft": "bē-wafā",
+        "hard": "bē-wafā",
+        "en": "unfaithful / fleeting"
+      },
+      {
+        "ps": "بې بقا",
+        "soft": "bē-baqā",
+        "hard": "bē-baqā",
+        "en": "impermanent"
+      },
+      {
+        "ps": "خندا",
+        "soft": "khandā",
+        "hard": "khandā",
+        "en": "laughter"
+      },
+      {
+        "ps": "ژړا",
+        "soft": "žaṛā",
+        "hard": "žaṛā",
+        "en": "tears / weeping"
+      }
     ],
     "quiz": {
       "prompt": "Which pair of opposite emotions appears in lines 3 and 4?",
-      "options": ["خندا (laughter) & ژړا (tears)", "ګرم (hot) & سوړ (cold)", "لوی (big) & کوچنی (small)"],
+      "options": [
+        "خندا (laughter) & ژړا (tears)",
+        "ګرم (hot) & سوړ (cold)",
+        "لوی (big) & کوچنی (small)"
+      ],
       "answerIndex": 0,
       "explain": "خندا (khandā) = laughter and ژړا (žaṛā) = weeping/tears!"
+    }
+  },
+  {
+    "id": "poet-rahman-know-self",
+    "order": 13,
+    "category": "Rahman Baba",
+    "form": "Ghazal Couplet",
+    "icon": "🪞",
+    "title": "Know Yourself",
+    "psTitle": "له ځانه خبر",
+    "author": "Rahman Baba",
+    "era": "17th c. (c. 1653–1711)",
+    "theme": "Humility & Self-Knowledge",
+    "sourceNote": "Public domain · Diwan-e-Rahman Baba (Kamil & Momand edition)",
+    "culturalNote": "One of Rahman Baba's punchiest wisdom lines — notice the gentle rhyme between ملک (malik, king) and هلک (halak, young child)!",
+    "lines": [
+      {
+        "id": "pr-ks-1",
+        "ps": "که په قطع د تمام جهان ملک یې",
+        "soft": "ka pa qat'a da tamām jahān malik yē",
+        "hard": "ka pa qat'a da tamām jahān malik yē",
+        "en": "Even if you were king of the entire world,",
+        "audio": "audio/poetry/pr-ks-1.mp3"
+      },
+      {
+        "id": "pr-ks-2",
+        "ps": "چې له ځانه خبر نه یې لا هلک یې",
+        "soft": "chē lə dzāna khabar na yē lā halak yē",
+        "hard": "chē lə dzāna khabar na yē lā halak yē",
+        "en": "If you do not know yourself, you are still a child.",
+        "audio": "audio/poetry/pr-ks-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      {
+        "ps": "جهان",
+        "soft": "jahān",
+        "hard": "jahān",
+        "en": "world / universe"
+      },
+      {
+        "ps": "ملک",
+        "soft": "malik",
+        "hard": "malik",
+        "en": "king / ruler"
+      },
+      {
+        "ps": "خبر",
+        "soft": "khabar",
+        "hard": "khabar",
+        "en": "aware / informed"
+      },
+      {
+        "ps": "هلک",
+        "soft": "halak",
+        "hard": "halak",
+        "en": "boy / child"
+      }
+    ],
+    "quiz": {
+      "prompt": "What does هلک (halak) mean in Rahman Baba's couplet?",
+      "options": [
+        "Child / boy",
+        "Mountain",
+        "Crown"
+      ],
+      "answerIndex": 0,
+      "explain": "هلک (halak) means child/boy — contrasted with ملک (king)!"
+    }
+  },
+  {
+    "id": "poet-rahman-kindness",
+    "order": 14,
+    "category": "Rahman Baba",
+    "form": "Ghazal Couplet",
+    "icon": "🕊️",
+    "title": "Do No Harm to Anyone",
+    "psTitle": "راشه مه کوه له چا سره جفا",
+    "author": "Rahman Baba",
+    "era": "17th c. (c. 1653–1711)",
+    "theme": "Compassion & Time",
+    "sourceNote": "Public domain · Diwan-e-Rahman Baba (Kamil & Momand edition)",
+    "culturalNote": "Notice the crisp imperative verb pair: راشه (come!) and مه کوه (do not do!). A great real-world grammar pattern.",
+    "lines": [
+      {
+        "id": "pr-kd-1",
+        "ps": "راشه مه کوه له چا سره جفا",
+        "soft": "rāsha ma kawa lə chā sara jafā",
+        "hard": "rāsha ma kawa lə chā sara jafā",
+        "en": "Come, do no cruelty to anyone;",
+        "audio": "audio/poetry/pr-kd-1.mp3"
+      },
+      {
+        "id": "pr-kd-2",
+        "ps": "لنډ ژوندون دې ضایع کېږي بې وفا",
+        "soft": "lanḍ žwandūn dē zāyi' kēžī bē-wafā",
+        "hard": "lanḍ žwandūn dē zāyi' kēgī bē-wafā",
+        "en": "Your short life slips away, faithless one.",
+        "audio": "audio/poetry/pr-kd-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      {
+        "ps": "راشه",
+        "soft": "rāsha",
+        "hard": "rāsha",
+        "en": "come!"
+      },
+      {
+        "ps": "جفا",
+        "soft": "jafā",
+        "hard": "jafā",
+        "en": "cruelty / harshness"
+      },
+      {
+        "ps": "لنډ",
+        "soft": "lanḍ",
+        "hard": "lanḍ",
+        "en": "short (with retroflex ډ!)"
+      },
+      {
+        "ps": "ژوندون",
+        "soft": "žwandūn",
+        "hard": "žwandūn",
+        "en": "life / living"
+      }
+    ],
+    "quiz": {
+      "prompt": "What does مه کوه (ma kawa) mean?",
+      "options": [
+        "Do not do!",
+        "Sit down!",
+        "Please eat!"
+      ],
+      "answerIndex": 0,
+      "explain": "Putting مه (ma) before an imperative makes it a negative command: \"don't do!\""
+    }
+  },
+  {
+    "id": "poet-hamid-lamps",
+    "order": 15,
+    "category": "Abdul Hamid",
+    "form": "Classical Ghazal",
+    "icon": "🪔",
+    "title": "Lamps in the Room",
+    "psTitle": "څلوریزې — حمید مومند",
+    "author": "Abdul Hamid Momand",
+    "era": "17th–18th c. (c. 1660–1732)",
+    "theme": "Longing & Hospitality",
+    "sourceNote": "Public domain · Diwan of Abdul Hamid Momand (Mashokhel, Peshawar)",
+    "culturalNote": "Known as the master of delicate imagery (نازک خیالي — nāzuk khayālī), Hamid Baba compares welcoming a beloved guest to placing warm oil lamps (ډیوې) inside one's home.",
+    "lines": [
+      {
+        "id": "ph-lm-1",
+        "ps": "څو ته رادرومې پکې ډیوې ږدې",
+        "soft": "tsō tə rādrōmē pakē ḍīwē ždē",
+        "hard": "tsō tə rādrōmē pakē ḍīwē gdē",
+        "en": "Until you come and place warm lamps inside it,",
+        "audio": "audio/poetry/ph-lm-1.mp3"
+      },
+      {
+        "id": "ph-lm-2",
+        "ps": "غم به کا خونه د حمید میراته",
+        "soft": "gham ba kā khūna da Ḥamīd mīrāta",
+        "hard": "gham ba kā khūna da Ḥamīd mīrāta",
+        "en": "Sorrow will keep the house of Hamid desolate.",
+        "audio": "audio/poetry/ph-lm-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      {
+        "ps": "ډیوې",
+        "soft": "ḍīwē",
+        "hard": "ḍīwē",
+        "en": "lamps (oil lamps)"
+      },
+      {
+        "ps": "ږدې",
+        "soft": "ždē",
+        "hard": "gdē",
+        "en": "you place / set down"
+      },
+      {
+        "ps": "غم",
+        "soft": "gham",
+        "hard": "gham",
+        "en": "sorrow / grief"
+      },
+      {
+        "ps": "خونه",
+        "soft": "khūna",
+        "hard": "khūna",
+        "en": "room / house"
+      }
+    ],
+    "quiz": {
+      "prompt": "What warm image does Abdul Hamid Momand use to welcome his guest?",
+      "options": [
+        "Placing oil lamps (ډیوې) inside the house",
+        "Riding a fast boat",
+        "Buying spices"
+      ],
+      "answerIndex": 0,
+      "explain": "ډیوې (ḍīwē) are glowing clay oil lamps — a symbol of warmth and welcome!"
+    }
+  },
+  {
+    "id": "tappa-child-heart",
+    "order": 16,
+    "category": "Tappas",
+    "form": "Tappa / Landay (9 + 13 syllables)",
+    "icon": "🌻",
+    "title": "My Childlike Heart",
+    "psTitle": "زړه مې هلک دی راته ژاړي",
+    "author": "Traditional Folk (Anonymous)",
+    "era": "Centuries-old oral tradition",
+    "theme": "Innocence & Longing",
+    "sourceNote": "Public domain · Classic Pashto oral tappa / landay",
+    "culturalNote": "One of the sweetest metaphors in Pashto folk poetry: comparing the human heart (زړه) to a curious little child asking for flowers from beyond the garden wall!",
+    "lines": [
+      {
+        "id": "tp-ch-1",
+        "ps": "زړه مې هلک دی راته ژاړي",
+        "soft": "zṛə mē halak day rāta žāṛī",
+        "hard": "zṛə mē halak day rāta žāṛī",
+        "en": "My heart is like a child and cries to me,",
+        "audio": "audio/poetry/tp-ch-1.mp3"
+      },
+      {
+        "id": "tp-ch-2",
+        "ps": "چې رانه غواړي د پردي باغچو ګلونه",
+        "soft": "chē rāna ghwāṛī da pradī bāghchō gulūna",
+        "hard": "chē rāna ghwāṛī da pradī bāghchō gulūna",
+        "en": "Asking me for flowers from a stranger's garden.",
+        "audio": "audio/poetry/tp-ch-2.mp3"
+      }
+    ],
+    "vocabNotes": [
+      {
+        "ps": "زړه",
+        "soft": "zṛə",
+        "hard": "zṛə",
+        "en": "heart"
+      },
+      {
+        "ps": "ژاړي",
+        "soft": "žāṛī",
+        "hard": "žāṛī",
+        "en": "cries / weeps"
+      },
+      {
+        "ps": "غواړي",
+        "soft": "ghwāṛī",
+        "hard": "ghwāṛī",
+        "en": "asks for / wants"
+      },
+      {
+        "ps": "باغچه",
+        "soft": "bāghcha",
+        "hard": "bāghcha",
+        "en": "little garden"
+      }
+    ],
+    "quiz": {
+      "prompt": "What does this tappa compare the human heart (زړه) to?",
+      "options": [
+        "A child asking for flowers",
+        "A tall tree",
+        "A loud drum"
+      ],
+      "answerIndex": 0,
+      "explain": "زړه مې هلک دی — \"My heart is a child!\""
     }
   }
 ]
