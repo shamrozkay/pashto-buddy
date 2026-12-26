@@ -719,6 +719,8 @@ main { flex: 1; padding: 26px 0 60px; }
   border: 1px solid var(--border);
   overflow: hidden;
 }
+.bubble-card .word-card-top { flex-wrap: wrap; }
+.bubble-card .word-card-top .btn, .tutor-card-actions .btn { white-space: nowrap; flex-shrink: 0; }
 .tutor-visual-banner {
   position: relative;
   margin: -12px -12px 11px;
