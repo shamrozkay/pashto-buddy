@@ -35,6 +35,7 @@
     activeNav: 'home',
     guidedLesson: null,
     pendingQuiz: null,
+    tutorCtx: null,
     messages: []
   };
 
@@ -117,7 +118,10 @@
   // INSTANT ZERO-DELAY MP3 AUDIO ENGINE (Web Audio Buffer Cache)
   // ============================================================
   let audioCtx = null;
+  let masterGain = null;
   let audioUnlocked = false;
+  let sharedAudioEl = null;
+  let playSeq = 0;
   const rawBufferCache = new Map();     // url -> Promise<ArrayBuffer>
   const decodedCache = new Map();       // url -> AudioBuffer
   let activeSource = null;              // current BufferSource
@@ -128,9 +132,35 @@
   function ensureAudioCtx() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
+      if (AC) {
+        audioCtx = new AC();
+        try {
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 1.0;
+          masterGain.connect(audioCtx.destination);
+        } catch {
+          masterGain = null;
+        }
+      }
     }
     return audioCtx;
+  }
+
+  function getOutputNode(ctx) {
+    return masterGain || ctx.destination;
+  }
+
+  function getSharedAudioEl() {
+    if (!sharedAudioEl) {
+      const a = document.createElement('audio');
+      a.setAttribute('playsinline', '');
+      a.setAttribute('webkit-playsinline', '');
+      a.preload = 'auto';
+      a.muted = false;
+      a.volume = 1.0;
+      sharedAudioEl = a;
+    }
+    return sharedAudioEl;
   }
 
   let shadowSessionActive = false;
@@ -149,32 +179,56 @@
     } catch {}
     const ctx = ensureAudioCtx();
     if (!ctx) return;
-    if (ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
-    }
-    if (!audioUnlocked && ctx.state === 'running') {
+    if (!audioUnlocked) {
       try {
         const b = ctx.createBuffer(1, 1, 22050);
         const s = ctx.createBufferSource();
         s.buffer = b;
-        s.connect(ctx.destination);
+        s.connect(getOutputNode(ctx));
         s.start(0);
-        audioUnlocked = true;
+        if (ctx.state === 'running') audioUnlocked = true;
       } catch {}
+    }
+    if (ctx.state !== 'running') {
+      ctx.resume().then(() => {
+        if (ctx.state === 'running') audioUnlocked = true;
+      }).catch(() => {});
     }
   }
 
-  async function playRecordedBlob(blob, onDone = null) {
-    unlockAudio();
-    stopCurrentAudio();
+  async function resumeAudioReady(timeoutMs = 300) {
     const ctx = ensureAudioCtx();
+    if (!ctx) return null;
+    if (ctx.state === 'running') return ctx;
+    try {
+      await Promise.race([
+        ctx.resume(),
+        new Promise((resolve) => setTimeout(resolve, timeoutMs))
+      ]);
+    } catch {}
+    return ctx;
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && audioCtx && audioCtx.state !== 'running' && !shadowSessionActive) {
+      audioCtx.resume().catch(() => {});
+    }
+  });
+
+  async function playRecordedBlob(blob, onDone = null) {
+    const seq = ++playSeq;
+    unlockAudio();
+    stopCurrentAudio(false);
+    const ctx = await resumeAudioReady(300);
+    if (seq !== playSeq) return true;
     if (ctx && ctx.state === 'running' && blob) {
       try {
         const arr = await blob.arrayBuffer();
         const buf = await ctx.decodeAudioData(arr.slice(0));
+        if (seq !== playSeq) return true;
         const src = ctx.createBufferSource();
         src.buffer = buf;
-        src.connect(ctx.destination);
+        src.connect(getOutputNode(ctx));
         src.onended = () => {
           if (activeSource === src) activeSource = null;
           if (onDone) onDone();
@@ -187,13 +241,14 @@
     return false;
   }
 
-  function stopCurrentAudio() {
+  function stopCurrentAudio(bumpSeq = true) {
+    if (bumpSeq) playSeq++;
     if (activeSource) {
-      try { activeSource.stop(); } catch {}
+      try { activeSource.onended = null; activeSource.stop(); } catch {}
       activeSource = null;
     }
     if (activeHtmlAudio) {
-      try { activeHtmlAudio.pause(); activeHtmlAudio.currentTime = 0; } catch {}
+      try { activeHtmlAudio.onended = null; activeHtmlAudio.onerror = null; activeHtmlAudio.pause(); activeHtmlAudio.currentTime = 0; } catch {}
       activeHtmlAudio = null;
     }
     if (activeSpeakingChar) {
@@ -259,10 +314,13 @@
     }
   }
 
-  // Play any MP3 clip with instant buffer playback (fallback to HTML5 <audio>)
+  // Play any MP3 clip with instant Web Audio playback (handles iOS 'suspended'/'interrupted')
+  // and safe shared <audio playsinline> fallback.
   async function playClip(url, { rate = 1, label = '', highlightChar = null, onDone = null } = {}) {
+    if (!url) { if (onDone) onDone(); return; }
+    const seq = ++playSeq;
     unlockAudio();
-    stopCurrentAudio();
+    stopCurrentAudio(false);
 
     if (label) showToast(label, rate < 0.9 ? 2600 : 1800);
     if (highlightChar) {
@@ -280,53 +338,68 @@
       if (onDone) onDone();
     };
 
-    const ctx = ensureAudioCtx();
-    // Fast path: already decoded in memory → literally 0ms delay!
-    if (ctx && ctx.state === 'running' && decodedCache.has(url)) {
+    const startBuffer = (ctx, buf) => {
       const src = ctx.createBufferSource();
-      src.buffer = decodedCache.get(url);
+      src.buffer = buf;
       src.playbackRate.value = rate;
-      src.connect(ctx.destination);
+      src.connect(getOutputNode(ctx));
       src.onended = () => {
         if (activeSource === src) activeSource = null;
         done();
       };
       activeSource = src;
       src.start(0);
-      return;
+    };
+
+    // Fast path: AudioContext already running & clip already decoded (0ms delay!)
+    const ctx0 = ensureAudioCtx();
+    if (ctx0 && ctx0.state === 'running' && decodedCache.has(url)) {
+      try {
+        startBuffer(ctx0, decodedCache.get(url));
+        return;
+      } catch {}
     }
 
-    // Second path: decode fetched buffer (cached by browser + Service Worker)
+    // Second path: await AudioContext wake-up (fixes first-tap & iOS 'interrupted'), then decode via fetch()
+    const ctx = await resumeAudioReady(300);
+    if (seq !== playSeq) return;
     if (ctx && ctx.state === 'running') {
       try {
         const buf = await loadAudioBuffer(url);
+        if (seq !== playSeq) return;
         if (buf) {
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          src.playbackRate.value = rate;
-          src.connect(ctx.destination);
-          src.onended = () => {
-            if (activeSource === src) activeSource = null;
-            done();
-          };
-          activeSource = src;
-          src.start(0);
+          startBuffer(ctx, buf);
           return;
         }
       } catch {}
     }
 
-    // Third path: crisp HTML5 <audio> (also preserves pitch at slow 0.72x speed!)
+    // Third path: single shared <audio playsinline> element (SW skips Range requests!)
     try {
-      const a = new Audio(url);
-      a.preservesPitch = true;
+      const a = getSharedAudioEl();
+      a.onended = null;
+      a.onerror = null;
+      a.pause();
+      a.src = url;
+      try { a.preservesPitch = true; } catch {}
       a.playbackRate = rate;
+      a.muted = false;
+      a.volume = 1.0;
       activeHtmlAudio = a;
       a.onended = () => { if (activeHtmlAudio === a) activeHtmlAudio = null; done(); };
-      a.onerror = () => { done(); showToast('Could not load audio file (serve over http/https).'); };
+      a.onerror = () => {
+        if (activeHtmlAudio === a) activeHtmlAudio = null;
+        done();
+        showToast('🔇 Could not play audio — check volume or reload.');
+      };
+      a.load();
       await a.play();
-    } catch {
+    } catch (err) {
+      if (activeHtmlAudio) activeHtmlAudio = null;
       done();
+      if (err?.name === 'NotAllowedError') {
+        showToast('🔇 Sound blocked — tap the speaker button once to enable audio.');
+      }
     }
   }
 
@@ -1572,268 +1645,30 @@
   }
 
   // ============================================================
-  // 4. CHAT TUTOR BOT
+  // 4. CHAT TUTOR BOT (delegates to tutor.js visual memory module)
   // ============================================================
   function introMessage() {
-    if (state.mode === 'toddler') {
-      return { role: 'bot', text: 'Salam little friend! 🥰 Tap **🔊 Hear** on every word — this is **real native Pashto audio** with zero delay! Start like a 2-year-old:', cardId: 'w-salam', follow: 'Type **"salam"** back or tap **Start Toddler Lesson 1** below!' };
-    }
-    if (state.mode === 'explorer') {
-      return { role: 'bot', text: 'Welcome! Ready to speak everyday Pashto? Ask *"How do I say..."*, tap a lesson, or test yourself with **"quiz me"**.', cardId: 'p-stary' };
-    }
-    return { role: 'bot', text: 'خوشحاله یم چې دلته یې! Explore Pashto proverbs, SOV syntax, split ergativity, and dialect differences.', cardId: 'a-drops' };
+    if (window.PashtoTutor?.introMessage) return window.PashtoTutor.introMessage();
+    return { role: 'bot', text: 'Salām! Tap **🔊 Hear** on every word to hear instant native Pashto audio.', cardId: 'w-salam' };
   }
 
   function renderQuickChips() {
-    const sets = {
-      toddler: ['Word of the day', 'Start Toddler Lesson 1', 'Teach me the alphabet', 'Family words', 'Colors', 'Quiz me!'],
-      explorer: ['Word of the day', 'Tell me a tappa', 'Teach me Stage 3', 'Explain SOV order', 'Explain past tense', 'Quiz me!'],
-      scholar: ['Tell me a proverb', 'Rahman Baba poem', 'Traditional song', 'Soft vs Hard dialect', 'Explain past tense', 'Quiz me!']
-    };
-    document.getElementById('quick-chips').innerHTML = (sets[state.mode] || sets.toddler)
-      .map((c) => `<button class="chip" type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join('');
-  }
-
-  function fmtText(s) {
-    return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br/>');
-  }
-
-  function wordCardHtml(id, compact = false) {
-    const w = VOCAB.find((v) => v.id === id);
-    if (!w) return '';
-    const learned = state.mastered.includes(w.id);
-    return `
-      <div class="bubble-card">
-        <div class="word-card-top">
-          <div class="word-card-main">
-            <span style="font-size:1.6rem;">${w.emoji}</span>
-            <div>
-              <div class="ps" style="font-size:1.5rem; font-weight:700;" lang="ps">${esc(w.ps)}</div>
-              <div class="word-tr mono">${esc(tr(w))} <span style="color:var(--ink-subtle);">(${esc(syl(w).join(' • '))})</span></div>
-              <div style="font-weight:700; font-size:0.88rem;">${esc(w.en)}</div>
-            </div>
-          </div>
-          <button class="btn btn-xs btn-primary" data-speak-id="${w.id}" type="button">🔊 Hear</button>
-        </div>
-        ${!compact ? `<div style="font-size:0.8rem; color:var(--ink-muted); margin-top:8px;">💡 ${esc(w.tip)}</div>` : ''}
-        ${!compact && w.exPs ? `<div style="margin-top:6px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center; font-size:0.78rem;"><button class="btn btn-xs" data-speak-ex="${w.id}" type="button">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span></button><span style="color:var(--ink-muted);">${esc(w.exEn)}</span></div>` : ''}
-        <div style="margin-top:8px; text-align:right;">
-          <button class="btn btn-xs ${learned ? 'btn-done' : ''}" data-learn-id="${w.id}" type="button">${learned ? '✓ Learned' : 'Mark learned (+10 XP)'}</button>
-        </div>
-      </div>
-    `;
+    if (window.PashtoTutor?.renderQuickChips) return window.PashtoTutor.renderQuickChips();
   }
 
   function renderChat() {
-    if (!state.messages.length) { state.messages = [introMessage()]; saveState(); }
-    const feed = document.getElementById('chat-feed');
-    feed.innerHTML = state.messages.map((m) => {
-      if (m.role === 'user') return `<div class="msg-row user"><div class="bubble">${esc(m.text)}</div></div>`;
-      return `
-        <div class="msg-row bot">
-          <div class="msg-avatar"><img src="assets/icon-192.png" alt="Pashto Buddy" /></div>
-          <div class="bubble">
-            <div>${fmtText(m.text)}</div>
-            ${m.cardId ? wordCardHtml(m.cardId, !!m.compact) : ''}
-            ${m.extraHtml || ''}
-            ${m.follow ? `<div style="margin-top:8px; font-size:0.8rem; color:var(--ink-muted);">${fmtText(m.follow)}</div>` : ''}
-          </div>
-        </div>
-      `;
-    }).join('');
-    feed.scrollTop = feed.scrollHeight;
-  }
-
-  function pushBot(msg) {
-    state.messages.push({ role: 'bot', ...msg });
-    saveState();
-    renderChat();
+    if (window.PashtoTutor?.renderChat) return window.PashtoTutor.renderChat();
   }
 
   function startChatStage(stageId) {
-    const stage = STAGES.find((s) => s.id === stageId);
-    if (!stage) return;
-    if (stage.isLettersStage) {
-      const sample = ALPHABET.filter((l) => ['ا', 'ب', 'پ', 'ټ', 'ځ', 'څ', 'ډ', 'ړ', 'ښ', 'ږ', 'ڼ', 'ۍ'].includes(l.char));
-      pushBot({
-        text: '🔤 **Tap any letter to hear instant native Pashto audio:**',
-        extraHtml: `<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px;" dir="rtl">${sample.map((l) =>
-          `<button class="btn btn-xs" style="flex-direction:column; padding:8px 4px;" type="button" data-speak-letter="${esc(l.char)}"><span class="ps" style="font-size:1.3rem;" lang="ps">${esc(l.char)}</span><span dir="ltr">${esc(l.name.split(' ')[0])}</span></button>`
-        ).join('')}</div><div style="margin-top:10px;"><button class="btn btn-xs btn-primary" data-nav="alpha" type="button">Open All 44 Letters →</button></div>`
-      });
-      return;
-    }
-    state.guidedLesson = { stageId, index: 0 };
-    saveState();
-    const w = VOCAB.find((v) => v.id === stage.wordIds[0]);
-    pushBot({
-      text: `🎉 **${stage.title}** — Word 1 of ${stage.wordIds.length}! Tap 🔊 and say it out loud:`,
-      cardId: w.id,
-      follow: `Type **"${tr(w)}"** back or **"next"** to continue!`
-    });
+    if (window.PashtoTutor?.startChatStage) return window.PashtoTutor.startChatStage(stageId);
   }
 
   function handleBot(input) {
-    const text = input.trim();
-    const low = text.toLowerCase();
-
-    if (state.pendingQuiz) {
-      const q = VOCAB.find((v) => v.id === state.pendingQuiz.wordId);
-      state.pendingQuiz = null;
-      if (q) {
-        const ok = [q.en.toLowerCase(), q.soft.toLowerCase(), q.hard.toLowerCase(), q.ps].some((a) => a.includes(low) || low.includes(a.split(/[/,\s(]+/)[0])) && low.length >= 2;
-        if (ok) { state.streak++; addXP(15); markMastered(q.id, false); playChime('good'); pushBot({ text: `🎉 **${state.dialect === 'hard' ? 'Ḍēr kha!' : 'Ḍēr ṣha!'}** (+15 XP)`, cardId: q.id, compact: true }); return; }
-        playChime('oops');
-        pushBot({ text: `Nice try! That means **${q.en}** (${tr(q)}).`, cardId: q.id, compact: true });
-        return;
-      }
-    }
-
-    if (state.guidedLesson) {
-      const st = STAGES.find((s) => s.id === state.guidedLesson.stageId);
-      const cur = st && VOCAB.find((v) => v.id === st.wordIds[state.guidedLesson.index]);
-      const isNext = /^(next|skip|more|go|ok|okay|yes|ho)$/i.test(low);
-      const clean = (s) => s.toLowerCase().replace(/[āēīōūṣḥṛṇə]/g, (c) => ({ ā:'a',ē:'e',ī:'i',ō:'o',ū:'u',ṣ:'s',ḥ:'h',ṛ:'r',ṇ:'n',ə:'a' }[c]));
-      const echoed = cur && (low.includes(clean(cur.soft)) || low.includes(clean(cur.hard)) || low.includes(cur.ps));
-      if (isNext || echoed) {
-        if (cur) markMastered(cur.id, false);
-        state.streak++; addXP(echoed ? 12 : 5); playChime('good');
-        const nextIdx = state.guidedLesson.index + 1;
-        if (nextIdx >= st.wordIds.length) {
-          state.guidedLesson = null; saveState();
-          pushBot({ text: `🏆 **Stage complete!** You finished **${st.title}**!` });
-          return;
-        }
-        state.guidedLesson.index = nextIdx; saveState();
-        const nw = VOCAB.find((v) => v.id === st.wordIds[nextIdx]);
-        pushBot({ text: `${echoed ? '🌟 Awesome! (+12 XP)\n' : ''}Word ${nextIdx + 1} of ${st.wordIds.length}:`, cardId: nw.id, follow: `Type **"${tr(nw)}"** or **"next"**!` });
-        return;
-      }
-    }
-
-    if (/(start toddler|lesson 1|stage 1|2 year old|baby)/.test(low)) return startChatStage(1);
-    if (/(stage 2|lesson 2)/.test(low)) return startChatStage(2);
-    if (/(stage 3|lesson 3|polite)/.test(low)) return startChatStage(3);
-    if (/(alphabet|alphab|abc|alif|letter|script|stage 4)/.test(low)) return startChatStage(4);
-    if (/(stage 5|lesson 5)/.test(low)) return startChatStage(5);
-    if (/(word of the day|today's word|daily word|wotd)/.test(low)) {
-      const e = getActiveWotd();
-      const w = VOCAB.find((v) => v.id === e.wordId);
-      const poem = POETRY.find((p) => p.id === e.poetryId);
-      const dlg = DIALOGUES.find((d) => d.id === e.dlgId);
-      if (w) {
-        return pushBot({
-          text: `📅 **Word of the Day:**`,
-          cardId: w.id,
-          extraHtml: `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">${poem ? `<button class="btn btn-xs btn-primary" data-open-poetry="${esc(poem.id)}" type="button">${poem.icon} Poem: ${esc(poem.title)} →</button>` : ''}${dlg ? `<button class="btn btn-xs" data-open-dlg="${esc(dlg.id)}" type="button">${dlg.icon} Dialogue: ${esc(dlg.title)} →</button>` : ''}</div>`
-        });
-      }
-    }
-    if (/(tappa|landay|lunday|folk couplet)/.test(low) && POETRY.length) {
-      const pool = POETRY.filter((p) => p.category === 'Tappas');
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      if (pick) return pushBot({
-        text: `⛰️ **Classic Pashto Tappa / Landay:**\n**${pick.title}** (*${pick.form}*)`,
-        extraHtml: `<div class="bubble-card"><div class="ps" style="font-size:1.25rem; font-weight:700; line-height:1.7;" dir="rtl" lang="ps">${pick.lines.map((l) => esc(l.ps)).join('<br/>')}</div><div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">${pick.lines.map((l) => esc(l.en)).join(' ')}</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"><button class="btn btn-xs btn-primary" data-play-url="${esc(pick.lines[0].audio)}" data-play-label="${esc(pick.title)}" type="button">🔊 Hear Line 1</button><button class="btn btn-xs" data-open-poetry="${esc(pick.id)}" type="button">Open Full Tappa →</button></div></div>`
-      });
-    }
-    if (/(song|sing|larsha|pekhawar|kalam)/.test(low) && POETRY.length) {
-      const pool = POETRY.filter((p) => p.category === 'Folk Songs');
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      if (pick) return pushBot({
-        text: `🎶 **Traditional Pashto Folk Song / Kalam:**\n**${pick.title}** — *${pick.author}*`,
-        extraHtml: `<div class="bubble-card"><div class="ps" style="font-size:1.22rem; font-weight:700; line-height:1.7;" dir="rtl" lang="ps">${pick.lines.slice(0, 2).map((l) => esc(l.ps)).join('<br/>')}</div><div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">${pick.lines.slice(0, 2).map((l) => esc(l.en)).join(' ')}</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"><button class="btn btn-xs btn-primary" data-play-url="${esc(pick.lines[0].audio)}" data-play-label="${esc(pick.title)}" type="button">🔊 Recite Line 1</button><button class="btn btn-xs" data-open-poetry="${esc(pick.id)}" type="button">Open Full Piece →</button></div></div>`
-      });
-    }
-    if (/(poem|poetry|rahman|khushal|ghazal|verse)/.test(low) && POETRY.length) {
-      const pool = low.includes('khushal')
-        ? POETRY.filter((p) => p.category === 'Khushal Khan')
-        : POETRY.filter((p) => p.category === 'Rahman Baba' || p.category === 'Khushal Khan');
-      const pick = pool[Math.floor(Math.random() * pool.length)] || POETRY[0];
-      return pushBot({
-        text: `🌹 **${pick.author}** — *${pick.title}*`,
-        extraHtml: `<div class="bubble-card"><div class="ps" style="font-size:1.25rem; font-weight:700; line-height:1.7;" dir="rtl" lang="ps">${pick.lines.slice(0, 2).map((l) => esc(l.ps)).join('<br/>')}</div><div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">${pick.lines.slice(0, 2).map((l) => esc(l.en)).join(' ')}</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"><button class="btn btn-xs btn-primary" data-play-url="${esc(pick.lines[0].audio)}" data-play-label="${esc(pick.title)}" type="button">🔊 Hear Line 1</button><button class="btn btn-xs" data-open-poetry="${esc(pick.id)}" type="button">Open Full Poem →</button></div></div>`
-      });
-    }
-    if (/(proverb|matal|stage 6)/.test(low)) {
-      const p = VOCAB.filter((v) => v.stage === 6);
-      const pick = p[Math.floor(Math.random() * p.length)];
-      return pushBot({ text: '📜 **Pashto proverb (*matal*):**', cardId: pick.id });
-    }
-    if (/(color|colour)/.test(low)) {
-      const items = VOCAB.filter((v) => v.cat === 'Colors');
-      return pushBot({ text: '🎨 **Colors in Pashto:**', extraHtml: `<div class="words-grid" style="margin-top:8px;">${items.map((w) => `<button class="btn btn-sm" style="justify-content:space-between;" data-speak-id="${w.id}" type="button"><span>${w.emoji} ${esc(w.en)}</span><span class="ps" lang="ps">${esc(w.ps)}</span></button>`).join('')}</div>` });
-    }
-    if (/(number|count|1 to 10)/.test(low)) {
-      const items = VOCAB.filter((v) => v.cat === 'Numbers');
-      return pushBot({ text: '🔢 **Numbers 1 to 10:**', extraHtml: `<div class="words-grid" style="margin-top:8px;">${items.map((w) => `<button class="btn btn-sm" style="justify-content:space-between;" data-speak-id="${w.id}" type="button"><span>${w.emoji} ${esc(tr(w))}</span><span class="ps" lang="ps">${esc(w.ps)}</span></button>`).join('')}</div>` });
-    }
-    if (/(family|mama|papa|sister|brother)/.test(low)) {
-      const items = VOCAB.filter((v) => ['w-mor', 'w-plar', 'w-wror', 'w-khor'].includes(v.id));
-      return pushBot({ text: '👨‍👩‍👧‍👦 **Family words:**', extraHtml: `<div class="words-grid" style="margin-top:8px;">${items.map((w) => `<button class="btn btn-sm" style="justify-content:space-between;" data-speak-id="${w.id}" type="button"><span>${w.emoji} ${esc(w.en.split('/')[0])}</span><span class="ps" lang="ps">${esc(w.ps)}</span></button>`).join('')}</div>` });
-    }
-    if (/(past tense|ergative)/.test(low)) {
-      return pushBot({ text: '🧠 **Past Tense Secret (Split Ergativity):**\nIn past tense with an object, **زه → ما** ("by me"), and the verb matches the **object**!\n• *ما مڼه وخوړه* = By me, the apple (fem.) was eaten.\n• *ما کتاب ولوست* = By me, the book (masc.) was read.', cardId: 'g-ergative', compact: true, extraHtml: '<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-open-gram="gram-ergative" type="button">Open Past Tense Grammar Lesson →</button></div>' });
-    }
-    if (/(story|stories|tale|fable|nasruddin|rabbit)/.test(low) && STORIES.length) {
-      const pick = STORIES[Math.floor(Math.random() * STORIES.length)];
-      return pushBot({
-        text: `📖 **Short Story:** **${pick.title}** (*${pick.level}*) — ${pick.summary}`,
-        extraHtml: `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;"><button class="btn btn-xs btn-primary" data-open-story="${esc(pick.id)}" type="button">${pick.icon} Read &amp; Listen →</button><button class="btn btn-xs" data-nav="stories" type="button">All ${STORIES.length} Stories</button></div>`
-      });
-    }
-    if (/(verb|conjugat)/.test(low) && VERBS.length) {
-      return pushBot({
-        text: `⚡ **Interactive Verb Conjugator (${VERBS.length} core verbs):** Practice Present, Past (ergative!), Future **به**, and Commands!`,
-        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" id="bot-open-verbs" data-nav="grammar" type="button">Open Verb Conjugator →</button></div>`
-      });
-    }
-    if (/(search|dictionary|lookup|find word)/.test(low)) {
-      return pushBot({
-        text: '🔍 Press **Ctrl/Cmd+K** (or **`/`**) anytime — or tap the **Search** button in the top bar — to search all letters, words, verbs, grammar, stories, dialogues, and poetry!',
-        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" onclick="window.PashtoExtras?.openSearch('')" type="button">🔍 Open Dictionary Search</button></div>`
-      });
-    }
-    if (/(trace|writing|write|draw|handwrit)/.test(low)) {
-      return pushBot({
-        text: '✍️ Trace any of the **44 Pashto letters** across Alone, Start, Middle, and End shapes on our touch canvas!',
-        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-trace-char="ا" type="button">✍️ Open Tracing Canvas</button></div>`
-      });
-    }
-    if (/(backup|export|import|print|sheet)/.test(low)) {
-      return pushBot({
-        text: '💾 Back up your XP, streaks & SM-2 queue as JSON or a Share Code — or print alphabet tracing & flashcard sheets — from **Backup & Print**!',
-        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" onclick="window.PashtoExtras?.openToolsModal?.()" type="button">💾 Open Backup &amp; Print</button></div>`
-      });
-    }
-    if (/(sov|word order|grammar|pronoun|gender|plural|future|postposition)/.test(low)) {
-      return pushBot({ text: '🧩 **Pashto Grammar Hub** covers Gender & Plurals, Pronouns, Present Tense, SOV Questions, Split Ergativity, Future `به`, and Sandwich Phrases!', cardId: 'g-drink', compact: true, extraHtml: '<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-nav="grammar" type="button">Open Grammar Guide (7 Lessons) →</button></div>' });
-    }
-    if (/(dialect|soft|hard|kandahar|peshawar|pakhto)/.test(low)) {
-      return pushBot({ text: '🗺️ **Soft (Paṣhtō) vs Hard (Pakhtō):**\n• **ښ** → Soft: **ṣh** (*Paṣhtō*) · Hard: **kh** (*Pakhtō*)\n• **ږ** → Soft: **ž** (*shpaž*) · Hard: **g** (*shpag*)\nToggle anytime in the top bar! (Audio clips use Afghan standard `ps-AF-LatifaNeural` / `ps-AF-GulNawazNeural`.)', cardId: 'w-kha', compact: true });
-    }
-    if (/(quiz|test)/.test(low)) {
-      const pool = state.mode === 'toddler' ? VOCAB.filter((v) => v.stage === 1) : VOCAB;
-      const q = pool[Math.floor(Math.random() * pool.length)];
-      state.pendingQuiz = { wordId: q.id }; saveState();
-      return pushBot({
-        text: '🎯 **Mini-Quiz!** What does this word mean?',
-        extraHtml: `<div class="bubble-card" style="display:flex; justify-content:space-between; align-items:center;"><div><div class="ps" style="font-size:1.7rem; font-weight:700;" lang="ps">${esc(q.ps)}</div><div class="mono word-tr">${esc(tr(q))}</div></div><button class="btn btn-xs btn-primary" data-speak-id="${q.id}" type="button">🔊 Hear</button></div>`,
-        follow: 'Type the English meaning below!'
-      });
-    }
-    if (/^(hi|hey|hello|salam|salaam|سلام)/.test(low)) {
-      return pushBot({ text: '**Salām! Stəṛay ma shē!** 🤗 ("May you not be tired!")', cardId: 'p-stary', compact: true });
-    }
-
-    const q = low.replace(/^(how (do i|to) say|what is|meaning of|translate|teach me)\s+/g, '').replace(/\s*(in pashto|\?|!|\.)+$/g, '').trim();
-    const hit = VOCAB.find((w) => w.en.toLowerCase().includes(q) || w.soft.toLowerCase().includes(q) || w.hard.toLowerCase().includes(q) || w.ps === q);
-    if (hit && q.length >= 2) {
-      addXP(3);
-      return pushBot({ text: `Here is **${hit.en}** in Pashto:`, cardId: hit.id });
-    }
-    pushBot({ text: `I know ${VOCAB.length} words & proverbs, ${ALPHABET.length} letters, ${GRAMMAR.length} grammar lessons, ${VERBS.length} verbs, ${STORIES.length} stories, ${DIALOGUES.length} dialogues, and ${POETRY.length} poems, tappas & songs! Try **"Word of the day"**, **"story"**, **"verbs"**, **"trace"**, **"Rahman Baba poem"**, or **"Quiz me!"**` });
+    if (window.PashtoTutor?.handleBot) return window.PashtoTutor.handleBot(input);
   }
+
+  // (Legacy bot logic moved to tutor.js for visual memory cards, roleplays & context memory)
 
   // ============================================================
   // 5. FLASHCARDS — SM-2 SPACED REPETITION
@@ -2379,8 +2214,8 @@
   // ============================================================
   // GLOBAL EVENTS & BOOT
   // ============================================================
-  document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-  document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+  document.addEventListener('pointerdown', unlockAudio, { passive: true });
+  document.addEventListener('touchstart', unlockAudio, { passive: true });
 
   document.addEventListener('click', (e) => {
     const navBtn = e.target.closest('[data-nav]');
@@ -2526,7 +2361,10 @@
   }
 
   document.getElementById('chat-form').onsubmit = (e) => { e.preventDefault(); submitChat(document.getElementById('chat-input').value); };
-  document.getElementById('clear-chat-btn').onclick = () => { state.guidedLesson = null; state.pendingQuiz = null; state.messages = [introMessage()]; saveState(); renderChat(); };
+  document.getElementById('clear-chat-btn').onclick = () => {
+    if (window.PashtoTutor?.clearChat) { window.PashtoTutor.clearChat(); return; }
+    state.guidedLesson = null; state.pendingQuiz = null; state.messages = [introMessage()]; saveState(); renderChat();
+  };
 
   const wotdNextBtn = document.getElementById('wotd-next-btn');
   if (wotdNextBtn) wotdNextBtn.onclick = () => { wotdOffset = (wotdOffset + 1) % WOTD_CURATED.length; renderWotd(); };
@@ -2534,6 +2372,7 @@
   document.getElementById('voice-toggle').onclick = () => {
     state.voice = state.voice === 'male' ? 'female' : 'male';
     saveState(); updateHeader();
+    window.PashtoTutor?.onVoiceOrDialectChange?.();
     showToast(state.voice === 'male' ? '👨 Voice: GulNawaz (male)' : '👩 Voice: Latifa (female)');
     preloadAlphabetAudio(true);
     const sample = VOCAB.find((v) => v.id === 'w-salam');
@@ -2548,7 +2387,7 @@
     if (state.activeNav === 'grammar') renderGrammar();
     if (state.activeNav === 'dialogues') renderDialogues();
     if (state.activeNav === 'poetry') renderPoetry();
-    if (state.activeNav === 'chat') renderChat();
+    if (state.activeNav === 'chat') window.PashtoTutor?.onVoiceOrDialectChange?.();
     if (state.activeNav === 'cards') renderFlashcard();
     window.PashtoExtras?.onDialectChange?.();
     showToast(state.dialect === 'hard' ? 'Dialect: Hard · Pakhtō (kh/g)' : 'Dialect: Soft · Paṣhtō (ṣh/ž)');
@@ -2591,7 +2430,7 @@
     stopPoetryPlay();
     window.PashtoExtras?.stopStoryPlay?.();
     window.PashtoExtras?.stopHandsFree?.();
-    state = { ...defaultState, theme: state.theme, voice: state.voice, dailyLog: {}, favorites: [], tracedLetters: [], masteredStories: [], messages: [] };
+    state = { ...defaultState, theme: state.theme, voice: state.voice, dailyLog: {}, favorites: [], tracedLetters: [], masteredStories: [], tutorCtx: null, messages: [] };
     saveState();
     updateHeader();
     navigate('home');
@@ -2643,6 +2482,7 @@
     renderCards,
     renderHome,
     renderWotd,
+    getActiveWotd,
     renderQuiz,
     showQuizFb,
     exitQuiz,
@@ -2672,6 +2512,7 @@
       GRAMMAR = grammar; DIALOGUES = dialogues; POETRY = poetry; STORIES = stories; VERBS = verbs; AUDIO_META = meta;
       cardDeck = buildSmartDeck();
       updateHeader();
+      window.PashtoTutor?.init?.();
       navigate(state.activeNav || 'home');
       window.PashtoExtras?.init?.();
       // Quietly pre-warm active voice's 44 tiny letter MP3s (~196KB!) for zero-delay taps!

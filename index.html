@@ -297,11 +297,11 @@
       </section>
 
       <!-- ============ 4. CHAT TUTOR ============ -->
-      <section id="view-chat" class="view hidden" aria-label="Interactive Pashto Chat Tutor">
+      <section id="view-chat" class="view hidden" aria-label="Interactive Visual Pashto Tutor">
         <div class="section-head">
           <div>
-            <h2>Pashto Tutor Bot</h2>
-            <p>Practice one word at a time, ask "How do I say…?", explore grammar, poems, tappas, or play an in-chat mini-quiz.</p>
+            <h2>Pashto Tutor (<span class="ps" lang="ps">ښوونکی</span>)</h2>
+            <p>Practice with visual memory cards, real-life roleplays, letter breakdowns, picture quizzes, and instant native voice shadowing.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <button class="chip mode-btn" data-mode="toddler" type="button">🍼 Age 2</button>
@@ -312,11 +312,12 @@
         </div>
 
         <div class="chat-shell">
+          <div class="tutor-persona-bar" id="tutor-persona-bar"></div>
           <div class="card chat-feed" id="chat-feed"></div>
           <div class="filter-strip" id="quick-chips"></div>
           <form class="chat-form" id="chat-form">
             <input class="chat-input" id="chat-input" type="text" autocomplete="off"
-              placeholder="Try 'word of the day', 'poem', 'tappa', 'song', 'past tense', or 'quiz me'…" />
+              placeholder="Ask 'How do I say tea?', 'roleplay', 'picture quiz', 'spell it', 'story', or 'past tense'…" />
             <button class="btn btn-primary" type="submit">Send</button>
           </form>
         </div>
@@ -454,5 +455,6 @@
 
   <script src="app.js"></script>
   <script src="extras.js"></script>
+  <script src="tutor.js"></script>
 </body>
 </html>

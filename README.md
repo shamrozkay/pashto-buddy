@@ -10,9 +10,10 @@ pashto-buddy/
 ├── styles.css              # Warm parchment, lapis-teal & saffron design system (Light + Dark + Print)
 ├── app.js                  # Instant Web Audio MP3 buffer engine, SM-2 SRS, Tutor, Dialogues, Poetry & Quiz
 ├── extras.js               # Tracing, Shadowing, Search, Stories, Verbs, Dictation, Hands-Free, Badges & Backup modal
+├── tutor.js                # Visual Memory Tutor (Ustāza Latifa / Ustāz GulNawaz, roleplays, picture quiz)
 ├── manifest.json           # PWA manifest for iPhone/Android home-screen installation
-├── sw.js                   # Offline Service Worker (caches app + both native voice packs)
-├── assets/                 # Custom mascot icon (192/512/favicon) & hero illustration
+├── sw.js                   # Offline Service Worker (caches app + illustrations + both native voice packs)
+├── assets/                 # Custom mascot icon, hero illustration & assets/tutor/ storybook scene cards
 ├── data/                   # Clean, reusable JSON curriculum (drop into ANY app!)
 │   ├── alphabet.json       # All 44 Pashto letters, shapes, sounds, dialect tips & MP3 paths
 │   ├── vocab.json          # 271 words, verbs, pronouns, connectors, phrases & proverbs with MP3 paths
