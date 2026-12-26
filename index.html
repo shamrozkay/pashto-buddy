@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pashto Buddy — Learn Pashto from Baby Steps to Fluent</title>
-  <meta name="description" content="A warm, interactive Pashto learning website and PWA with instant dual-voice native audio for all 44 letters, 205 words & proverbs, grammar, verb conjugator, 4 stories, 10 dialogues, 16 poems/tappas/songs, letter tracing, voice shadowing, global search, and SM-2 flashcards." />
+  <meta name="description" content="A warm, interactive Pashto learning website and PWA with instant dual-voice native audio for all 44 letters, 271 words & proverbs, 20 sentence builders, grammar, verb conjugator, 4 stories, 10 dialogues, 16 poems/tappas/songs, letter tracing, voice shadowing, global search, and SM-2 flashcards." />
   <meta name="theme-color" content="#19607a" />
   <meta property="og:title" content="Pashto Buddy — Learn Pashto from Baby Steps to Fluent" />
-  <meta property="og:description" content="Learn Pashto with instant native audio: 44-letter tracing, 205 words & proverbs, short stories, verb conjugator, dialogues, Rahman Baba poetry, dictation quiz, and SM-2 flashcards." />
+  <meta property="og:description" content="Learn Pashto with instant native audio: 44-letter tracing, 271 words & proverbs, short stories, verb conjugator, dialogues, Rahman Baba poetry, dictation quiz, and SM-2 flashcards." />
   <meta property="og:image" content="assets/hero.jpg" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
@@ -62,7 +62,6 @@
         <button class="nav-link" data-nav="chat" role="tab" aria-selected="false" type="button">Tutor</button>
         <button class="nav-link" data-nav="cards" role="tab" aria-selected="false" type="button">Cards<span class="nav-due-badge hidden" id="nav-due-badge">0</span></button>
         <button class="nav-link" data-nav="quiz" role="tab" aria-selected="false" type="button">Quiz</button>
-        <button class="nav-link" data-nav="deploy" role="tab" aria-selected="false" type="button">App &amp; Data</button>
       </nav>
     </div>
   </header>
@@ -80,7 +79,7 @@
               <span class="ps" lang="ps">پښتو په مینه او اسانۍ زده کړئ</span>
             </h1>
             <p class="hero-desc">
-              Start with a 2-year-old's first words (Mama, Papa, water, hello), hear every single letter of the 44-letter alphabet with instant studio-quality native Pashto MP3 audio, and grow all the way to fluent grammar, daily phrases, and classic proverbs.
+              Start with a 2-year-old's first words (Mama, Papa, water, hello), hear every single letter of the 44-letter alphabet with instant studio-quality native Pashto MP3 audio, and grow all the way to fluent grammar, sentence building, and classic proverbs.
             </p>
             <div class="hero-ctas">
               <button class="btn btn-primary" data-action="start-toddler" type="button">🍼 Start Baby Steps (Age 2)</button>
@@ -88,8 +87,8 @@
             </div>
             <div class="hero-metrics">
               <div class="metric-item"><strong id="metric-alpha">44</strong><span>Alphabet letters w/ MP3</span></div>
-              <div class="metric-item"><strong id="metric-vocab">205</strong><span>Words, phrases &amp; proverbs</span></div>
-              <div class="metric-item"><strong id="metric-clips">577</strong><span>Dual-voice audio clips</span></div>
+              <div class="metric-item"><strong id="metric-vocab">271</strong><span>Words, phrases &amp; proverbs</span></div>
+              <div class="metric-item"><strong id="metric-clips">719</strong><span>Dual-voice audio clips</span></div>
               <div class="metric-item"><strong id="metric-grammar">7</strong><span>Grammar + 8 verbs</span></div>
             </div>
           </div>
@@ -97,8 +96,8 @@
           <div class="hero-art-wrap">
             <img src="assets/hero.jpg" alt="Warm sunlit Afghan courtyard with Hindu Kush mountains, brass teapot, pomegranates, and an open storybook" width="1280" height="720" />
             <div class="hero-caption">
-              <div><strong>Warm, playful &amp; built to deploy</strong><br/><span>Clean JSON data + MP3 audio ready for Web, iOS &amp; Android.</span></div>
-              <button class="btn btn-sm btn-accent" data-nav="deploy" type="button">App Kit →</button>
+              <div><strong>Warm, playful &amp; offline ready</strong><br/><span>44 letters, 271 words, 20 sentence builders, stories &amp; poetry.</span></div>
+              <button class="btn btn-sm btn-accent" data-nav="stories" type="button">Stories →</button>
             </div>
           </div>
         </div>
@@ -155,14 +154,17 @@
           <div class="stage-grid" id="home-stages"></div>
         </div>
 
-        <!-- Open Data / Deploy Callout -->
+        <!-- Sentence Builder & Study Tools Callout -->
         <div class="home-block">
           <div class="card card-pad" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
             <div>
-              <h2 class="home-block-title" style="margin-bottom:4px;">Ready to deploy or build a mobile app?</h2>
-              <p class="home-block-sub" style="margin:0;">Every word, letter, stage, story, verb, and MP3 clip lives cleanly inside <span class="mono">data/*.json</span> and <span class="mono">audio/*.mp3</span> — ready for Netlify, Vercel, Flutter, React Native, or Capacitor.</p>
+              <h2 class="home-block-title" style="margin-bottom:4px;">Ready to build real Pashto sentences?</h2>
+              <p class="home-block-sub" style="margin:0;">Practice <strong>271 words</strong> including pronouns, question words, connectors, and action verbs across <strong>20 audio sentence-builder challenges</strong>.</p>
             </div>
-            <button class="btn btn-primary" data-nav="deploy" type="button">Open App &amp; Data →</button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-primary" data-nav="quiz" type="button">🧩 Build Sentences →</button>
+              <button class="btn" id="home-tools-btn" type="button">💾 Backup &amp; Print</button>
+            </div>
           </div>
         </div>
       </section>
@@ -327,7 +329,7 @@
             <h2>Flashcards · SM-2 Review</h2>
             <p>Missed words return automatically in 2–3 cards and stay in your Due queue. Keys: <span class="mono">Space</span> flip · <span class="mono">1–4</span> rate · <span class="mono">←/→</span> move.</p>
           </div>
-          <div class="mono" style="font-size:0.82rem; color:var(--ink-muted);" id="card-stats">0/205 mastered</div>
+          <div class="mono" style="font-size:0.82rem; color:var(--ink-muted);" id="card-stats">0/271 mastered</div>
         </div>
 
         <div class="srs-stats" id="srs-stats-bar">
@@ -423,103 +425,6 @@
         <div class="card quiz-arena hidden" id="quiz-arena"></div>
       </section>
 
-      <!-- ============ 7. DEPLOY & BUILD APP GUIDE ============ -->
-      <section id="view-deploy" class="view hidden" aria-label="Deployment, Data Backup, and App Developer Guide">
-        <div class="section-head">
-          <div>
-            <h2>App Kit, Backup &amp; Printable Sheets</h2>
-            <p>All <span id="deploy-clip-count">1070</span> dual-voice MP3 clips and 9 clean JSON packs live separately from the UI — back up your progress, print study sheets, or build an Android/iOS app.</p>
-          </div>
-        </div>
-
-        <div class="guide-grid" style="margin-bottom:16px;">
-          <article class="card card-pad">
-            <h3 style="margin:0 0 6px;">💾 Backup &amp; Restore Progress</h3>
-            <p style="margin:0 0 10px; font-size:0.85rem; color:var(--ink-muted);">Transfer your XP, streaks, heatmap, favorites, and SM-2 schedule between phones or browsers.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="btn btn-sm btn-primary" id="backup-export-btn" type="button">⬇ Export JSON Backup</button>
-              <button class="btn btn-sm" id="backup-code-btn" type="button">📋 Copy Share Code</button>
-              <label class="btn btn-sm" style="cursor:pointer;">
-                ⬆ Import JSON
-                <input id="backup-import-file" type="file" accept="application/json" class="hidden" />
-              </label>
-              <button class="btn btn-sm" id="backup-paste-btn" type="button">Paste Code</button>
-            </div>
-          </article>
-
-          <article class="card card-pad">
-            <h3 style="margin:0 0 6px;">🖨️ Printable Study Sheets</h3>
-            <p style="margin:0 0 10px; font-size:0.85rem; color:var(--ink-muted);">Clean black-on-white layouts for kids, parents, and classroom practice (save as PDF or print directly).</p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="btn btn-sm btn-primary" id="print-alpha-btn" type="button">Alphabet Tracing Sheet</button>
-              <button class="btn btn-sm" id="print-vocab-btn" type="button">First 40 Flashcards</button>
-              <button class="btn btn-sm" id="print-favs-btn" type="button">My Favorites Sheet</button>
-            </div>
-          </article>
-        </div>
-
-        <div class="card card-pad" style="margin-bottom:16px;">
-          <h3 style="margin:0 0 4px;">1. Export &amp; Reuse Your Structured Data</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">All 9 JSON files include exact relative paths to each MP3 clip (<span class="mono">audioLetter</span>, <span class="mono">audioWord</span>, <span class="mono">audioExample</span>, <span class="mono">audioSentence</span>, <span class="mono">audio</span>, <span class="mono">sampleAudio</span>) — drop them straight into Flutter, React Native, Swift, or Kotlin.</p>
-          <div class="data-links" id="data-links"></div>
-        </div>
-
-        <div class="guide-grid">
-          <article class="card card-pad">
-            <h3 style="margin:0 0 6px;">2. Deploy Website Free (2 Minutes)</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">No build step required! Just drag &amp; drop the <span class="mono">pashto-buddy/</span> folder onto:</p>
-            <ul style="font-size:0.85rem; padding-left:18px; margin:10px 0 0; color:var(--ink-muted);">
-              <li><strong>Netlify Drop:</strong> app.netlify.com/drop → drag folder → instant HTTPS link!</li>
-              <li><strong>Vercel / Cloudflare Pages:</strong> Connect your GitHub repo → Output dir: <span class="mono">.</span></li>
-              <li><strong>GitHub Pages:</strong> Push folder to <span class="mono">main</span> → Settings → Pages → Deploy from root.</li>
-            </ul>
-            <p style="margin:10px 0 0; font-size:0.8rem; color:var(--ink-muted);">Tip: Always open over HTTPS (not <span class="mono">file://</span>) so <span class="mono">fetch()</span>, instant audio caching, mic shadowing, and offline PWA mode work properly.</p>
-          </article>
-
-          <article class="card card-pad">
-            <h3 style="margin:0 0 6px;">3. Install on Phone as an App (PWA)</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">This project already includes <span class="mono">manifest.json</span> + <span class="mono">sw.js</span> + app icons:</p>
-            <ul style="font-size:0.85rem; padding-left:18px; margin:10px 0 0; color:var(--ink-muted);">
-              <li><strong>iPhone (Safari):</strong> Open your deployed link → Share → <em>Add to Home Screen</em>.</li>
-              <li><strong>Android (Chrome):</strong> Open link → Menu (⋮) → <em>Install app</em> / <em>Add to Home screen</em>.</li>
-            </ul>
-            <p style="margin:10px 0 0; font-size:0.8rem; color:var(--ink-muted);">Once opened once, the Service Worker caches all MP3 audio files for offline, instant-tap playback!</p>
-          </article>
-
-          <article class="card card-pad">
-            <h3 style="margin:0 0 6px;">4. Publish to Play Store / App Store</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">Wrap this exact website into a native app with <strong>Capacitor</strong> — or use the JSON + MP3 pack in Flutter/React Native:</p>
-            <pre class="code-block">npm init -y
-npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios
-npx cap init "Pashto Buddy" com.yourname.pashtobuddy --web-dir .
-npx cap add android
-npx cap add ios
-npx cap sync</pre>
-          </article>
-
-          <article class="card card-pad">
-            <h3 style="margin:0 0 6px;">5. Add Words or Regenerate Both Voices</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">Edit any JSON inside <span class="mono">data/</span> (<span class="mono">vocab</span>, <span class="mono">grammar</span>, <span class="mono">dialogues</span>, <span class="mono">poetry</span>, <span class="mono">stories</span>, <span class="mono">verbs</span>) and regenerate both female (<span class="mono">audio/</span>) and male (<span class="mono">audio_male/</span>) packs in one command:</p>
-            <pre class="code-block">pip install edge-tts
-python3 scripts/generate_audio.py --both-voices</pre>
-          </article>
-        </div>
-
-        <div class="card card-pad" style="margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-          <div style="font-size:0.85rem; color:var(--ink-muted);">
-            <strong>Progress data</strong> (including SM-2 review schedules, favorites &amp; streak calendar) is stored privately in <span class="mono">localStorage</span> on this device.
-          </div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <button class="btn btn-sm" id="reset-prompt-btn" type="button" style="color:var(--danger);">Reset Progress</button>
-            <span id="reset-confirm-bar" class="hidden" style="display:inline-flex; gap:6px; align-items:center; font-size:0.8rem;">
-              Sure?
-              <button class="btn btn-xs btn-accent" id="reset-confirm-btn" type="button">Yes, reset</button>
-              <button class="btn btn-xs" id="reset-cancel-btn" type="button">Cancel</button>
-            </span>
-          </div>
-        </div>
-      </section>
-
     </div>
   </main>
 
@@ -538,7 +443,7 @@ python3 scripts/generate_audio.py --both-voices</pre>
         <button data-nav="poetry" type="button">Poetry &amp; Songs</button>
         <button data-nav="cards" type="button">SM-2 Cards</button>
         <button data-nav="chat" type="button">Tutor Bot</button>
-        <button data-nav="deploy" type="button">App &amp; Data</button>
+        <button id="footer-tools-btn" type="button">Backup &amp; Print</button>
       </div>
     </div>
   </footer>

@@ -362,5 +362,399 @@
       }
     ],
     "audioSentence": "audio/examples/sent-10.mp3"
+  },
+  {
+    "id": "sent-11",
+    "en": "I want hot tea",
+    "hint": "Subject + adjective + tea + want (غواړم)",
+    "tokens": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I"
+      },
+      {
+        "ps": "ګرمه",
+        "soft": "garma",
+        "hard": "garma",
+        "en": "hot (fem.)"
+      },
+      {
+        "ps": "چای",
+        "soft": "chāy",
+        "hard": "chāy",
+        "en": "tea"
+      },
+      {
+        "ps": "غواړم",
+        "soft": "ghwāṛam",
+        "hard": "ghwāṛam",
+        "en": "want"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "خورم",
+        "soft": "khōram",
+        "hard": "khōram",
+        "en": "eat"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-11.mp3"
+  },
+  {
+    "id": "sent-12",
+    "en": "Where are you going?",
+    "hint": "Question word چېرته goes right before the verb!",
+    "tokens": [
+      {
+        "ps": "ته",
+        "soft": "tə",
+        "hard": "tə",
+        "en": "you"
+      },
+      {
+        "ps": "چېرته",
+        "soft": "chērta",
+        "hard": "chērta",
+        "en": "where"
+      },
+      {
+        "ps": "ځې؟",
+        "soft": "dzē?",
+        "hard": "dzē?",
+        "en": "go (you)?"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "ځم",
+        "soft": "dzəm",
+        "hard": "dzəm",
+        "en": "go (I)"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-12.mp3"
+  },
+  {
+    "id": "sent-13",
+    "en": "My friend is coming today",
+    "hint": "Possessive (زما) + noun + time (نن) + verb!",
+    "tokens": [
+      {
+        "ps": "زما",
+        "soft": "zmā",
+        "hard": "zmā",
+        "en": "my"
+      },
+      {
+        "ps": "دوست",
+        "soft": "dōst",
+        "hard": "dōst",
+        "en": "friend"
+      },
+      {
+        "ps": "نن",
+        "soft": "nan",
+        "hard": "nan",
+        "en": "today"
+      },
+      {
+        "ps": "راځي",
+        "soft": "rādzī",
+        "hard": "rādzī",
+        "en": "is coming"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "ستا",
+        "soft": "stā",
+        "hard": "stā",
+        "en": "your"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-13.mp3"
+  },
+  {
+    "id": "sent-14",
+    "en": "We go to school every day",
+    "hint": "Place + ته ('to') sits before the verb ځو!",
+    "tokens": [
+      {
+        "ps": "موږ",
+        "soft": "mūž",
+        "hard": "mūg",
+        "en": "we"
+      },
+      {
+        "ps": "هره ورځ",
+        "soft": "hara wradz",
+        "hard": "hara wradz",
+        "en": "every day"
+      },
+      {
+        "ps": "ښوونځي ته",
+        "soft": "ṣhōwandzī ta",
+        "hard": "khōwandzī ta",
+        "en": "to school"
+      },
+      {
+        "ps": "ځو",
+        "soft": "dzū",
+        "hard": "dzū",
+        "en": "go (we)"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "راځي",
+        "soft": "rādzī",
+        "hard": "rādzī",
+        "en": "comes"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-14.mp3"
+  },
+  {
+    "id": "sent-15",
+    "en": "I speak in Pashto",
+    "hint": "په پښتو = in Pashto · خبرې کوم = I speak!",
+    "tokens": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I"
+      },
+      {
+        "ps": "په پښتو",
+        "soft": "pa paṣhtō",
+        "hard": "pa pakhtō",
+        "en": "in Pashto"
+      },
+      {
+        "ps": "خبرې کوم",
+        "soft": "khabarē kawəm",
+        "hard": "khabarē kawəm",
+        "en": "speak"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "لولم",
+        "soft": "lwalam",
+        "hard": "lwalam",
+        "en": "read"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-15.mp3"
+  },
+  {
+    "id": "sent-16",
+    "en": "Please give me water",
+    "hint": "ما ته = to me · راکړه = give (toward me)!",
+    "tokens": [
+      {
+        "ps": "مهرباني،",
+        "soft": "mihrabānī,",
+        "hard": "mihrabānī,",
+        "en": "please"
+      },
+      {
+        "ps": "ما ته",
+        "soft": "mā ta",
+        "hard": "mā ta",
+        "en": "to me"
+      },
+      {
+        "ps": "اوبه",
+        "soft": "ōbə",
+        "hard": "ōbə",
+        "en": "water"
+      },
+      {
+        "ps": "راکړه",
+        "soft": "rākṛa",
+        "hard": "rākṛa",
+        "en": "give me"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "راوړه",
+        "soft": "rāwṛa",
+        "hard": "rāwṛa",
+        "en": "bring"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-16.mp3"
+  },
+  {
+    "id": "sent-17",
+    "en": "What is your work?",
+    "hint": "ستا کار ('your work') + څه ('what') + دی ('is')!",
+    "tokens": [
+      {
+        "ps": "ستا",
+        "soft": "stā",
+        "hard": "stā",
+        "en": "your"
+      },
+      {
+        "ps": "کار",
+        "soft": "kār",
+        "hard": "kār",
+        "en": "work"
+      },
+      {
+        "ps": "څه",
+        "soft": "tsə",
+        "hard": "tsə",
+        "en": "what"
+      },
+      {
+        "ps": "دی؟",
+        "soft": "day?",
+        "hard": "day?",
+        "en": "is?"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "څوک",
+        "soft": "tsōk",
+        "hard": "tsōk",
+        "en": "who"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-17.mp3"
+  },
+  {
+    "id": "sent-18",
+    "en": "I am helping you",
+    "hint": "ستا سره = with you · مرسته کوم = I help!",
+    "tokens": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I"
+      },
+      {
+        "ps": "ستا سره",
+        "soft": "stā sara",
+        "hard": "stā sara",
+        "en": "with you"
+      },
+      {
+        "ps": "مرسته",
+        "soft": "marasta",
+        "hard": "marasta",
+        "en": "help"
+      },
+      {
+        "ps": "کوم",
+        "soft": "kawəm",
+        "hard": "kawəm",
+        "en": "do/make"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "خبره",
+        "soft": "khabara",
+        "hard": "khabara",
+        "en": "talk/word"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-18.mp3"
+  },
+  {
+    "id": "sent-19",
+    "en": "I am reading a new book now",
+    "hint": "Time (اوس) + adjective (نوی) + object (کتاب) + verb!",
+    "tokens": [
+      {
+        "ps": "زه",
+        "soft": "zə",
+        "hard": "zə",
+        "en": "I"
+      },
+      {
+        "ps": "اوس",
+        "soft": "ōs",
+        "hard": "ōs",
+        "en": "now"
+      },
+      {
+        "ps": "نوی کتاب",
+        "soft": "naway kitāb",
+        "hard": "naway kitāb",
+        "en": "new book"
+      },
+      {
+        "ps": "لولم",
+        "soft": "lwalam",
+        "hard": "lwalam",
+        "en": "am reading"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "لیکم",
+        "soft": "līkam",
+        "hard": "līkam",
+        "en": "am writing"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-19.mp3"
+  },
+  {
+    "id": "sent-20",
+    "en": "Tomorrow we will go to the bazaar",
+    "hint": "Future marker به comes right after the first phrase (سبا به)!",
+    "tokens": [
+      {
+        "ps": "سبا",
+        "soft": "sabā",
+        "hard": "sabā",
+        "en": "tomorrow"
+      },
+      {
+        "ps": "به",
+        "soft": "ba",
+        "hard": "ba",
+        "en": "will"
+      },
+      {
+        "ps": "موږ",
+        "soft": "mūž",
+        "hard": "mūg",
+        "en": "we"
+      },
+      {
+        "ps": "بازار ته",
+        "soft": "bāzār ta",
+        "hard": "bāzār ta",
+        "en": "to the bazaar"
+      },
+      {
+        "ps": "لاړ شو",
+        "soft": "lāṛ shū",
+        "hard": "lāṛ shū",
+        "en": "go"
+      }
+    ],
+    "distractors": [
+      {
+        "ps": "پرون",
+        "soft": "parūn",
+        "hard": "parūn",
+        "en": "yesterday"
+      }
+    ],
+    "audioSentence": "audio/examples/sent-20.mp3"
   }
 ]

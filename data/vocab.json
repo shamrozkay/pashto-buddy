@@ -5125,5 +5125,1651 @@
     "exEn": "",
     "audioWord": "audio/words/kn-snow.mp3",
     "audioExample": null
+  },
+  {
+    "id": "pp-zma",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "🙋",
+    "ps": "زما",
+    "soft": "zmā",
+    "hard": "zmā",
+    "sylSoft": [
+      "ZMĀ"
+    ],
+    "sylHard": [
+      "ZMĀ"
+    ],
+    "en": "My / Mine",
+    "tip": "Put زما right before any noun: زما کتاب (my book), زما کور (my house).",
+    "exPs": "زما کور نږدې دی",
+    "exSoft": "zmā kōr niždē day",
+    "exHard": "zmā kōr nigdē day",
+    "exEn": "My house is nearby.",
+    "audioWord": "audio/words/pp-zma.mp3",
+    "audioExample": "audio/examples/pp-zma.mp3"
+  },
+  {
+    "id": "pp-sta",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "👉",
+    "ps": "ستا",
+    "soft": "stā",
+    "hard": "stā",
+    "sylSoft": [
+      "STĀ"
+    ],
+    "sylHard": [
+      "STĀ"
+    ],
+    "en": "Your / Yours (sg.)",
+    "tip": "Singular friendly 'your' — used with family, friends, or kids.",
+    "exPs": "ستا نوم څه دی؟",
+    "exSoft": "stā nūm tsə day?",
+    "exHard": "stā nūm tsə day?",
+    "exEn": "What is your name?",
+    "audioWord": "audio/words/pp-sta.mp3",
+    "audioExample": "audio/examples/pp-sta.mp3"
+  },
+  {
+    "id": "pp-dahagha",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "🧑",
+    "ps": "د هغه",
+    "soft": "da haghə",
+    "hard": "da haghə",
+    "sylSoft": [
+      "da",
+      "HA",
+      "ghə"
+    ],
+    "sylHard": [
+      "da",
+      "HA",
+      "ghə"
+    ],
+    "en": "His",
+    "tip": "Literally 'of him'. Combine with any noun: د هغه نوم (his name).",
+    "exPs": "د هغه کتاب نوی دی",
+    "exSoft": "da haghə kitāb naway day",
+    "exHard": "da haghə kitāb naway day",
+    "exEn": "His book is new.",
+    "audioWord": "audio/words/pp-dahagha.mp3",
+    "audioExample": "audio/examples/pp-dahagha.mp3"
+  },
+  {
+    "id": "pp-dahaghe",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "👩",
+    "ps": "د هغې",
+    "soft": "da haghē",
+    "hard": "da haghē",
+    "sylSoft": [
+      "da",
+      "HA",
+      "ghē"
+    ],
+    "sylHard": [
+      "da",
+      "HA",
+      "ghē"
+    ],
+    "en": "Her / Hers",
+    "tip": "Notice the long -ē ending (ې) marks feminine 'her'!",
+    "exPs": "د هغې غږ ډېر خوږ دی",
+    "exSoft": "da haghē ghaž ḍēr khōž day",
+    "exHard": "da haghē ghag ḍēr khōg day",
+    "exEn": "Her voice is very sweet.",
+    "audioWord": "audio/words/pp-dahaghe.mp3",
+    "audioExample": "audio/examples/pp-dahaghe.mp3"
+  },
+  {
+    "id": "pp-zmuzh",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "👨‍👩‍👧",
+    "ps": "زموږ",
+    "soft": "zmūž",
+    "hard": "zmūg",
+    "sylSoft": [
+      "ZMŪŽ"
+    ],
+    "sylHard": [
+      "ZMŪG"
+    ],
+    "en": "Our / Ours",
+    "tip": "Classic Soft/Hard pair! Soft ends in -ž, Hard ends in -g.",
+    "exPs": "زموږ کور لوی دی",
+    "exSoft": "zmūž kōr lōy day",
+    "exHard": "zmūg kōr lōy day",
+    "exEn": "Our house is big.",
+    "audioWord": "audio/words/pp-zmuzh.mp3",
+    "audioExample": "audio/examples/pp-zmuzh.mp3"
+  },
+  {
+    "id": "pp-staso",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "🤝",
+    "ps": "ستاسو",
+    "soft": "stāsō",
+    "hard": "stāsō",
+    "sylSoft": [
+      "STĀ",
+      "sō"
+    ],
+    "sylHard": [
+      "STĀ",
+      "sō"
+    ],
+    "en": "Your / Yours (pl. / polite)",
+    "tip": "Use ستاسو to show respect to elders, teachers, or groups.",
+    "exPs": "ستاسو کور چېرته دی؟",
+    "exSoft": "stāsō kōr chērta day?",
+    "exHard": "stāsō kōr chērta day?",
+    "exEn": "Where is your house?",
+    "audioWord": "audio/words/pp-staso.mp3",
+    "audioExample": "audio/examples/pp-staso.mp3"
+  },
+  {
+    "id": "pp-daduy",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "👥",
+    "ps": "د دوی",
+    "soft": "da dūy",
+    "hard": "da dūy",
+    "sylSoft": [
+      "da",
+      "DŪY"
+    ],
+    "sylHard": [
+      "da",
+      "DŪY"
+    ],
+    "en": "Their / Theirs",
+    "tip": "Literally 'of them'. Use before nouns to show possession.",
+    "exPs": "د دوی باغ شین دی",
+    "exSoft": "da dūy bāgh shīn day",
+    "exHard": "da dūy bāgh shīn day",
+    "exEn": "Their garden is green.",
+    "audioWord": "audio/words/pp-daduy.mp3",
+    "audioExample": "audio/examples/pp-daduy.mp3"
+  },
+  {
+    "id": "pp-da",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "👇",
+    "ps": "دا",
+    "soft": "dā",
+    "hard": "dā",
+    "sylSoft": [
+      "DĀ"
+    ],
+    "sylHard": [
+      "DĀ"
+    ],
+    "en": "This / These",
+    "tip": "Point at anything nearby and say دا!",
+    "exPs": "دا زما قلم دی",
+    "exSoft": "dā zmā qalam day",
+    "exHard": "dā zmā qalam day",
+    "exEn": "This is my pen.",
+    "audioWord": "audio/words/pp-da.mp3",
+    "audioExample": "audio/examples/pp-da.mp3"
+  },
+  {
+    "id": "pp-hagha",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "👉",
+    "ps": "هغه",
+    "soft": "haghə",
+    "hard": "haghə",
+    "sylSoft": [
+      "HA",
+      "ghə"
+    ],
+    "sylHard": [
+      "HA",
+      "ghə"
+    ],
+    "en": "That / He / She",
+    "tip": "Double-duty word! Means both 'he/she' and 'that (over there)'.",
+    "exPs": "هغه زما دوست دی",
+    "exSoft": "haghə zmā dōst day",
+    "exHard": "haghə zmā dōst day",
+    "exEn": "He is my friend.",
+    "audioWord": "audio/words/pp-hagha.mp3",
+    "audioExample": "audio/examples/pp-hagha.mp3"
+  },
+  {
+    "id": "pp-khpal",
+    "stage": 5,
+    "cat": "Pronouns & Possessives",
+    "emoji": "💛",
+    "ps": "خپل",
+    "soft": "khpəl",
+    "hard": "khpəl",
+    "sylSoft": [
+      "KHPƏL"
+    ],
+    "sylHard": [
+      "KHPƏL"
+    ],
+    "en": "One's own",
+    "tip": "Always points back to the sentence subject: زه خپل کور ته ځم (I go to my own home).",
+    "exPs": "زه خپل کتاب لولم",
+    "exSoft": "zə khpəl kitāb lwalam",
+    "exHard": "zə khpəl kitāb lwalam",
+    "exEn": "I read my own book.",
+    "audioWord": "audio/words/pp-khpal.mp3",
+    "audioExample": "audio/examples/pp-khpal.mp3"
+  },
+  {
+    "id": "q-tsa",
+    "stage": 5,
+    "cat": "Question Words",
+    "emoji": "❓",
+    "ps": "څه",
+    "soft": "tsə",
+    "hard": "tsə",
+    "sylSoft": [
+      "TSƏ"
+    ],
+    "sylHard": [
+      "TSƏ"
+    ],
+    "en": "What",
+    "tip": "Starts with unique Pashto letter څ (ts). Very useful daily word!",
+    "exPs": "ته څه غواړې؟",
+    "exSoft": "tə tsə ghwāṛē?",
+    "exHard": "tə tsə ghwāṛē?",
+    "exEn": "What do you want?",
+    "audioWord": "audio/words/q-tsa.mp3",
+    "audioExample": "audio/examples/q-tsa.mp3"
+  },
+  {
+    "id": "q-tsok",
+    "stage": 5,
+    "cat": "Question Words",
+    "emoji": "🧑‍❓",
+    "ps": "څوک",
+    "soft": "tsōk",
+    "hard": "tsōk",
+    "sylSoft": [
+      "TSŌK"
+    ],
+    "sylHard": [
+      "TSŌK"
+    ],
+    "en": "Who",
+    "tip": "Rhymes with 'poke' starting with 'ts'.",
+    "exPs": "هغه څوک دی؟",
+    "exSoft": "haghə tsōk day?",
+    "exHard": "haghə tsōk day?",
+    "exEn": "Who is that?",
+    "audioWord": "audio/words/q-tsok.mp3",
+    "audioExample": "audio/examples/q-tsok.mp3"
+  },
+  {
+    "id": "q-cherta",
+    "stage": 5,
+    "cat": "Question Words",
+    "emoji": "📍",
+    "ps": "چېرته",
+    "soft": "chērta",
+    "hard": "chērta",
+    "sylSoft": [
+      "CHĒR",
+      "ta"
+    ],
+    "sylHard": [
+      "CHĒR",
+      "ta"
+    ],
+    "en": "Where",
+    "tip": "Long ē (ې) right after چ. Put it right before the verb!",
+    "exPs": "ته چېرته ځې؟",
+    "exSoft": "tə chērta dzē?",
+    "exHard": "tə chērta dzē?",
+    "exEn": "Where are you going?",
+    "audioWord": "audio/words/q-cherta.mp3",
+    "audioExample": "audio/examples/q-cherta.mp3"
+  },
+  {
+    "id": "q-kala",
+    "stage": 5,
+    "cat": "Question Words",
+    "emoji": "🗓️",
+    "ps": "کله",
+    "soft": "kala",
+    "hard": "kala",
+    "sylSoft": [
+      "KA",
+      "la"
+    ],
+    "sylHard": [
+      "KA",
+      "la"
+    ],
+    "en": "When",
+    "tip": "Short and crisp — sounds like 'KUH-la'.",
+    "exPs": "ته کله راځې؟",
+    "exSoft": "tə kala rādzē?",
+    "exHard": "tə kala rādzē?",
+    "exEn": "When are you coming?",
+    "audioWord": "audio/words/q-kala.mp3",
+    "audioExample": "audio/examples/q-kala.mp3"
+  },
+  {
+    "id": "q-wale",
+    "stage": 5,
+    "cat": "Question Words",
+    "emoji": "🤔",
+    "ps": "ولې",
+    "soft": "walē",
+    "hard": "walē",
+    "sylSoft": [
+      "wa",
+      "LĒ"
+    ],
+    "sylHard": [
+      "wa",
+      "LĒ"
+    ],
+    "en": "Why",
+    "tip": "Remember the long -ē ending (ې) — never mix with نه (no).",
+    "exPs": "ولې خاندې؟",
+    "exSoft": "walē khāndē?",
+    "exHard": "walē khāndē?",
+    "exEn": "Why are you smiling?",
+    "audioWord": "audio/words/q-wale.mp3",
+    "audioExample": "audio/examples/q-wale.mp3"
+  },
+  {
+    "id": "q-tsanga",
+    "stage": 5,
+    "cat": "Question Words",
+    "emoji": "🙋‍♂️",
+    "ps": "څنګه",
+    "soft": "tsənga",
+    "hard": "tsənga",
+    "sylSoft": [
+      "TSƏN",
+      "ga"
+    ],
+    "sylHard": [
+      "TSƏN",
+      "ga"
+    ],
+    "en": "How",
+    "tip": "The heart of 'How are you?' — ته څنګه یې؟",
+    "exPs": "ته څنګه یې؟",
+    "exSoft": "tə tsənga yē?",
+    "exHard": "tə tsənga yē?",
+    "exEn": "How are you?",
+    "audioWord": "audio/words/q-tsanga.mp3",
+    "audioExample": "audio/examples/q-tsanga.mp3"
+  },
+  {
+    "id": "q-tsomra",
+    "stage": 5,
+    "cat": "Question Words",
+    "emoji": "🔢",
+    "ps": "څومره",
+    "soft": "tsōmra",
+    "hard": "tsōmra",
+    "sylSoft": [
+      "TSŌM",
+      "ra"
+    ],
+    "sylHard": [
+      "TSŌM",
+      "ra"
+    ],
+    "en": "How much / How many",
+    "tip": "Use at the bazaar, kitchen, or asking about time!",
+    "exPs": "دا څومره دی؟",
+    "exSoft": "dā tsōmra day?",
+    "exHard": "dā tsōmra day?",
+    "exEn": "How much is this?",
+    "audioWord": "audio/words/q-tsomra.mp3",
+    "audioExample": "audio/examples/q-tsomra.mp3"
+  },
+  {
+    "id": "q-kum",
+    "stage": 5,
+    "cat": "Question Words",
+    "emoji": "🎯",
+    "ps": "کوم",
+    "soft": "kūm",
+    "hard": "kūm",
+    "sylSoft": [
+      "KŪM"
+    ],
+    "sylHard": [
+      "KŪM"
+    ],
+    "en": "Which",
+    "tip": "Masc. کوم (kūm), Fem. کومه (kūma) — match the noun's gender!",
+    "exPs": "کوم کتاب ښه دی؟",
+    "exSoft": "kūm kitāb ṣha day?",
+    "exHard": "kūm kitāb kha day?",
+    "exEn": "Which book is good?",
+    "audioWord": "audio/words/q-kum.mp3",
+    "audioExample": "audio/examples/q-kum.mp3"
+  },
+  {
+    "id": "vb-ratlal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🏃",
+    "ps": "راتلل",
+    "soft": "rātləl",
+    "hard": "rātləl",
+    "sylSoft": [
+      "RĀT",
+      "ləl"
+    ],
+    "sylHard": [
+      "RĀT",
+      "ləl"
+    ],
+    "en": "To come",
+    "tip": "Prefix را (rā) means 'toward me'. Present: راځم (I come).",
+    "exPs": "زما دوست نن راځي",
+    "exSoft": "zmā dōst nan rādzī",
+    "exHard": "zmā dōst nan rādzī",
+    "exEn": "My friend is coming today.",
+    "audioWord": "audio/words/vb-ratlal.mp3",
+    "audioExample": "audio/examples/vb-ratlal.mp3"
+  },
+  {
+    "id": "vb-kawal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🛠️",
+    "ps": "کول",
+    "soft": "kawəl",
+    "hard": "kawəl",
+    "sylSoft": [
+      "ka",
+      "WƏL"
+    ],
+    "sylHard": [
+      "ka",
+      "WƏL"
+    ],
+    "en": "To do / To make",
+    "tip": "Super-verb! Pair with nouns to make hundreds of verbs: کار کول (work), مرسته کول (help).",
+    "exPs": "زه کار کوم",
+    "exSoft": "zə kār kawəm",
+    "exHard": "zə kār kawəm",
+    "exEn": "I am working.",
+    "audioWord": "audio/words/vb-kawal.mp3",
+    "audioExample": "audio/examples/vb-kawal.mp3"
+  },
+  {
+    "id": "vb-khabare",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "💬",
+    "ps": "خبرې کول",
+    "soft": "khabarē kawəl",
+    "hard": "khabarē kawəl",
+    "sylSoft": [
+      "kha",
+      "BA",
+      "rē"
+    ],
+    "sylHard": [
+      "kha",
+      "BA",
+      "rē"
+    ],
+    "en": "To speak / To talk",
+    "tip": "Literally 'to do words'! Present: زه خبرې کوم (I speak).",
+    "exPs": "زه پښتو خبرې کوم",
+    "exSoft": "zə paṣhtō khabarē kawəm",
+    "exHard": "zə pakhtō khabarē kawəm",
+    "exEn": "I speak Pashto.",
+    "audioWord": "audio/words/vb-khabare.mp3",
+    "audioExample": "audio/examples/vb-khabare.mp3"
+  },
+  {
+    "id": "vb-ghwashtal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🙏",
+    "ps": "غوښتل",
+    "soft": "ghwaṣhtəl",
+    "hard": "ghwakhtəl",
+    "sylSoft": [
+      "GHWAṢH",
+      "təl"
+    ],
+    "sylHard": [
+      "GHWAKH",
+      "təl"
+    ],
+    "en": "To want / To ask for",
+    "tip": "Essential sentence builder! Present: غواړم (I want), غواړې (you want).",
+    "exPs": "زه ګرمه چای غواړم",
+    "exSoft": "zə garma chāy ghwāṛam",
+    "exHard": "zə garma chāy ghwāṛam",
+    "exEn": "I want hot tea.",
+    "audioWord": "audio/words/vb-ghwashtal.mp3",
+    "audioExample": "audio/examples/vb-ghwashtal.mp3"
+  },
+  {
+    "id": "vb-pohedal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "💡",
+    "ps": "پوهېدل",
+    "soft": "pōhēdəl",
+    "hard": "pōhēdəl",
+    "sylSoft": [
+      "pō",
+      "HĒ",
+      "dəl"
+    ],
+    "sylHard": [
+      "pō",
+      "HĒ",
+      "dəl"
+    ],
+    "en": "To understand / To know",
+    "tip": "Say زه پوهېږم (I understand!) or زه نه پوهېږم (I don't understand).",
+    "exPs": "زه اوس پوهېږم",
+    "exSoft": "zə ōs pōhēžam",
+    "exHard": "zə ōs pōhēgam",
+    "exEn": "I understand now.",
+    "audioWord": "audio/words/vb-pohedal.mp3",
+    "audioExample": "audio/examples/vb-pohedal.mp3"
+  },
+  {
+    "id": "vb-weda",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "😴",
+    "ps": "ویده کېدل",
+    "soft": "wīda kēdəl",
+    "hard": "wīda kēdəl",
+    "sylSoft": [
+      "wī",
+      "DA"
+    ],
+    "sylHard": [
+      "wī",
+      "DA"
+    ],
+    "en": "To sleep / fall asleep",
+    "tip": "Literally 'to become asleep'. Present: ویده کېږم.",
+    "exPs": "ماشوم اوس ویده دی",
+    "exSoft": "māshūm ōs wīda day",
+    "exHard": "māshūm ōs wīda day",
+    "exEn": "The baby is asleep now.",
+    "audioWord": "audio/words/vb-weda.mp3",
+    "audioExample": "audio/examples/vb-weda.mp3"
+  },
+  {
+    "id": "vb-patsedal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🌅",
+    "ps": "پاڅېدل",
+    "soft": "pātsēdəl",
+    "hard": "pātsēdəl",
+    "sylSoft": [
+      "pā",
+      "TSĒ",
+      "dəl"
+    ],
+    "sylHard": [
+      "pā",
+      "TSĒ",
+      "dəl"
+    ],
+    "en": "To wake up / stand up",
+    "tip": "Morning routine verb! Contains unique څ (ts).",
+    "exPs": "زه سهار وختي پاڅېږم",
+    "exSoft": "zə sahār wakhtī pātsēžam",
+    "exHard": "zə sahār wakhtī pātsēgam",
+    "exEn": "I wake up early in the morning.",
+    "audioWord": "audio/words/vb-patsedal.mp3",
+    "audioExample": "audio/examples/vb-patsedal.mp3"
+  },
+  {
+    "id": "vb-kenastal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🪑",
+    "ps": "کېناستل",
+    "soft": "kēnāstəl",
+    "hard": "kēnāstəl",
+    "sylSoft": [
+      "kē",
+      "NĀS",
+      "təl"
+    ],
+    "sylHard": [
+      "kē",
+      "NĀS",
+      "təl"
+    ],
+    "en": "To sit down",
+    "tip": "Polite welcome command: کښېنئ / کېنئ (Please sit!).",
+    "exPs": "مهرباني، دلته کېنه",
+    "exSoft": "mihrabānī, dalta kēna",
+    "exHard": "mihrabānī, dalta kēna",
+    "exEn": "Please sit here.",
+    "audioWord": "audio/words/vb-kenastal.mp3",
+    "audioExample": "audio/examples/vb-kenastal.mp3"
+  },
+  {
+    "id": "vb-mazal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🚶",
+    "ps": "مزل کول",
+    "soft": "mazal kawəl",
+    "hard": "mazal kawəl",
+    "sylSoft": [
+      "ma",
+      "ZAL"
+    ],
+    "sylHard": [
+      "ma",
+      "ZAL"
+    ],
+    "en": "To walk / stroll",
+    "tip": "Pair مزل (walk/journey) with کول (to do).",
+    "exPs": "موږ په باغ کې مزل کوو",
+    "exSoft": "mūž pa bāgh kē mazal kawū",
+    "exHard": "mūg pa bāgh kē mazal kawū",
+    "exEn": "We walk in the garden.",
+    "audioWord": "audio/words/vb-mazal.mp3",
+    "audioExample": "audio/examples/vb-mazal.mp3"
+  },
+  {
+    "id": "vb-akhistal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🛍️",
+    "ps": "اخیستل",
+    "soft": "akhīstəl",
+    "hard": "akhīstəl",
+    "sylSoft": [
+      "a",
+      "KHĪS",
+      "təl"
+    ],
+    "sylHard": [
+      "a",
+      "KHĪS",
+      "təl"
+    ],
+    "en": "To buy / To take",
+    "tip": "Bazaar favorite! Present: زه اخلم (I buy/take).",
+    "exPs": "زه ډوډۍ اخلم",
+    "exSoft": "zə ḍōḍəi akhlam",
+    "exHard": "zə ḍōḍəi akhlam",
+    "exEn": "I am buying bread.",
+    "audioWord": "audio/words/vb-akhistal.mp3",
+    "audioExample": "audio/examples/vb-akhistal.mp3"
+  },
+  {
+    "id": "vb-warkawal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🎁",
+    "ps": "ورکول",
+    "soft": "warkawəl",
+    "hard": "warkawəl",
+    "sylSoft": [
+      "war",
+      "ka",
+      "WƏL"
+    ],
+    "sylHard": [
+      "war",
+      "ka",
+      "WƏL"
+    ],
+    "en": "To give (to them)",
+    "tip": "Prefix ور (war) = to them; swap for را (rā) = give to me (راکړه!).",
+    "exPs": "ما ته اوبه راکړه",
+    "exSoft": "mā ta ōbə rākṛa",
+    "exHard": "mā ta ōbə rākṛa",
+    "exEn": "Give me water.",
+    "audioWord": "audio/words/vb-warkawal.mp3",
+    "audioExample": "audio/examples/vb-warkawal.mp3"
+  },
+  {
+    "id": "vb-khwashawal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "❤️",
+    "ps": "خوښول",
+    "soft": "khwaṣhawəl",
+    "hard": "khwakhawəl",
+    "sylSoft": [
+      "khwa",
+      "ṢHA",
+      "wəl"
+    ],
+    "sylHard": [
+      "khwa",
+      "KHA",
+      "wəl"
+    ],
+    "en": "To like / To love",
+    "tip": "Or say زما خوښېږي (It pleases me = I like it)!",
+    "exPs": "زما شنه چای خوښېږي",
+    "exSoft": "zmā shna chāy khwaṣhēžī",
+    "exHard": "zmā shna chāy khwakhēgī",
+    "exEn": "I like green tea.",
+    "audioWord": "audio/words/vb-khwashawal.mp3",
+    "audioExample": "audio/examples/vb-khwashawal.mp3"
+  },
+  {
+    "id": "vb-marasta",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🤲",
+    "ps": "مرسته کول",
+    "soft": "marasta kawəl",
+    "hard": "marasta kawəl",
+    "sylSoft": [
+      "ma",
+      "RAS",
+      "ta"
+    ],
+    "sylHard": [
+      "ma",
+      "RAS",
+      "ta"
+    ],
+    "en": "To help",
+    "tip": "Literally 'to do help' — pair with سره (with): ما سره مرسته وکړه!",
+    "exPs": "زه ستا سره مرسته کوم",
+    "exSoft": "zə stā sara marasta kawəm",
+    "exHard": "zə stā sara marasta kawəm",
+    "exEn": "I am helping you.",
+    "audioWord": "audio/words/vb-marasta.mp3",
+    "audioExample": "audio/examples/vb-marasta.mp3"
+  },
+  {
+    "id": "vb-pakhawal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🍳",
+    "ps": "پخول",
+    "soft": "pakhawəl",
+    "hard": "pakhawəl",
+    "sylSoft": [
+      "pa",
+      "kha",
+      "WƏL"
+    ],
+    "sylHard": [
+      "pa",
+      "kha",
+      "WƏL"
+    ],
+    "en": "To cook",
+    "tip": "Kitchen compound verb! Present: زه ډوډۍ پخوم (I cook food).",
+    "exPs": "مور وریژې پخوي",
+    "exSoft": "mōr wrīžē pakhawī",
+    "exHard": "mōr wrīžē pakhawī",
+    "exEn": "Mother is cooking rice.",
+    "audioWord": "audio/words/vb-pakhawal.mp3",
+    "audioExample": "audio/examples/vb-pakhawal.mp3"
+  },
+  {
+    "id": "vb-khlasawal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🚪",
+    "ps": "خلاصول",
+    "soft": "khlāsawəl",
+    "hard": "khlāsawəl",
+    "sylSoft": [
+      "khlā",
+      "sa",
+      "WƏL"
+    ],
+    "sylHard": [
+      "khlā",
+      "sa",
+      "WƏL"
+    ],
+    "en": "To open",
+    "tip": "Opposite of بندول (to close).",
+    "exPs": "مهرباني، دروازه خلاصه کړه",
+    "exSoft": "mihrabānī, darwāza khlāsa kṛa",
+    "exHard": "mihrabānī, darwāza khlāsa kṛa",
+    "exEn": "Please open the door.",
+    "audioWord": "audio/words/vb-khlasawal.mp3",
+    "audioExample": "audio/examples/vb-khlasawal.mp3"
+  },
+  {
+    "id": "vb-bandawal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🔒",
+    "ps": "بندول",
+    "soft": "bandawəl",
+    "hard": "bandawəl",
+    "sylSoft": [
+      "ban",
+      "da",
+      "WƏL"
+    ],
+    "sylHard": [
+      "ban",
+      "da",
+      "WƏL"
+    ],
+    "en": "To close / turn off",
+    "tip": "Used for doors, windows, books, and lights!",
+    "exPs": "کتاب بند کړه",
+    "exSoft": "kitāb band kṛa",
+    "exHard": "kitāb band kṛa",
+    "exEn": "Close the book.",
+    "audioWord": "audio/words/vb-bandawal.mp3",
+    "audioExample": "audio/examples/vb-bandawal.mp3"
+  },
+  {
+    "id": "vb-rawral",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "📦",
+    "ps": "راوړل",
+    "soft": "rāwṛəl",
+    "hard": "rāwṛəl",
+    "sylSoft": [
+      "RĀW",
+      "ṛəl"
+    ],
+    "sylHard": [
+      "RĀW",
+      "ṛəl"
+    ],
+    "en": "To bring",
+    "tip": "Contains را (toward me) + retroflex ړ (ṛ).",
+    "exPs": "یوه پیاله چای راوړه",
+    "exSoft": "yawa pyāla chāy rāwṛa",
+    "exHard": "yawa pyāla chāy rāwṛa",
+    "exEn": "Bring a cup of tea.",
+    "audioWord": "audio/words/vb-rawral.mp3",
+    "audioExample": "audio/examples/vb-rawral.mp3"
+  },
+  {
+    "id": "vb-zda-kawal",
+    "stage": 5,
+    "cat": "Action Verbs",
+    "emoji": "🎓",
+    "ps": "زده کول",
+    "soft": "zdə kawəl",
+    "hard": "zdə kawəl",
+    "sylSoft": [
+      "ZDƏ",
+      "ka",
+      "WƏL"
+    ],
+    "sylHard": [
+      "ZDƏ",
+      "ka",
+      "WƏL"
+    ],
+    "en": "To learn / To study",
+    "tip": "Say زه پښتو زده کوم every day!",
+    "exPs": "موږ پښتو زده کوو",
+    "exSoft": "mūž paṣhtō zdə kawū",
+    "exHard": "mūg pakhtō zdə kawū",
+    "exEn": "We are learning Pashto.",
+    "audioWord": "audio/words/vb-zda-kawal.mp3",
+    "audioExample": "audio/examples/vb-zda-kawal.mp3"
+  },
+  {
+    "id": "cn-aw",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "➕",
+    "ps": "او",
+    "soft": "aw",
+    "hard": "aw",
+    "sylSoft": [
+      "AW"
+    ],
+    "sylHard": [
+      "AW"
+    ],
+    "en": "And",
+    "tip": "The #1 glue word! Links words and whole sentences.",
+    "exPs": "ډوډۍ او چای",
+    "exSoft": "ḍōḍəi aw chāy",
+    "exHard": "ḍōḍəi aw chāy",
+    "exEn": "Bread and tea.",
+    "audioWord": "audio/words/cn-aw.mp3",
+    "audioExample": "audio/examples/cn-aw.mp3"
+  },
+  {
+    "id": "cn-ya",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "🔀",
+    "ps": "یا",
+    "soft": "yā",
+    "hard": "yā",
+    "sylSoft": [
+      "YĀ"
+    ],
+    "sylHard": [
+      "YĀ"
+    ],
+    "en": "Or",
+    "tip": "Simple choice word: چای یا اوبه؟ (Tea or water?)",
+    "exPs": "چای یا شیدې؟",
+    "exSoft": "chāy yā shēdē?",
+    "exHard": "chāy yā shēdē?",
+    "exEn": "Tea or milk?",
+    "audioWord": "audio/words/cn-ya.mp3",
+    "audioExample": "audio/examples/cn-ya.mp3"
+  },
+  {
+    "id": "cn-kho",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "↩️",
+    "ps": "خو",
+    "soft": "khō",
+    "hard": "khō",
+    "sylSoft": [
+      "KHŌ"
+    ],
+    "sylHard": [
+      "KHŌ"
+    ],
+    "en": "But / However",
+    "tip": "Connects contrasting thoughts smoothly!",
+    "exPs": "سخت دی خو ښه دی",
+    "exSoft": "sakht day khō ṣha day",
+    "exHard": "sakht day khō kha day",
+    "exEn": "It is hard, but good.",
+    "audioWord": "audio/words/cn-kho.mp3",
+    "audioExample": "audio/examples/cn-kho.mp3"
+  },
+  {
+    "id": "cn-che",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "🔗",
+    "ps": "چې",
+    "soft": "chē",
+    "hard": "chē",
+    "sylSoft": [
+      "CHĒ"
+    ],
+    "sylHard": [
+      "CHĒ"
+    ],
+    "en": "That / Which / Who",
+    "tip": "Joins clauses just like English 'that' or 'who'.",
+    "exPs": "خوښ یم چې ته راغلې",
+    "exSoft": "khwaṣh yam chē tə rāghlē",
+    "exHard": "khwakh yam chē tə rāghlē",
+    "exEn": "I am happy that you came.",
+    "audioWord": "audio/words/cn-che.mp3",
+    "audioExample": "audio/examples/cn-che.mp3"
+  },
+  {
+    "id": "cn-zaka",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "💡",
+    "ps": "ځکه چې",
+    "soft": "dzaka chē",
+    "hard": "dzaka chē",
+    "sylSoft": [
+      "DZA",
+      "ka",
+      "CHĒ"
+    ],
+    "sylHard": [
+      "DZA",
+      "ka",
+      "CHĒ"
+    ],
+    "en": "Because",
+    "tip": "Starts with unique Pashto ځ (dz). Answers ولې (why)!",
+    "exPs": "ځکه چې هوا ښه ده",
+    "exSoft": "dzaka chē hawā ṣha da",
+    "exHard": "dzaka chē hawā kha da",
+    "exEn": "Because the weather is nice.",
+    "audioWord": "audio/words/cn-zaka.mp3",
+    "audioExample": "audio/examples/cn-zaka.mp3"
+  },
+  {
+    "id": "cn-ka",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "❓",
+    "ps": "که",
+    "soft": "ka",
+    "hard": "ka",
+    "sylSoft": [
+      "KA"
+    ],
+    "sylHard": [
+      "KA"
+    ],
+    "en": "If",
+    "tip": "Starts any conditional sentence: که ته راشې... (If you come...)",
+    "exPs": "که باران وشي",
+    "exSoft": "ka bārān wushī",
+    "exHard": "ka bārān wushī",
+    "exEn": "If it rains.",
+    "audioWord": "audio/words/cn-ka.mp3",
+    "audioExample": "audio/examples/cn-ka.mp3"
+  },
+  {
+    "id": "cn-pake",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "🥪",
+    "ps": "په کې",
+    "soft": "pa ... kē",
+    "hard": "pa ... kē",
+    "sylSoft": [
+      "pa",
+      "KĒ"
+    ],
+    "sylHard": [
+      "pa",
+      "KĒ"
+    ],
+    "en": "In / Inside (sandwich)",
+    "tip": "Wrap the place noun between په and کې: په کور کې (in the house)!",
+    "exPs": "په کور کې یم",
+    "exSoft": "pa kōr kē yam",
+    "exHard": "pa kōr kē yam",
+    "exEn": "I am in the house.",
+    "audioWord": "audio/words/cn-pake.mp3",
+    "audioExample": "audio/examples/cn-pake.mp3"
+  },
+  {
+    "id": "cn-la-na",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "↩️",
+    "ps": "له څخه",
+    "soft": "lə ... tsəkha",
+    "hard": "lə ... tsəkha",
+    "sylSoft": [
+      "lə",
+      "TSƏ",
+      "kha"
+    ],
+    "sylHard": [
+      "lə",
+      "TSƏ",
+      "kha"
+    ],
+    "en": "From (sandwich)",
+    "tip": "Wrap the origin noun between له and څخه (or نه in speech).",
+    "exPs": "له بازار څخه راځم",
+    "exSoft": "lə bāzār tsəkha rādzəm",
+    "exHard": "lə bāzār tsəkha rādzəm",
+    "exEn": "I am coming from the market.",
+    "audioWord": "audio/words/cn-la-na.mp3",
+    "audioExample": "audio/examples/cn-la-na.mp3"
+  },
+  {
+    "id": "cn-ta",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "➡️",
+    "ps": "ته",
+    "soft": "ta",
+    "hard": "ta",
+    "sylSoft": [
+      "TA"
+    ],
+    "sylHard": [
+      "TA"
+    ],
+    "en": "To / Toward",
+    "tip": "Comes AFTER the noun in Pashto: ښوونځي ته (to school).",
+    "exPs": "بازار ته ځم",
+    "exSoft": "bāzār ta dzəm",
+    "exHard": "bāzār ta dzəm",
+    "exEn": "I am going to the market.",
+    "audioWord": "audio/words/cn-ta.mp3",
+    "audioExample": "audio/examples/cn-ta.mp3"
+  },
+  {
+    "id": "cn-sara",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "🤝",
+    "ps": "سره",
+    "soft": "sara",
+    "hard": "sara",
+    "sylSoft": [
+      "sa",
+      "RA"
+    ],
+    "sylHard": [
+      "sa",
+      "RA"
+    ],
+    "en": "With / Together",
+    "tip": "Comes AFTER the pronoun/noun: ستا سره (with you).",
+    "exPs": "ستا سره ځم",
+    "exSoft": "stā sara dzəm",
+    "exHard": "stā sara dzəm",
+    "exEn": "I am going with you.",
+    "audioWord": "audio/words/cn-sara.mp3",
+    "audioExample": "audio/examples/cn-sara.mp3"
+  },
+  {
+    "id": "cn-bande",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "⬆️",
+    "ps": "باندې",
+    "soft": "bāndē",
+    "hard": "bāndē",
+    "sylSoft": [
+      "BĀN",
+      "dē"
+    ],
+    "sylHard": [
+      "BĀN",
+      "dē"
+    ],
+    "en": "On / Upon",
+    "tip": "Comes after the noun: پر مېز باندې (on the table).",
+    "exPs": "کتاب پر مېز باندې دی",
+    "exSoft": "kitāb par mēz bāndē day",
+    "exHard": "kitāb par mēz bāndē day",
+    "exEn": "The book is on the table.",
+    "audioWord": "audio/words/cn-bande.mp3",
+    "audioExample": "audio/examples/cn-bande.mp3"
+  },
+  {
+    "id": "cn-lande",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "⬇️",
+    "ps": "لاندې",
+    "soft": "lāndē",
+    "hard": "lāndē",
+    "sylSoft": [
+      "LĀN",
+      "dē"
+    ],
+    "sylHard": [
+      "LĀN",
+      "dē"
+    ],
+    "en": "Under / Below",
+    "tip": "Pair with تر (tər): تر ونې لاندې (under the tree).",
+    "exPs": "پيشو تر مېز لاندې ده",
+    "exSoft": "pīshō tər mēz lāndē da",
+    "exHard": "pīshō tər mēz lāndē da",
+    "exEn": "The cat is under the table.",
+    "audioWord": "audio/words/cn-lande.mp3",
+    "audioExample": "audio/examples/cn-lande.mp3"
+  },
+  {
+    "id": "cn-makhke",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "⏮️",
+    "ps": "مخکې",
+    "soft": "makhkē",
+    "hard": "makhkē",
+    "sylSoft": [
+      "MAKH",
+      "kē"
+    ],
+    "sylHard": [
+      "MAKH",
+      "kē"
+    ],
+    "en": "Before / In front",
+    "tip": "Works for both time and place!",
+    "exPs": "له ډوډۍ مخکې لاسونه ومینځه",
+    "exSoft": "lə ḍōḍəi makhkē lāsūna wumīndza",
+    "exHard": "lə ḍōḍəi makhkē lāsūna wumīndza",
+    "exEn": "Wash hands before eating.",
+    "audioWord": "audio/words/cn-makhke.mp3",
+    "audioExample": "audio/examples/cn-makhke.mp3"
+  },
+  {
+    "id": "cn-wrusta",
+    "stage": 6,
+    "cat": "Connectors & Prepositions",
+    "emoji": "⏭️",
+    "ps": "وروسته",
+    "soft": "wrūsta",
+    "hard": "wrūsta",
+    "sylSoft": [
+      "WRŪS",
+      "ta"
+    ],
+    "sylHard": [
+      "WRŪS",
+      "ta"
+    ],
+    "en": "After / Later",
+    "tip": "Great for telling stories and plans: وروسته به راشم (I'll come later).",
+    "exPs": "وروسته به خبرې وکړو",
+    "exSoft": "wrūsta ba khabarē wukṛū",
+    "exHard": "wrūsta ba khabarē wukṛū",
+    "exEn": "We will talk later.",
+    "audioWord": "audio/words/cn-wrusta.mp3",
+    "audioExample": "audio/examples/cn-wrusta.mp3"
+  },
+  {
+    "id": "adv-os",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "⏱️",
+    "ps": "اوس",
+    "soft": "ōs",
+    "hard": "ōs",
+    "sylSoft": [
+      "ŌS"
+    ],
+    "sylHard": [
+      "ŌS"
+    ],
+    "en": "Now",
+    "tip": "Tiny powerhouse word! Put near the start of any sentence.",
+    "exPs": "اوس کور ته ځو",
+    "exSoft": "ōs kōr ta dzū",
+    "exHard": "ōs kōr ta dzū",
+    "exEn": "Now we are going home.",
+    "audioWord": "audio/words/adv-os.mp3",
+    "audioExample": "audio/examples/adv-os.mp3"
+  },
+  {
+    "id": "adv-hamesha",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "♾️",
+    "ps": "همېشه",
+    "soft": "hamēsha",
+    "hard": "hamēsha",
+    "sylSoft": [
+      "ha",
+      "MĒ",
+      "sha"
+    ],
+    "sylHard": [
+      "ha",
+      "MĒ",
+      "sha"
+    ],
+    "en": "Always",
+    "tip": "Short Pashto alternative: تل (təl).",
+    "exPs": "همېشه رښتیا وایه",
+    "exSoft": "hamēsha riṣhtyā wāya",
+    "exHard": "hamēsha rikhtyā wāya",
+    "exEn": "Always tell the truth.",
+    "audioWord": "audio/words/adv-hamesha.mp3",
+    "audioExample": "audio/examples/adv-hamesha.mp3"
+  },
+  {
+    "id": "adv-kale",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "🔄",
+    "ps": "کله کله",
+    "soft": "kala kala",
+    "hard": "kala kala",
+    "sylSoft": [
+      "KA",
+      "la"
+    ],
+    "sylHard": [
+      "KA",
+      "la"
+    ],
+    "en": "Sometimes",
+    "tip": "Doubling کله (when) turns it into 'sometimes'!",
+    "exPs": "زه کله کله چای څښم",
+    "exSoft": "zə kala kala chāy tsṣham",
+    "exHard": "zə kala kala chāy tskham",
+    "exEn": "I sometimes drink tea.",
+    "audioWord": "audio/words/adv-kale.mp3",
+    "audioExample": "audio/examples/adv-kale.mp3"
+  },
+  {
+    "id": "adv-hich",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "🚫",
+    "ps": "هېڅ",
+    "soft": "hēts",
+    "hard": "hēts",
+    "sylSoft": [
+      "HĒTS"
+    ],
+    "sylHard": [
+      "HĒTS"
+    ],
+    "en": "Never / Nothing / At all",
+    "tip": "Pair with نه (not): هېڅ نه دی (It's nothing at all!).",
+    "exPs": "هېڅ پروا نشته",
+    "exSoft": "hēts parwā nishta",
+    "exHard": "hēts parwā nishta",
+    "exEn": "No problem at all!",
+    "audioWord": "audio/words/adv-hich.mp3",
+    "audioExample": "audio/examples/adv-hich.mp3"
+  },
+  {
+    "id": "adv-der",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "⭐",
+    "ps": "ډېر",
+    "soft": "ḍēr",
+    "hard": "ḍēr",
+    "sylSoft": [
+      "ḌĒR"
+    ],
+    "sylHard": [
+      "ḌĒR"
+    ],
+    "en": "Very / Much / Many",
+    "tip": "Masc. ډېر, Fem. ډېره, Plural ډېر — used in ډېر ښه (very good)!",
+    "exPs": "ډېره مننه",
+    "exSoft": "ḍēra manana",
+    "exHard": "ḍēra manana",
+    "exEn": "Thank you very much!",
+    "audioWord": "audio/words/adv-der.mp3",
+    "audioExample": "audio/examples/adv-der.mp3"
+  },
+  {
+    "id": "adv-lag",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "🤏",
+    "ps": "لږ",
+    "soft": "ləž",
+    "hard": "ləg",
+    "sylSoft": [
+      "LƏŽ"
+    ],
+    "sylHard": [
+      "LƏG"
+    ],
+    "en": "A little / A few",
+    "tip": "Soft/Hard showcase! Soft: ləž · Hard: ləg.",
+    "exPs": "زه لږ پښتو پوهېږم",
+    "exSoft": "zə ləž paṣhtō pōhēžam",
+    "exHard": "zə ləg pakhtō pōhēgam",
+    "exEn": "I understand a little Pashto.",
+    "audioWord": "audio/words/adv-lag.mp3",
+    "audioExample": "audio/examples/adv-lag.mp3"
+  },
+  {
+    "id": "adv-dalta",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "📌",
+    "ps": "دلته",
+    "soft": "dalta",
+    "hard": "dalta",
+    "sylSoft": [
+      "DAL",
+      "ta"
+    ],
+    "sylHard": [
+      "DAL",
+      "ta"
+    ],
+    "en": "Here",
+    "tip": "Easy pair: دلته (here) ↔ هلته (there).",
+    "exPs": "دلته راشه",
+    "exSoft": "dalta rāsha",
+    "exHard": "dalta rāsha",
+    "exEn": "Come here.",
+    "audioWord": "audio/words/adv-dalta.mp3",
+    "audioExample": "audio/examples/adv-dalta.mp3"
+  },
+  {
+    "id": "adv-halta",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "👉",
+    "ps": "هلته",
+    "soft": "halta",
+    "hard": "halta",
+    "sylSoft": [
+      "HAL",
+      "ta"
+    ],
+    "sylHard": [
+      "HAL",
+      "ta"
+    ],
+    "en": "There",
+    "tip": "One letter changes 'here' to 'there': د → ه.",
+    "exPs": "هلته لویه ونه ده",
+    "exSoft": "halta lōya wana da",
+    "exHard": "halta lōya wana da",
+    "exEn": "There is a big tree there.",
+    "audioWord": "audio/words/adv-halta.mp3",
+    "audioExample": "audio/examples/adv-halta.mp3"
+  },
+  {
+    "id": "adv-zar",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "⚡",
+    "ps": "ژر",
+    "soft": "žər",
+    "hard": "žər",
+    "sylSoft": [
+      "ŽƏR"
+    ],
+    "sylHard": [
+      "ŽƏR"
+    ],
+    "en": "Quickly / Soon",
+    "tip": "Uses retroflex-like voiced fricative ژ (like 's' in measure).",
+    "exPs": "ژر راشه!",
+    "exSoft": "žər rāsha!",
+    "exHard": "žər rāsha!",
+    "exEn": "Come quickly!",
+    "audioWord": "audio/words/adv-zar.mp3",
+    "audioExample": "audio/examples/adv-zar.mp3"
+  },
+  {
+    "id": "adv-hara-wradz",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "📅",
+    "ps": "هره ورځ",
+    "soft": "hara wradz",
+    "hard": "hara wradz",
+    "sylSoft": [
+      "HA",
+      "ra",
+      "WRADZ"
+    ],
+    "sylHard": [
+      "HA",
+      "ra",
+      "WRADZ"
+    ],
+    "en": "Every day",
+    "tip": "Daily habit phrase: هره ورځ تمرین (practice every day).",
+    "exPs": "زه هره ورځ پښتو لولم",
+    "exSoft": "zə hara wradz paṣhtō lwalam",
+    "exHard": "zə hara wradz pakhtō lwalam",
+    "exEn": "I read Pashto every day.",
+    "audioWord": "audio/words/adv-hara-wradz.mp3",
+    "audioExample": "audio/examples/adv-hara-wradz.mp3"
+  },
+  {
+    "id": "n-kar",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "💼",
+    "ps": "کار",
+    "soft": "kār",
+    "hard": "kār",
+    "sylSoft": [
+      "KĀR"
+    ],
+    "sylHard": [
+      "KĀR"
+    ],
+    "en": "Work / Job / Task",
+    "tip": "Combine with کول to mean 'to work'.",
+    "exPs": "ستا کار څه دی؟",
+    "exSoft": "stā kār tsə day?",
+    "exHard": "stā kār tsə day?",
+    "exEn": "What is your job?",
+    "audioWord": "audio/words/n-kar.mp3",
+    "audioExample": "audio/examples/n-kar.mp3"
+  },
+  {
+    "id": "n-dost",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "🫶",
+    "ps": "دوست",
+    "soft": "dōst",
+    "hard": "dōst",
+    "sylSoft": [
+      "DŌST"
+    ],
+    "sylHard": [
+      "DŌST"
+    ],
+    "en": "Friend",
+    "tip": "Classic word alongside ملګری (companion/friend).",
+    "exPs": "دا زما ښه دوست دی",
+    "exSoft": "dā zmā ṣha dōst day",
+    "exHard": "dā zmā kha dōst day",
+    "exEn": "This is my good friend.",
+    "audioWord": "audio/words/n-dost.mp3",
+    "audioExample": "audio/examples/n-dost.mp3"
+  },
+  {
+    "id": "n-khabara",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "🗣️",
+    "ps": "خبره",
+    "soft": "khabara",
+    "hard": "khabara",
+    "sylSoft": [
+      "kha",
+      "BA",
+      "ra"
+    ],
+    "sylHard": [
+      "kha",
+      "BA",
+      "ra"
+    ],
+    "en": "Word / Matter / Talk",
+    "tip": "Plural خبرې (words / conversation).",
+    "exPs": "دا مهمه خبره ده",
+    "exSoft": "dā muhima khabara da",
+    "exHard": "dā muhima khabara da",
+    "exEn": "This is an important matter.",
+    "audioWord": "audio/words/n-khabara.mp3",
+    "audioExample": "audio/examples/n-khabara.mp3"
+  },
+  {
+    "id": "n-zindagi",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "🌿",
+    "ps": "ژوند",
+    "soft": "žwand",
+    "hard": "žwand",
+    "sylSoft": [
+      "ŽWAND"
+    ],
+    "sylHard": [
+      "ŽWAND"
+    ],
+    "en": "Life",
+    "tip": "Beautiful poetic word: ژوند ښکلی دی (Life is beautiful).",
+    "exPs": "ژوند ښکلی دی",
+    "exSoft": "žwand ṣhkulay day",
+    "exHard": "žwand khkulay day",
+    "exEn": "Life is beautiful.",
+    "audioWord": "audio/words/n-zindagi.mp3",
+    "audioExample": "audio/examples/n-zindagi.mp3"
+  },
+  {
+    "id": "n-watan",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "🏔️",
+    "ps": "وطن",
+    "soft": "watan",
+    "hard": "watan",
+    "sylSoft": [
+      "wa",
+      "TAN"
+    ],
+    "sylHard": [
+      "wa",
+      "TAN"
+    ],
+    "en": "Homeland / Country",
+    "tip": "Appears constantly in Pashto poetry and folk songs.",
+    "exPs": "خپل وطن ښکلی دی",
+    "exSoft": "khpəl watan ṣhkulay day",
+    "exHard": "khpəl watan khkulay day",
+    "exEn": "One's own homeland is beautiful.",
+    "audioWord": "audio/words/n-watan.mp3",
+    "audioExample": "audio/examples/n-watan.mp3"
+  },
+  {
+    "id": "n-khushhali",
+    "stage": 5,
+    "cat": "Adverbs & Core Nouns",
+    "emoji": "🎉",
+    "ps": "خوشحالي",
+    "soft": "khushḥālī",
+    "hard": "khushḥālī",
+    "sylSoft": [
+      "khush",
+      "ḤĀ",
+      "lī"
+    ],
+    "sylHard": [
+      "khush",
+      "ḤĀ",
+      "lī"
+    ],
+    "en": "Happiness / Joy",
+    "tip": "Add -i to خوشحال (happy) to form the noun 'happiness'.",
+    "exPs": "ستاسو کور کې خوشحالي وي",
+    "exSoft": "stāsō kōr kē khushḥālī wī",
+    "exHard": "stāsō kōr kē khushḥālī wī",
+    "exEn": "May there be happiness in your home.",
+    "audioWord": "audio/words/n-khushhali.mp3",
+    "audioExample": "audio/examples/n-khushhali.mp3"
   }
 ]

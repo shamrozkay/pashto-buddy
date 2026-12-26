@@ -6,26 +6,26 @@ A warm, responsive Pashto learning **website, tutor bot, and offline-ready PWA**
 
 ```text
 pashto-buddy/
-├── index.html              # Full editorial webpage + 11 interactive views
+├── index.html              # Full editorial webpage + 10 interactive views
 ├── styles.css              # Warm parchment, lapis-teal & saffron design system (Light + Dark + Print)
 ├── app.js                  # Instant Web Audio MP3 buffer engine, SM-2 SRS, Tutor, Dialogues, Poetry & Quiz
-├── extras.js               # Tracing, Shadowing, Search, Stories, Verbs, Dictation, Hands-Free, Badges & Backup
+├── extras.js               # Tracing, Shadowing, Search, Stories, Verbs, Dictation, Hands-Free, Badges & Backup modal
 ├── manifest.json           # PWA manifest for iPhone/Android home-screen installation
 ├── sw.js                   # Offline Service Worker (caches app + both native voice packs)
 ├── assets/                 # Custom mascot icon (192/512/favicon) & hero illustration
 ├── data/                   # Clean, reusable JSON curriculum (drop into ANY app!)
 │   ├── alphabet.json       # All 44 Pashto letters, shapes, sounds, dialect tips & MP3 paths
-│   ├── vocab.json          # 205 words, everyday phrases & proverbs with examples & MP3 paths
+│   ├── vocab.json          # 271 words, verbs, pronouns, connectors, phrases & proverbs with MP3 paths
 │   ├── grammar.json        # 7 interactive grammar lessons, tables, quizzes & MP3 paths
 │   ├── verbs.json          # 8 core verbs (Present, Past ergative, Future به, Command) + sample audio
 │   ├── stories.json        # 4 graded short stories & folk tales with glosses & dual-voice audio
 │   ├── dialogues.json      # 10 real-life dual-voice conversations + comprehension checks
 │   ├── poetry.json         # 16 Rahman Baba, Khushal Khan, Abdul Hamid, tappas & folk songs
 │   ├── stages.json         # 6 progressive learning stages (Age 2 → Fluent)
-│   ├── sentences.json      # 10 SOV & past-ergative sentence-builder challenges
-│   └── audio-manifest.json # Dual-voice metadata & total audio pack size (1,070 MP3 clips)
-├── audio/                  # 577 clips — Female (ps-AF-LatifaNeural) + dual-voice dialogues & stories
-├── audio_male/             # 493 clips — Male (ps-AF-GulNawazNeural), mirroring audio/ paths
+│   ├── sentences.json      # 20 SOV & past-ergative sentence-builder challenges
+│   └── audio-manifest.json # Dual-voice metadata & total audio pack size (1,354 MP3 clips)
+├── audio/                  # 719 clips — Female (ps-AF-LatifaNeural) + dual-voice dialogues & stories
+├── audio_male/             # 635 clips — Male (ps-AF-GulNawazNeural), mirroring audio/ paths
 └── scripts/
     └── generate_audio.py   # Regenerate both voice packs with --both-voices
 ```

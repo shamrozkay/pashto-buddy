@@ -133,9 +133,17 @@
     return audioCtx;
   }
 
+  let shadowSessionActive = false;
+  function setAudioSessionMode(mode = 'playback') {
+    shadowSessionActive = mode === 'play-and-record';
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = mode;
+    } catch {}
+  }
+
   function unlockAudio() {
     try {
-      if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+      if (!shadowSessionActive && navigator.audioSession && navigator.audioSession.type !== 'playback') {
         navigator.audioSession.type = 'playback';
       }
     } catch {}
@@ -154,6 +162,29 @@
         audioUnlocked = true;
       } catch {}
     }
+  }
+
+  async function playRecordedBlob(blob, onDone = null) {
+    unlockAudio();
+    stopCurrentAudio();
+    const ctx = ensureAudioCtx();
+    if (ctx && ctx.state === 'running' && blob) {
+      try {
+        const arr = await blob.arrayBuffer();
+        const buf = await ctx.decodeAudioData(arr.slice(0));
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.onended = () => {
+          if (activeSource === src) activeSource = null;
+          if (onDone) onDone();
+        };
+        activeSource = src;
+        src.start(0);
+        return true;
+      } catch {}
+    }
+    return false;
   }
 
   function stopCurrentAudio() {
@@ -485,14 +516,10 @@
     const mVocab = document.getElementById('metric-vocab');
     const mClips = document.getElementById('metric-clips');
     const mGram = document.getElementById('metric-grammar');
-    const dClips = document.getElementById('deploy-clip-count');
     if (mAlpha && ALPHABET.length) mAlpha.textContent = ALPHABET.length;
     if (mVocab && VOCAB.length) mVocab.textContent = VOCAB.length;
     if (mGram && GRAMMAR.length) mGram.textContent = GRAMMAR.length;
-    if (AUDIO_META && AUDIO_META.clips) {
-      if (mClips) mClips.textContent = AUDIO_META.clips;
-      if (dClips) dClips.textContent = AUDIO_META.totalClipFiles || AUDIO_META.clips;
-    }
+    if (AUDIO_META && AUDIO_META.clips && mClips) mClips.textContent = AUDIO_META.clips;
 
     document.querySelectorAll('.mode-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.mode === state.mode);
@@ -505,12 +532,13 @@
   }
 
   function navigate(view) {
+    if (view === 'deploy') view = 'home';
     if (view !== 'alpha' && playAllRunning) stopAllAlphabet();
     if (view !== 'dialogues' && dlgPlaying) stopDialoguePlay();
     if (view !== 'poetry' && poetryPlaying) stopPoetryPlay();
     state.activeNav = view;
     saveState();
-    ['home', 'alpha', 'path', 'grammar', 'stories', 'dialogues', 'poetry', 'chat', 'cards', 'quiz', 'deploy'].forEach((v) => {
+    ['home', 'alpha', 'path', 'grammar', 'stories', 'dialogues', 'poetry', 'chat', 'cards', 'quiz'].forEach((v) => {
       const el = document.getElementById(`view-${v}`);
       if (el) el.classList.toggle('hidden', v !== view);
     });
@@ -529,7 +557,6 @@
     if (view === 'chat') { renderQuickChips(); renderChat(); }
     if (view === 'cards') renderCards();
     if (view === 'quiz') updateQuizStats();
-    if (view === 'deploy') renderDeploy();
     window.PashtoExtras?.onNavigate?.(view);
   }
 
@@ -1775,8 +1802,8 @@
     }
     if (/(backup|export|import|print|sheet)/.test(low)) {
       return pushBot({
-        text: '💾 Back up your XP, streaks & SM-2 queue as JSON or a Share Code — or print alphabet tracing & flashcard sheets — inside **App & Data**!',
-        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" data-nav="deploy" type="button">Open App &amp; Data →</button></div>`
+        text: '💾 Back up your XP, streaks & SM-2 queue as JSON or a Share Code — or print alphabet tracing & flashcard sheets — from **Backup & Print**!',
+        extraHtml: `<div style="margin-top:8px;"><button class="btn btn-xs btn-primary" onclick="window.PashtoExtras?.openToolsModal?.()" type="button">💾 Open Backup &amp; Print</button></div>`
       });
     }
     if (/(sov|word order|grammar|pronoun|gender|plural|future|postposition)/.test(low)) {
@@ -2350,29 +2377,6 @@
   }
 
   // ============================================================
-  // 7. DEPLOY & APP DATA LINKS
-  // ============================================================
-  function renderDeploy() {
-    const items = [
-      { file: 'data/alphabet.json', desc: `${ALPHABET.length} letters + shapes + MP3 paths` },
-      { file: 'data/vocab.json', desc: `${VOCAB.length} words, phrases & proverbs` },
-      { file: 'data/grammar.json', desc: `${GRAMMAR.length} grammar lessons + MP3 paths` },
-      { file: 'data/verbs.json', desc: `${VERBS.length} core verbs + sample MP3 paths` },
-      { file: 'data/stories.json', desc: `${STORIES.length} graded stories + dual-voice audio` },
-      { file: 'data/dialogues.json', desc: `${DIALOGUES.length} dual-voice conversations` },
-      { file: 'data/poetry.json', desc: `${POETRY.length} poems, tappas & folk songs` },
-      { file: 'data/stages.json', desc: `${STAGES.length} curriculum stages` },
-      { file: 'data/sentences.json', desc: `${SENTENCES.length} SOV builder sentences` }
-    ];
-    document.getElementById('data-links').innerHTML = items.map((it) => `
-      <a class="data-pill" href="${it.file}" target="_blank" rel="noopener">
-        <strong>${esc(it.file)}</strong>
-        <span style="color:var(--ink-muted);">${esc(it.desc)}</span>
-      </a>
-    `).join('');
-  }
-
-  // ============================================================
   // GLOBAL EVENTS & BOOT
   // ============================================================
   document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
@@ -2581,10 +2585,7 @@
     }
   });
 
-  // Reset confirmation
-  document.getElementById('reset-prompt-btn').onclick = () => { document.getElementById('reset-prompt-btn').classList.add('hidden'); document.getElementById('reset-confirm-bar').classList.remove('hidden'); };
-  document.getElementById('reset-cancel-btn').onclick = () => { document.getElementById('reset-confirm-bar').classList.add('hidden'); document.getElementById('reset-prompt-btn').classList.remove('hidden'); };
-  document.getElementById('reset-confirm-btn').onclick = () => {
+  function resetProgress() {
     stopAllAlphabet();
     stopDialoguePlay();
     stopPoetryPlay();
@@ -2592,11 +2593,10 @@
     window.PashtoExtras?.stopHandsFree?.();
     state = { ...defaultState, theme: state.theme, voice: state.voice, dailyLog: {}, favorites: [], tracedLetters: [], masteredStories: [], messages: [] };
     saveState();
-    document.getElementById('reset-confirm-bar').classList.add('hidden');
-    document.getElementById('reset-prompt-btn').classList.remove('hidden');
-    updateHeader(); navigate(state.activeNav);
+    updateHeader();
+    navigate('home');
     showToast('Progress cleared.');
-  };
+  }
 
   window.PashtoBuddy = {
     getState: () => state,
@@ -2613,11 +2613,15 @@
     voiceUrl,
     showToast,
     playClip,
+    playRecordedBlob,
+    setAudioSessionMode,
+    ensureAudioCtx,
     stopCurrentAudio,
     playChime,
     speakLetter,
     speakWord,
     unlockAudio,
+    resetProgress,
     addXP,
     markMastered,
     markLetterMastered,

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pashto-buddy-v5';
+const CACHE_NAME = 'pashto-buddy-v6';
 const CORE_ASSETS = [
   './',
   './index.html',

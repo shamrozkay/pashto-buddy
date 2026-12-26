@@ -671,22 +671,73 @@
   // ============================================================
   // 6. VOICE SHADOWING ("RECORD & COMPARE")
   // ============================================================
+  function pickSupportedMime() {
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+    const candidates = [
+      'audio/webm;codecs=opus',
+      'audio/mp4',
+      'audio/webm',
+      'audio/ogg;codecs=opus'
+    ];
+    return candidates.find((t) => {
+      try { return MediaRecorder.isTypeSupported(t); } catch { return false; }
+    }) || '';
+  }
+
+  function describeMicError(err) {
+    const name = err?.name || '';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+      return '⚠️ Microphone permission blocked. Tap the lock/settings icon in your browser address bar, allow Microphone, and try again.';
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return '⚠️ No microphone detected on this device. Plug in or enable a mic and retry.';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError') {
+      return '⚠️ Microphone is busy in another app or tab. Close the other recorder/call and retry.';
+    }
+    if (name === 'SecurityError' || !window.isSecureContext) {
+      return '⚠️ Microphone requires HTTPS (secure site). Open the deployed HTTPS link instead of http:// or file://.';
+    }
+    return `⚠️ Could not start microphone (${name || err?.message || 'unknown error'}).`;
+  }
+
   function openShadow({ text, translit = '', en = '', audioUrl = '', rawAudio = false }) {
     const esc = PB().esc;
     const playUrl = rawAudio ? audioUrl : PB().voiceUrl(audioUrl);
     let mediaRecorder = null;
     let stream = null;
     let chunks = [];
+    let recordedBlob = null;
     let blobUrl = null;
-    let myAudio = null;
     let recording = false;
+    let meterRaf = null;
+    let timerIv = null;
+    let meterSource = null;
+    let recStart = 0;
+
+    PB().setAudioSessionMode('play-and-record');
+
+    const stopMeter = () => {
+      if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; }
+      if (timerIv) { clearInterval(timerIv); timerIv = null; }
+      try { meterSource?.disconnect(); } catch {}
+      meterSource = null;
+    };
+
+    const stopStream = () => {
+      try { if (stream) stream.getTracks().forEach((t) => t.stop()); } catch {}
+      stream = null;
+    };
 
     const cleanup = () => {
-      try { if (mediaRecorder && recording) mediaRecorder.stop(); } catch {}
-      try { if (stream) stream.getTracks().forEach((t) => t.stop()); } catch {}
-      try { if (myAudio) myAudio.pause(); } catch {}
+      stopMeter();
+      try { if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop(); } catch {}
+      recording = false;
+      stopStream();
       if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+      recordedBlob = null;
       PB().stopCurrentAudio();
+      PB().setAudioSessionMode('playback');
     };
 
     openModal('Voice Shadowing · Record & Compare', `
@@ -694,6 +745,10 @@
         <div class="ps" style="font-size:2rem; font-weight:700; line-height:1.6;" dir="rtl" lang="ps">${esc(text)}</div>
         ${translit ? `<div class="mono" style="font-size:0.84rem; color:var(--primary);">${esc(translit)}</div>` : ''}
         ${en ? `<div style="font-size:0.86rem; color:var(--ink-muted);">${esc(en)}</div>` : ''}
+        <div class="shadow-meter-wrap hidden" id="sh-meter-wrap">
+          <div class="shadow-meter-track"><div class="shadow-meter-fill" id="sh-meter-fill"></div></div>
+          <span class="mono" id="sh-timer">0.0s</span>
+        </div>
         <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px;">
           ${playUrl ? `<button class="btn btn-sm btn-primary" id="sh-native" type="button">🔊 Hear Native</button>` : ''}
           <button class="btn btn-sm shadow-rec-btn" id="sh-rec" type="button">🎙️ Record Me</button>
@@ -701,7 +756,7 @@
           ${playUrl ? `<button class="btn btn-sm" id="sh-compare" type="button" disabled>🔁 Compare</button>` : ''}
         </div>
         <div id="sh-status" style="font-size:0.8rem; color:var(--ink-muted); margin-top:4px;">🔒 Private on-device only — recordings never leave your browser.</div>
-        <audio id="sh-audio-el" controls class="hidden" style="width:100%; max-width:340px; margin-top:6px;"></audio>
+        <audio id="sh-audio-el" controls playsinline preload="auto" class="hidden" style="width:100%; max-width:340px; margin-top:6px;"></audio>
       </div>
     `, {
       maxWidth: '540px',
@@ -713,67 +768,180 @@
         const cmpBtn = root.querySelector('#sh-compare');
         const statusEl = root.querySelector('#sh-status');
         const audioEl = root.querySelector('#sh-audio-el');
+        const meterWrap = root.querySelector('#sh-meter-wrap');
+        const meterFill = root.querySelector('#sh-meter-fill');
+        const timerEl = root.querySelector('#sh-timer');
 
-        if (nativeBtn) nativeBtn.onclick = () => PB().playClip(playUrl, { label: '🔊 Native voice' });
+        const playMine = async (onDone = null) => {
+          if (!recordedBlob && !blobUrl) return;
+          // Prefer Web Audio buffer playback (works smoothly on iOS Safari inside Compare callback!)
+          const ok = await PB().playRecordedBlob(recordedBlob, onDone);
+          if (ok) return;
+          try {
+            audioEl.currentTime = 0;
+            audioEl.onended = () => { if (onDone) onDone(); };
+            await audioEl.play();
+          } catch (e) {
+            statusEl.textContent = '⚠️ Tap the Play triangle on the audio bar below to hear your clip.';
+            if (onDone) onDone();
+          }
+        };
+
+        if (nativeBtn) nativeBtn.onclick = () => {
+          PB().unlockAudio();
+          PB().playClip(playUrl, { label: '🔊 Native voice' });
+        };
+
+        const startMeter = (mediaStream) => {
+          try {
+            const ctx = PB().ensureAudioCtx();
+            if (!ctx) return;
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            const analyser = ctx.createAnalyser();
+            analyser.fftSize = 256;
+            meterSource = ctx.createMediaStreamSource(mediaStream);
+            meterSource.connect(analyser);
+            const data = new Uint8Array(analyser.frequencyBinCount);
+            const draw = () => {
+              if (!recording) return;
+              analyser.getByteFrequencyData(data);
+              let sum = 0;
+              for (let i = 0; i < data.length; i++) sum += data[i];
+              const avg = sum / data.length;
+              const pct = Math.min(100, Math.round((avg / 90) * 100));
+              meterFill.style.width = `${Math.max(4, pct)}%`;
+              meterRaf = requestAnimationFrame(draw);
+            };
+            draw();
+          } catch {}
+        };
 
         recBtn.onclick = async () => {
+          PB().unlockAudio();
           if (recording && mediaRecorder) {
-            mediaRecorder.stop();
+            try {
+              if (mediaRecorder.state === 'recording') {
+                try { mediaRecorder.requestData?.(); } catch {}
+                mediaRecorder.stop();
+              }
+            } catch {}
+            return;
+          }
+
+          if (!window.isSecureContext) {
+            statusEl.textContent = describeMicError({ name: 'SecurityError' });
             return;
           }
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-            statusEl.textContent = '⚠️ Microphone recording is not supported in this browser or context (requires HTTPS).';
+            statusEl.textContent = '⚠️ This browser does not support in-page microphone recording. Try Chrome, Safari (iOS 14.3+), or Firefox over HTTPS.';
             return;
           }
+
+          PB().stopCurrentAudio();
+          audioEl.pause?.();
+          PB().setAudioSessionMode('play-and-record');
+
           try {
-            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            try {
+              stream = await navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+              });
+            } catch (firstErr) {
+              if (firstErr?.name === 'OverconstrainedError' || firstErr?.name === 'TypeError') {
+                stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+              } else {
+                throw firstErr;
+              }
+            }
+
+            const chosenMime = pickSupportedMime();
             chunks = [];
-            mediaRecorder = new MediaRecorder(stream);
-            mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-            mediaRecorder.onstop = () => {
+            try {
+              mediaRecorder = chosenMime
+                ? new MediaRecorder(stream, { mimeType: chosenMime })
+                : new MediaRecorder(stream);
+            } catch {
+              mediaRecorder = new MediaRecorder(stream);
+            }
+
+            mediaRecorder.ondataavailable = (e) => {
+              if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+            mediaRecorder.onerror = (e) => {
+              stopMeter();
+              stopStream();
               recording = false;
               recBtn.classList.remove('recording');
+              recBtn.textContent = '🎙️ Try Again';
+              meterWrap.classList.add('hidden');
+              statusEl.textContent = `⚠️ Recording error (${e?.error?.name || 'unknown'}). Please try again.`;
+            };
+            mediaRecorder.onstop = () => {
+              recording = false;
+              stopMeter();
+              stopStream();
+              recBtn.classList.remove('recording');
               recBtn.textContent = '🎙️ Re-record';
-              try { stream.getTracks().forEach((t) => t.stop()); } catch {}
-              if (!chunks.length) return;
+              meterWrap.classList.add('hidden');
+
+              if (!chunks.length) {
+                statusEl.textContent = '⚠️ No audio was captured. Speak closer to the mic and record for at least 1 second.';
+                return;
+              }
+
+              const finalType = chunks[0]?.type || chosenMime || mediaRecorder.mimeType || 'audio/mp4';
+              recordedBlob = new Blob(chunks, { type: finalType });
               if (blobUrl) URL.revokeObjectURL(blobUrl);
-              const blob = new Blob(chunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-              blobUrl = URL.createObjectURL(blob);
+              blobUrl = URL.createObjectURL(recordedBlob);
               audioEl.src = blobUrl;
+              audioEl.load();
               audioEl.classList.remove('hidden');
               playBtn.disabled = false;
               if (cmpBtn) cmpBtn.disabled = false;
               const st = PB().getState();
               st.shadowCount = (st.shadowCount || 0) + 1;
               PB().logDailyActivity(1);
-              statusEl.textContent = '✅ Recorded privately! Play it back or Compare side-by-side.';
+              statusEl.textContent = `✅ Recorded (${Math.max(0.1, (Date.now() - recStart) / 1000).toFixed(1)}s)! Tap Play Mine or Compare.`;
             };
-            mediaRecorder.start();
+
+            // Use a 200ms timeslice so Safari/Android flush chunks reliably
+            try { mediaRecorder.start(200); } catch { mediaRecorder.start(); }
             recording = true;
+            recStart = Date.now();
             recBtn.classList.add('recording');
             recBtn.textContent = '⏹ Stop Recording';
+            meterWrap.classList.remove('hidden');
+            timerEl.textContent = '0.0s';
+            timerIv = setInterval(() => {
+              timerEl.textContent = `${((Date.now() - recStart) / 1000).toFixed(1)}s`;
+            }, 100);
+            startMeter(stream);
             statusEl.textContent = '● Recording… speak clearly, then tap Stop.';
-          } catch {
-            statusEl.textContent = '⚠️ Microphone access denied or unavailable. Check browser permissions and try again.';
+          } catch (err) {
+            stopMeter();
+            stopStream();
+            meterWrap.classList.add('hidden');
+            statusEl.textContent = describeMicError(err);
           }
         };
 
         playBtn.onclick = () => {
-          if (!blobUrl) return;
-          PB().stopCurrentAudio();
-          audioEl.currentTime = 0;
-          audioEl.play().catch(() => {});
+          statusEl.textContent = '▶ Playing your recording…';
+          playMine(() => {
+            statusEl.textContent = '✅ Ready! Record again or Compare side-by-side.';
+          });
         };
 
         if (cmpBtn) cmpBtn.onclick = () => {
-          if (!blobUrl || !playUrl) return;
+          if (!recordedBlob || !playUrl) return;
           statusEl.textContent = '1️⃣ Listening to native Pashto…';
           PB().playClip(playUrl, {
             onDone: () => {
               statusEl.textContent = '2️⃣ Now playing your recording…';
               setTimeout(() => {
-                audioEl.currentTime = 0;
-                audioEl.play().catch(() => {});
+                playMine(() => {
+                  statusEl.textContent = '✅ Done! Tap Re-record to keep sharpening your accent.';
+                });
               }, 350);
             }
           });
@@ -1544,36 +1712,81 @@
     const cardPrint = document.getElementById('card-print-btn');
     if (cardPrint) cardPrint.onclick = () => printSheet('vocab');
 
-    // Backup / Restore buttons inside App & Data
-    const expBtn = document.getElementById('backup-export-btn');
-    if (expBtn) expBtn.onclick = exportJsonBackup;
-    const codeBtn = document.getElementById('backup-code-btn');
-    if (codeBtn) codeBtn.onclick = copyShareCode;
-    const pasteBtn = document.getElementById('backup-paste-btn');
-    if (pasteBtn) pasteBtn.onclick = openPasteBackup;
-    const impFile = document.getElementById('backup-import-file');
-    if (impFile) impFile.onchange = (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          applyImportedPayload(JSON.parse(String(reader.result || '')));
-        } catch {
-          PB().showToast('⚠️ Could not read that backup JSON file.');
-        }
-        impFile.value = '';
-      };
-      reader.readAsText(f);
-    };
+    // Backup, Print & Reset Tools modal (replaces removed App & Data tab)
+    function openToolsModal() {
+      openModal('Backup, Printable Sheets & Progress', `
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="spot-box">
+            <h4 style="margin:0 0 6px; font-size:0.94rem;">💾 Backup &amp; Restore Progress</h4>
+            <p style="margin:0 0 10px; font-size:0.82rem; color:var(--ink-muted);">Transfer your XP, streaks, heatmap, favorites, and SM-2 schedule between devices.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-sm btn-primary" id="tm-export" type="button">⬇ Export JSON</button>
+              <button class="btn btn-sm" id="tm-code" type="button">📋 Copy Share Code</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                ⬆ Import JSON
+                <input id="tm-import" type="file" accept="application/json" class="hidden" />
+              </label>
+              <button class="btn btn-sm" id="tm-paste" type="button">Paste Code</button>
+            </div>
+          </div>
 
-    // Printable sheet buttons inside App & Data
-    const pAlpha = document.getElementById('print-alpha-btn');
-    const pVocab = document.getElementById('print-vocab-btn');
-    const pFavs = document.getElementById('print-favs-btn');
-    if (pAlpha) pAlpha.onclick = () => printSheet('alpha');
-    if (pVocab) pVocab.onclick = () => printSheet('vocab');
-    if (pFavs) pFavs.onclick = () => printSheet('favs');
+          <div class="spot-box">
+            <h4 style="margin:0 0 6px; font-size:0.94rem;">🖨️ Printable Study Sheets</h4>
+            <p style="margin:0 0 10px; font-size:0.82rem; color:var(--ink-muted);">Clean black-on-white layouts to print or save as PDF.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-sm btn-primary" id="tm-p-alpha" type="button">Alphabet Tracing Sheet</button>
+              <button class="btn btn-sm" id="tm-p-vocab" type="button">First 40 Flashcards</button>
+              <button class="btn btn-sm" id="tm-p-favs" type="button">My Favorites Sheet</button>
+            </div>
+          </div>
+
+          <div class="spot-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <span style="font-size:0.8rem; color:var(--ink-muted);">Saved privately in this browser (<span class="mono">localStorage</span>).</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-xs" id="tm-reset-ask" type="button" style="color:var(--danger);">Reset Progress</button>
+              <span id="tm-reset-bar" class="hidden" style="display:inline-flex; gap:6px; align-items:center; font-size:0.78rem;">
+                Sure?
+                <button class="btn btn-xs btn-accent" id="tm-reset-yes" type="button">Yes, reset</button>
+                <button class="btn btn-xs" id="tm-reset-no" type="button">Cancel</button>
+              </span>
+            </div>
+          </div>
+        </div>
+      `, {
+        maxWidth: '560px',
+        onMount: (root) => {
+          root.querySelector('#tm-export').onclick = exportJsonBackup;
+          root.querySelector('#tm-code').onclick = copyShareCode;
+          root.querySelector('#tm-paste').onclick = openPasteBackup;
+          const impFile = root.querySelector('#tm-import');
+          impFile.onchange = (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try { applyImportedPayload(JSON.parse(String(reader.result || ''))); closeModal(); }
+              catch { PB().showToast('⚠️ Could not read that backup JSON file.'); }
+              impFile.value = '';
+            };
+            reader.readAsText(f);
+          };
+          root.querySelector('#tm-p-alpha').onclick = () => { closeModal(); printSheet('alpha'); };
+          root.querySelector('#tm-p-vocab').onclick = () => { closeModal(); printSheet('vocab'); };
+          root.querySelector('#tm-p-favs').onclick = () => { closeModal(); printSheet('favs'); };
+          const ask = root.querySelector('#tm-reset-ask');
+          const bar = root.querySelector('#tm-reset-bar');
+          ask.onclick = () => { ask.classList.add('hidden'); bar.classList.remove('hidden'); };
+          root.querySelector('#tm-reset-no').onclick = () => { bar.classList.add('hidden'); ask.classList.remove('hidden'); };
+          root.querySelector('#tm-reset-yes').onclick = () => { closeModal(); PB().resetProgress(); };
+        }
+      });
+    }
+    window._pbOpenTools = openToolsModal;
+
+    const homeToolsBtn = document.getElementById('home-tools-btn');
+    if (homeToolsBtn) homeToolsBtn.onclick = openToolsModal;
+    const footerToolsBtn = document.getElementById('footer-tools-btn');
+    if (footerToolsBtn) footerToolsBtn.onclick = openToolsModal;
 
     // Delegated clicks for favorites, stories, shadowing, tracing
     document.addEventListener('click', (e) => {
@@ -1656,6 +1869,7 @@
     stopHandsFree,
     renderDictationQuiz,
     printSheet,
-    openPasteBackup
+    openPasteBackup,
+    openToolsModal: () => window._pbOpenTools?.()
   };
 })();
