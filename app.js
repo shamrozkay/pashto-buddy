@@ -578,6 +578,7 @@
       const dueCount = getDueIds().length;
       dueBadge.textContent = dueCount > 99 ? '99+' : String(dueCount);
       dueBadge.classList.toggle('hidden', dueCount === 0);
+      if (state.activeNav && document.getElementById('sub-nav')) renderSubNav(state.activeNav);
     }
 
     const vIcon = document.getElementById('voice-icon');
@@ -604,8 +605,71 @@
     }
   }
 
+  const NAV_HUBS = {
+    home: { hub: 'home', items: [] },
+    alpha: { hub: 'learn', items: [
+      { id: 'alpha', label: '🔤 Alphabet (44)' },
+      { id: 'path', label: '🗺️ Path (6)' },
+      { id: 'grammar', label: '📘 Grammar & Verbs' }
+    ]},
+    path: { hub: 'learn', items: [
+      { id: 'alpha', label: '🔤 Alphabet (44)' },
+      { id: 'path', label: '🗺️ Path (6)' },
+      { id: 'grammar', label: '📘 Grammar & Verbs' }
+    ]},
+    grammar: { hub: 'learn', items: [
+      { id: 'alpha', label: '🔤 Alphabet (44)' },
+      { id: 'path', label: '🗺️ Path (6)' },
+      { id: 'grammar', label: '📘 Grammar & Verbs' }
+    ]},
+    stories: { hub: 'listen', items: [
+      { id: 'stories', label: '📖 Stories (4)' },
+      { id: 'dialogues', label: '🗣️ Dialogues (10)' },
+      { id: 'poetry', label: '🪔 Poetry (16)' }
+    ]},
+    dialogues: { hub: 'listen', items: [
+      { id: 'stories', label: '📖 Stories (4)' },
+      { id: 'dialogues', label: '🗣️ Dialogues (10)' },
+      { id: 'poetry', label: '🪔 Poetry (16)' }
+    ]},
+    poetry: { hub: 'listen', items: [
+      { id: 'stories', label: '📖 Stories (4)' },
+      { id: 'dialogues', label: '🗣️ Dialogues (10)' },
+      { id: 'poetry', label: '🪔 Poetry (16)' }
+    ]},
+    chat: { hub: 'chat', items: [] },
+    cards: { hub: 'practice', items: [
+      { id: 'cards', label: '🧠 Flashcards (SM-2)', badge: true },
+      { id: 'quiz', label: '🎮 Quizzes & Word Order' }
+    ]},
+    quiz: { hub: 'practice', items: [
+      { id: 'cards', label: '🧠 Flashcards (SM-2)', badge: true },
+      { id: 'quiz', label: '🎮 Quizzes & Word Order' }
+    ]}
+  };
+
+  function renderSubNav(view) {
+    const sub = document.getElementById('sub-nav');
+    if (!sub) return;
+    const cfg = NAV_HUBS[view] || NAV_HUBS.home;
+    if (!cfg.items.length) {
+      sub.innerHTML = '';
+      sub.classList.add('hidden');
+      return;
+    }
+    const dueCount = VOCAB.length ? getDueIds().length : 0;
+    const dueTxt = dueCount > 99 ? '99+' : String(dueCount);
+    sub.classList.remove('hidden');
+    sub.innerHTML = cfg.items.map((it) => {
+      const act = it.id === view;
+      const b = it.badge && dueCount > 0 ? `<span class="nav-due-badge" style="margin-left:2px;">${dueTxt}</span>` : '';
+      return `<button class="sub-nav-link ${act ? 'active' : ''}" data-nav="${it.id}" role="tab" aria-selected="${act}" type="button">${it.label}${b}</button>`;
+    }).join('');
+  }
+
   function navigate(view) {
     if (view === 'deploy') view = 'home';
+    if (!NAV_HUBS[view]) view = 'home';
     if (view !== 'alpha' && playAllRunning) stopAllAlphabet();
     if (view !== 'dialogues' && dlgPlaying) stopDialoguePlay();
     if (view !== 'poetry' && poetryPlaying) stopPoetryPlay();
@@ -615,11 +679,13 @@
       const el = document.getElementById(`view-${v}`);
       if (el) el.classList.toggle('hidden', v !== view);
     });
+    const activeHub = NAV_HUBS[view].hub;
     document.querySelectorAll('.nav-link').forEach((b) => {
-      const active = b.dataset.nav === view;
+      const active = (b.dataset.hub || b.dataset.nav) === activeHub;
       b.classList.toggle('active', active);
       b.setAttribute('aria-selected', String(active));
     });
+    renderSubNav(view);
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (view === 'home') renderHome();
     if (view === 'alpha') { renderAlphabet(); if (preloadedLettersCount === 0) preloadAlphabetAudio(); }
@@ -742,6 +808,20 @@
     `;
   }
 
+  const STAGE_ART = {
+    1: { src: 'assets/stage/first_words.jpg', alt: 'Warm watercolor courtyard scene of Afghan parents with a joyful toddler, clay water pitcher, toy ball, and flowers' },
+    2: { src: 'assets/stage/family_animals.jpg', alt: 'Warm watercolor courtyard scene of brother and sister with a kitten, puppy, songbird, and horse by the wooden gate' }
+  };
+
+  const STAGE_2_GALLERY = [
+    { id: 'all', label: '✨ All Stage 2', src: 'assets/stage/family_animals.jpg', cats: null },
+    { id: 'family', label: '🐾 Family & Animals', src: 'assets/stage/family_animals.jpg', cats: ['Family & Animals'] },
+    { id: 'food', label: '🫓 Food & Drinks', src: 'assets/stage/food_drinks.jpg', cats: ['Food & Body', 'Kitchen & Food'] },
+    { id: 'colors', label: '🎨 Colors & Numbers', src: 'assets/stage/colors_numbers.jpg', cats: ['Colors', 'Numbers'] },
+    { id: 'weather', label: '☀️ Weather & Sky', src: 'assets/stage/weather_sky.jpg', cats: ['Nature & Weather', 'Days & Seasons'] },
+    { id: 'kids', label: '🧸 Kids & Play', src: 'assets/stage/kids_play.jpg', cats: ['Kids & Nature', 'Home & Feelings'] }
+  ];
+
   function renderHome() {
     renderWotd();
     const featuredChars = ['ا', 'ب', 'پ', 'ټ', 'ښ', 'ږ'];
@@ -763,9 +843,11 @@
       const total = stage.isLettersStage ? ALPHABET.length : stage.wordIds.length;
       const done = stage.isLettersStage ? state.masteredLetters.length : stage.wordIds.filter((id) => state.mastered.includes(id)).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
+      const art = STAGE_ART[stage.id];
       return `
         <article class="card stage-card">
           <div>
+            ${art ? `<div class="stage-card-art"><img src="${art.src}" alt="${esc(art.alt)}" loading="lazy" /></div>` : ''}
             <span class="stage-badge">${esc(stage.badge)}</span>
             <h3>${esc(stage.title)}</h3>
             <p>${esc(stage.desc)}</p>
@@ -954,6 +1036,8 @@
   // ============================================================
   // 3. LEARNING PATH
   // ============================================================
+  let stage2CatFilter = 'all';
+
   function renderPath() {
     const listEl = document.getElementById('path-list');
     const detailEl = document.getElementById('lesson-detail');
@@ -965,9 +1049,11 @@
       const total = stage.isLettersStage ? ALPHABET.length : stage.wordIds.length;
       const done = stage.isLettersStage ? state.masteredLetters.length : stage.wordIds.filter((id) => state.mastered.includes(id)).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
+      const art = STAGE_ART[stage.id];
       return `
         <article class="card stage-card">
           <div>
+            ${art ? `<div class="stage-card-art"><img src="${art.src}" alt="${esc(art.alt)}" loading="lazy" /></div>` : ''}
             <span class="stage-badge">${esc(stage.badge)}</span>
             <h3>${esc(stage.title)}</h3>
             <p>${esc(stage.desc)}</p>
@@ -987,25 +1073,44 @@
     }).join('');
   }
 
-  function openStage(stageId) {
+  function openStage(stageId, keepFilter = false) {
     const stage = STAGES.find((s) => s.id === stageId);
     if (!stage) return;
     if (stage.isLettersStage) { navigate('alpha'); return; }
+    if (!keepFilter) stage2CatFilter = 'all';
     navigate('path');
     document.getElementById('path-list').classList.add('hidden');
     const detail = document.getElementById('lesson-detail');
     detail.classList.remove('hidden');
-    const words = stage.wordIds.map((id) => VOCAB.find((v) => v.id === id)).filter(Boolean);
+    const allWords = stage.wordIds.map((id) => VOCAB.find((v) => v.id === id)).filter(Boolean);
+    const activeGal = stage.id === 2 ? (STAGE_2_GALLERY.find((g) => g.id === stage2CatFilter) || STAGE_2_GALLERY[0]) : null;
+    const words = activeGal && activeGal.cats
+      ? allWords.filter((w) => activeGal.cats.includes(w.cat))
+      : allWords;
+    const art = STAGE_ART[stage.id];
+    const galleryHtml = stage.id === 2 ? `
+      <div class="stage-gallery" aria-label="Filter Stage 2 by illustrated topic">
+        ${STAGE_2_GALLERY.map((g) => `
+          <button class="stage-gallery-card ${g.id === stage2CatFilter ? 'active' : ''}" type="button" data-stage2-cat="${g.id}">
+            <img src="${g.src}" alt="${esc(g.label)}" loading="lazy" />
+            <span>${esc(g.label)}</span>
+          </button>
+        `).join('')}
+      </div>
+    ` : (art ? `<div class="stage-hero-banner"><img src="${art.src}" alt="${esc(art.alt)}" /></div>` : '');
+
     detail.innerHTML = `
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:16px;">
         <button class="btn btn-sm" id="back-to-path" type="button">← All Stages</button>
         <button class="btn btn-sm btn-primary" data-chat-stage="${stage.id}" type="button">💬 Practice Stage ${stage.id} in Chat</button>
       </div>
       <h3 style="margin:0 0 4px; font-size:1.3rem;">${esc(stage.badge)} — ${esc(stage.title)}</h3>
-      <p style="margin:0 0 18px; color:var(--ink-muted); font-size:0.9rem;">${esc(stage.desc)}</p>
+      <p style="margin:0 0 14px; color:var(--ink-muted); font-size:0.9rem;">${esc(stage.desc)}</p>
+      ${galleryHtml}
       <div class="words-grid">
         ${words.map((w) => {
           const learned = state.mastered.includes(w.id);
+          const fallbackLabel = w.cat === 'Proverbs & Fluency' ? '📜 Traditional proverb (متل)' : `💬 ${esc(w.cat)}`;
           return `
             <article class="card word-card">
               <div>
@@ -1027,7 +1132,7 @@
                 <p class="word-tip" style="margin-top:8px;">💡 ${esc(w.tip)}</p>
               </div>
               <div class="word-ex">
-                ${w.exPs ? `<button class="btn btn-xs" data-speak-ex="${w.id}" type="button" title="Hear example sentence">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span></button>` : `<span style="font-size:0.76rem; color:var(--ink-muted);">📜 Traditional proverb (متل)</span>`}
+                ${w.exPs ? `<button class="btn btn-xs" data-speak-ex="${w.id}" type="button" title="Hear example sentence">🔊 <span class="ps" lang="ps">${esc(w.exPs)}</span></button>` : `<span style="font-size:0.76rem; color:var(--ink-muted);">${fallbackLabel}</span>`}
                 <button class="btn btn-xs ${learned ? 'btn-done' : ''}" data-learn-id="${w.id}" type="button">${learned ? '✓ Learned' : 'Got it (+10)'}</button>
               </div>
             </article>
@@ -1036,6 +1141,12 @@
       </div>
     `;
     document.getElementById('back-to-path').onclick = renderPath;
+    detail.querySelectorAll('[data-stage2-cat]').forEach((btn) => {
+      btn.onclick = () => {
+        stage2CatFilter = btn.dataset.stage2Cat;
+        openStage(2, true);
+      };
+    });
   }
 
   // ============================================================
@@ -2159,40 +2270,73 @@
     if (ex) ex.onclick = exitQuiz;
   }
 
+  let builderShowTr = true;
+
   function renderBuilder(q, topBar) {
     const arena = document.getElementById('quiz-arena');
     const used = new Set(quiz.built.map((t) => t.uid));
+    const roleLabel = (i, len) => {
+      if (len === 3) return ['Start / Subj.', 'Object', 'Verb (End)'][i] || '';
+      if (len >= 2 && i === len - 1) return 'Verb (End)';
+      if (i === 0) return 'Start';
+      return `#${i + 1}`;
+    };
     arena.innerHTML = `
       ${topBar}
       <div style="text-align:center;">
         <div style="font-size:0.82rem; color:var(--ink-muted);">Snap words in Pashto order (verb goes at the end!):</div>
         <div style="font-size:1.35rem; font-weight:800; margin-top:4px;">${esc(q.en)}</div>
-        <div style="font-size:0.8rem; color:var(--ink-muted);">💡 ${esc(q.hint)}</div>
+        <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:2px;">💡 ${esc(q.hint)}</div>
+      </div>
+      <div class="builder-tools">
+        ${q.audioSentence ? `<button class="btn btn-xs" id="b-hear-hint" type="button">🔊 Hear Target (Hint)</button>` : ''}
+        <button class="chip ${builderShowTr ? 'active' : ''}" id="b-toggle-tr" type="button">${builderShowTr ? 'ABC Phonetics: On' : 'ABC Script Only'}</button>
       </div>
       <div class="builder-slot">
-        ${quiz.built.length ? quiz.built.map((t, i) => `<button class="btn btn-sm btn-primary" data-unpick="${i}" type="button"><span class="ps" style="font-size:1.2rem;" lang="ps">${esc(t.ps)}</span></button>`).join('') : '<span style="margin:auto; direction:ltr; font-size:0.82rem; color:var(--ink-subtle);">Tap words below…</span>'}
+        ${quiz.built.length ? quiz.built.map((t, i) => `<button class="btn btn-sm btn-primary" data-unpick="${i}" type="button" title="Tap to remove"><span class="ps" style="font-size:1.2rem;" lang="ps">${esc(t.ps)}</span></button>`).join('') : '<span style="margin:auto; direction:ltr; font-size:0.82rem; color:var(--ink-subtle);">Tap words below in order…</span>'}
       </div>
       <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
-        ${quiz.pool.map((t) => `<button class="btn btn-sm" style="${used.has(t.uid) ? 'opacity:0.3;' : ''}" data-pick="${esc(t.uid)}" ${used.has(t.uid) ? 'disabled' : ''} type="button"><span class="ps" style="font-size:1.2rem;" lang="ps">${esc(t.ps)}</span> <span class="mono" style="font-size:0.75rem; color:var(--ink-muted);">(${esc(tr(t))})</span></button>`).join('')}
+        ${quiz.pool.map((t) => `<button class="btn btn-sm" style="${used.has(t.uid) ? 'opacity:0.3;' : ''}" data-pick="${esc(t.uid)}" ${used.has(t.uid) ? 'disabled' : ''} type="button"><span class="ps" style="font-size:1.2rem;" lang="ps">${esc(t.ps)}</span>${builderShowTr ? ` <span class="mono" style="font-size:0.75rem; color:var(--ink-muted);">(${esc(tr(t))})</span>` : ''}</button>`).join('')}
       </div>
-      <div style="display:flex; justify-content:center; gap:10px;">
-        <button class="btn btn-sm" id="b-clear" type="button">Clear</button>
-        <button class="btn btn-sm btn-primary" id="b-check" type="button">Check Sentence</button>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+        <button class="btn btn-sm" id="b-undo" type="button" ${quiz.built.length ? '' : 'disabled'}>← Undo</button>
+        <button class="btn btn-sm" id="b-clear" type="button" ${quiz.built.length ? '' : 'disabled'}>Clear</button>
+        <button class="btn btn-sm btn-primary" id="b-check" type="button" ${quiz.built.length ? '' : 'disabled'}>Check Sentence</button>
       </div>
       <div id="q-fb" class="hidden"></div>
+      <div id="b-gloss" class="hidden"></div>
     `;
     document.getElementById('q-exit').onclick = exitQuiz;
+    const hearBtn = document.getElementById('b-hear-hint');
+    if (hearBtn) hearBtn.onclick = () => playClip(voiceUrl(q.audioSentence), { rate: 0.85, label: `🔊 ${q.en}` });
+    document.getElementById('b-toggle-tr').onclick = () => {
+      builderShowTr = !builderShowTr;
+      renderBuilder(q, topBar);
+    };
     arena.querySelectorAll('[data-pick]').forEach((b) => { b.onclick = () => { if (!quiz.answered) { quiz.built.push(quiz.pool.find((t) => t.uid === b.dataset.pick)); renderBuilder(q, topBar); } }; });
     arena.querySelectorAll('[data-unpick]').forEach((b) => { b.onclick = () => { if (!quiz.answered) { quiz.built.splice(Number(b.dataset.unpick), 1); renderBuilder(q, topBar); } }; });
+    document.getElementById('b-undo').onclick = () => { if (!quiz.answered && quiz.built.length) { quiz.built.pop(); renderBuilder(q, topBar); } };
     document.getElementById('b-clear').onclick = () => { if (!quiz.answered) { quiz.built = []; renderBuilder(q, topBar); } };
     document.getElementById('b-check').onclick = () => {
-      if (quiz.answered) return;
+      if (quiz.answered || !quiz.built.length) return;
       quiz.answered = true;
       const ok = quiz.built.map((t) => t.ps).join(' ') === q.tokens.map((t) => t.ps).join(' ');
       if (ok) { quiz.score++; state.streak++; addXP(20); playChime('good'); }
       else playChime('oops');
       if (q.audioSentence) playClip(voiceUrl(q.audioSentence), { label: `🔊 ${q.en}` });
       showQuizFb(ok, q.tokens.map((t) => `${t.ps} (${tr(t)})`).join(' → '));
+      const gloss = document.getElementById('b-gloss');
+      if (gloss) {
+        gloss.className = 'builder-gloss-row';
+        gloss.innerHTML = q.tokens.map((t, i) => `
+          <div class="builder-gloss-chip">
+            <span class="role">${roleLabel(i, q.tokens.length)}</span>
+            <span class="ps" lang="ps">${esc(t.ps)}</span>
+            <span class="mono" style="color:var(--ink-muted); direction:ltr; display:block;">${esc(tr(t))}</span>
+            ${t.en ? `<span style="direction:ltr; display:block; font-weight:600;">${esc(t.en)}</span>` : ''}
+          </div>
+        `).join('');
+      }
     };
   }
 
@@ -2390,7 +2534,13 @@
     if (state.activeNav === 'chat') window.PashtoTutor?.onVoiceOrDialectChange?.();
     if (state.activeNav === 'cards') renderFlashcard();
     window.PashtoExtras?.onDialectChange?.();
-    showToast(state.dialect === 'hard' ? 'Dialect: Hard · Pakhtō (kh/g)' : 'Dialect: Soft · Paṣhtō (ṣh/ž)');
+    if (state.activeNav === 'quiz' && quiz && quiz.type === 'builder' && !quiz.answered && quiz.items[quiz.idx]) {
+      const topBar = `<div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--ink-muted);"><button class="btn btn-xs" id="q-exit" type="button">← Games</button><span class="mono">Question ${quiz.idx + 1} / ${quiz.items.length}</span></div>`;
+      renderBuilder(quiz.items[quiz.idx], topBar);
+    }
+    showToast(state.dialect === 'hard'
+      ? 'Text: Hard · Pakhtō (kh/g) · Audio stays Afghan standard'
+      : 'Text: Soft · Paṣhtō (ṣh/ž) · Audio stays Afghan standard', 2800);
   };
 
   document.getElementById('theme-toggle').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); };
@@ -2408,6 +2558,13 @@
   document.getElementById('card-mode-browse').onclick = () => { cardMode = 'browse'; cardIdx = 0; cardFlipped = false; renderCards(true); };
 
   document.addEventListener('keydown', (e) => {
+    if (state.activeNav === 'quiz' && quiz && quiz.type === 'builder' && e.key === 'Enter') {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const targetBtn = quiz.answered ? document.getElementById('q-next') : document.getElementById('b-check');
+      if (targetBtn && !targetBtn.disabled) { e.preventDefault(); targetBtn.click(); }
+      return;
+    }
     if (state.activeNav !== 'cards') return;
     const tag = document.activeElement ? document.activeElement.tagName : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;

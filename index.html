@@ -4,11 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pashto Buddy — Learn Pashto from Baby Steps to Fluent</title>
-  <meta name="description" content="A warm, interactive Pashto learning website and PWA with instant dual-voice native audio for all 44 letters, 271 words & proverbs, 20 sentence builders, grammar, verb conjugator, 4 stories, 10 dialogues, 16 poems/tappas/songs, letter tracing, voice shadowing, global search, and SM-2 flashcards." />
+  <meta name="description" content="A warm, interactive Pashto learning website and offline-ready PWA with 1,498 dual-voice native MP3 clips for all 44 letters, 271 words & proverbs, 20 sentence builders, 7 grammar lessons, 8-verb conjugator, 4 stories, 10 dialogues, 16 poems/tappas/songs, Visual Memory Tutor, tracing, voice shadowing, and SM-2 flashcards." />
   <meta name="theme-color" content="#19607a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pashto Buddy" />
   <meta property="og:title" content="Pashto Buddy — Learn Pashto from Baby Steps to Fluent" />
-  <meta property="og:description" content="Learn Pashto with instant native audio: 44-letter tracing, 271 words & proverbs, short stories, verb conjugator, dialogues, Rahman Baba poetry, dictation quiz, and SM-2 flashcards." />
+  <meta property="og:description" content="Learn Pashto with 1,498 native Afghan MP3 clips: 44-letter tracing, 271 words & proverbs, illustrated beginner stages, short stories, verb conjugator, dialogues, Rahman Baba poetry, dictation, and SM-2 flashcards." />
+  <!-- Tip: after deploying to your final URL, replace og:image and twitter:image with https://YOUR-DOMAIN/assets/hero.jpg for rich WhatsApp/X/Telegram link previews -->
   <meta property="og:image" content="assets/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pashto Buddy — Learn Pashto from Baby Steps to Fluent" />
+  <meta name="twitter:description" content="Interactive Pashto learning PWA with 44 letters, 271 words & proverbs, illustrated stages, 1,498 native audio clips, Visual Tutor, and offline mode." />
+  <meta name="twitter:image" content="assets/hero.jpg" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
@@ -44,7 +51,7 @@
           <button class="icon-btn" id="voice-toggle" type="button" title="Switch native Pashto speaker voice (Latifa female / GulNawaz male)">
             <span id="voice-icon" aria-hidden="true">👩</span><span class="hide-mobile" id="voice-label"> Latifa</span>
           </button>
-          <button class="icon-btn" id="dialect-toggle" type="button" title="Switch Soft (Kandahari/Paṣhtō) vs Hard (Yousafzai/Pakhtō) transliteration">
+          <button class="icon-btn" id="dialect-toggle" type="button" title="Switches written Soft (ṣh/ž) vs Hard (kh/g) phonetics. Audio uses standard Afghan Pashto voices.">
             <span id="dialect-label">Soft · Paṣhtō</span>
           </button>
           <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">🌙</button>
@@ -52,17 +59,13 @@
       </div>
 
       <nav class="primary-nav" role="tablist" aria-label="Main sections">
-        <button class="nav-link active" data-nav="home" role="tab" aria-selected="true" type="button">Home</button>
-        <button class="nav-link" data-nav="alpha" role="tab" aria-selected="false" type="button">Alphabet</button>
-        <button class="nav-link" data-nav="path" role="tab" aria-selected="false" type="button">Path</button>
-        <button class="nav-link" data-nav="grammar" role="tab" aria-selected="false" type="button">Grammar</button>
-        <button class="nav-link" data-nav="stories" role="tab" aria-selected="false" type="button">Stories</button>
-        <button class="nav-link" data-nav="dialogues" role="tab" aria-selected="false" type="button">Dialogues</button>
-        <button class="nav-link" data-nav="poetry" role="tab" aria-selected="false" type="button">Poetry</button>
-        <button class="nav-link" data-nav="chat" role="tab" aria-selected="false" type="button">Tutor</button>
-        <button class="nav-link" data-nav="cards" role="tab" aria-selected="false" type="button">Cards<span class="nav-due-badge hidden" id="nav-due-badge">0</span></button>
-        <button class="nav-link" data-nav="quiz" role="tab" aria-selected="false" type="button">Quiz</button>
+        <button class="nav-link active" data-hub="home" data-nav="home" role="tab" aria-selected="true" type="button">Home</button>
+        <button class="nav-link" data-hub="learn" data-nav="alpha" role="tab" aria-selected="false" type="button">Learn</button>
+        <button class="nav-link" data-hub="listen" data-nav="stories" role="tab" aria-selected="false" type="button"><span class="hide-mobile">Read &amp; </span>Listen</button>
+        <button class="nav-link" data-hub="chat" data-nav="chat" role="tab" aria-selected="false" type="button">Tutor</button>
+        <button class="nav-link" data-hub="practice" data-nav="cards" role="tab" aria-selected="false" type="button">Practice<span class="nav-due-badge hidden" id="nav-due-badge">0</span></button>
       </nav>
+      <div class="sub-nav hidden" id="sub-nav" role="tablist" aria-label="Sub-sections"></div>
     </div>
   </header>
 
@@ -88,7 +91,7 @@
             <div class="hero-metrics">
               <div class="metric-item"><strong id="metric-alpha">44</strong><span>Alphabet letters w/ MP3</span></div>
               <div class="metric-item"><strong id="metric-vocab">271</strong><span>Words, phrases &amp; proverbs</span></div>
-              <div class="metric-item"><strong id="metric-clips">719</strong><span>Dual-voice audio clips</span></div>
+              <div class="metric-item"><strong id="metric-clips">791</strong><span>Audio clips (1,498 dual-voice)</span></div>
               <div class="metric-item"><strong id="metric-grammar">7</strong><span>Grammar + 8 verbs</span></div>
             </div>
           </div>
@@ -120,8 +123,12 @@
         <!-- Instant Audio Preview Soundboard -->
         <div class="home-block">
           <h2 class="home-block-title">Tap &amp; Hear Native Pashto Instantly</h2>
-          <p class="home-block-sub">Pre-recorded, silence-trimmed Afghan Pashto (<span class="mono">ps-AF-LatifaNeural</span> &amp; <span class="mono">ps-AF-GulNawazNeural</span>) plays straight from local MP3 buffers — no robotic browser speech delay.</p>
-          <div class="soundboard-strip" id="home-soundboard"></div>
+          <p class="home-block-sub" style="margin-bottom:0;">Pre-recorded, silence-trimmed Afghan Pashto (<span class="mono">ps-AF-LatifaNeural</span> &amp; <span class="mono">ps-AF-GulNawazNeural</span>) plays straight from local MP3 buffers — no robotic browser speech delay.</p>
+          <div class="dialect-note">
+            <span aria-hidden="true">ℹ️</span>
+            <span><strong>Audio vs. Dialect:</strong> MP3 voices use standard Afghan Pashto; the <strong>Soft / Hard</strong> toggle switches written phonetics (<span class="mono">ṣh/ž</span> ↔ <span class="mono">kh/g</span>).</span>
+          </div>
+          <div class="soundboard-strip" id="home-soundboard" style="margin-top:14px;"></div>
         </div>
 
         <!-- How It Works -->
@@ -150,7 +157,7 @@
         <!-- 6-Stage Roadmap Preview -->
         <div class="home-block">
           <h2 class="home-block-title">Your 6-Stage Curriculum</h2>
-          <p class="home-block-sub">Jump into any stage or track your mastery automatically on this device.</p>
+          <p class="home-block-sub">Jump into any stage — featuring warm storybook illustrations for beginner stages — or track your mastery automatically on this device.</p>
           <div class="stage-grid" id="home-stages"></div>
         </div>
 
@@ -163,6 +170,7 @@
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn btn-primary" data-nav="quiz" type="button">🧩 Build Sentences →</button>
+              <button class="btn" id="home-offline-btn" type="button">📶 Offline Audio</button>
               <button class="btn" id="home-tools-btn" type="button">💾 Backup &amp; Print</button>
             </div>
           </div>
@@ -195,9 +203,9 @@
 
         <article class="card alpha-spotlight" id="alpha-spotlight"></article>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--ink-muted); margin-bottom:8px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; font-size:0.78rem; color:var(--ink-muted); margin-bottom:8px;">
           <span>Tap any tile to hear its name instantly (← reads right to left)</span>
-          <span>⭐ Unique Pashto · ✨ 5 Yē endings</span>
+          <span>⭐ Unique Pashto · ✨ 5 Yē endings · 🎧 Standard Afghan audio</span>
         </div>
         <div class="alpha-grid" id="alpha-grid"></div>
       </section>
@@ -444,7 +452,7 @@
         <button data-nav="poetry" type="button">Poetry &amp; Songs</button>
         <button data-nav="cards" type="button">SM-2 Cards</button>
         <button data-nav="chat" type="button">Tutor Bot</button>
-        <button id="footer-tools-btn" type="button">Backup &amp; Print</button>
+        <button id="footer-tools-btn" type="button">Offline, Backup &amp; Print</button>
       </div>
     </div>
   </footer>

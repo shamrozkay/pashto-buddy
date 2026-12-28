@@ -3302,12 +3302,12 @@
     ],
     "en": "Eleven (11)",
     "tip": "Think yaw (1) + las (10) blended smoothly!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زه يوولس کتابونه لرم",
+    "exSoft": "zə yawōlas kitābūna laram",
+    "exHard": "zə yawōlas kitābūna laram",
+    "exEn": "I have eleven books.",
     "audioWord": "audio/words/n-11.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-11.mp3"
   },
   {
     "id": "n-12",
@@ -3325,12 +3325,12 @@
     ],
     "en": "Twelve (12)",
     "tip": "dwa (2) + las (10) = twelve!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "په کال کې دولس میاشتې دي",
+    "exSoft": "pə kāl kē dōlas myāshtē dī",
+    "exHard": "pə kāl kē dōlas myāshtē dī",
+    "exEn": "There are twelve months in a year.",
     "audioWord": "audio/words/n-12.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-12.mp3"
   },
   {
     "id": "n-13",
@@ -3348,12 +3348,12 @@
     ],
     "en": "Thirteen (13)",
     "tip": "Three + ten = dyārlas.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دیارلس ستوري ځلېږي",
+    "exSoft": "dyārlas stōrī dzalēžī",
+    "exHard": "dyārlas stōrī dzalēgī",
+    "exEn": "Thirteen stars are shining.",
     "audioWord": "audio/words/n-13.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-13.mp3"
   },
   {
     "id": "n-14",
@@ -3371,12 +3371,12 @@
     ],
     "en": "Fourteen (14)",
     "tip": "Uses unique Pashto څ (ts)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دلته څوارلس ګلونه دي",
+    "exSoft": "dalta tswārlas gulūna dī",
+    "exHard": "dalta tswārlas gulūna dī",
+    "exEn": "There are fourteen flowers here.",
     "audioWord": "audio/words/n-14.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-14.mp3"
   },
   {
     "id": "n-15",
@@ -3394,12 +3394,12 @@
     ],
     "en": "Fifteen (15)",
     "tip": "Uses unique Pashto ځ (dz)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زه پنځلس دقیقې صبر کوم",
+    "exSoft": "zə pindzəlas daqīqē sabar kawam",
+    "exHard": "zə pindzəlas daqīqē sabar kawam",
+    "exEn": "I am waiting fifteen minutes.",
     "audioWord": "audio/words/n-15.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-15.mp3"
   },
   {
     "id": "n-16",
@@ -3417,12 +3417,12 @@
     ],
     "en": "Sixteen (16)",
     "tip": "Has the rolled retroflex ړ!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "هغه شپاړس کلن دی",
+    "exSoft": "haghə shpāṛas kalan day",
+    "exHard": "haghə shpāṛas kalan day",
+    "exEn": "He is sixteen years old.",
     "audioWord": "audio/words/n-16.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-16.mp3"
   },
   {
     "id": "n-17",
@@ -3440,12 +3440,12 @@
     ],
     "en": "Seventeen (17)",
     "tip": "Seven (ōwa) + ten (las).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زموږ په ټولګي کې اوولس زده‌کوونکي دي",
+    "exSoft": "zmūž pə ṭōlgī kē ōwəlas zdakawūnkī dī",
+    "exHard": "zmūg pə ṭōlgī kē ōwəlas zdakawūnkī dī",
+    "exEn": "There are seventeen students in our class.",
     "audioWord": "audio/words/n-17.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-17.mp3"
   },
   {
     "id": "n-18",
@@ -3463,12 +3463,12 @@
     ],
     "en": "Eighteen (18)",
     "tip": "Eight (ata) + ten (las).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "اتلس مڼې په ټوکرۍ کې دي",
+    "exSoft": "atəlas maṇē pə ṭōkrəi kē dī",
+    "exHard": "atəlas maṇē pə ṭōkrəi kē dī",
+    "exEn": "Eighteen apples are in the basket.",
     "audioWord": "audio/words/n-18.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-18.mp3"
   },
   {
     "id": "n-19",
@@ -3486,12 +3486,12 @@
     ],
     "en": "Nineteen (19)",
     "tip": "Nine + ten = nūlas.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "ما نولس پاڼې ولوستلې",
+    "exSoft": "mā nūlas pāṇē walwastəlē",
+    "exHard": "mā nūlas pāṇē walwastəlē",
+    "exEn": "I read nineteen pages.",
     "audioWord": "audio/words/n-19.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-19.mp3"
   },
   {
     "id": "n-20",
@@ -3509,12 +3509,12 @@
     ],
     "en": "Twenty (20)",
     "tip": "Short crisp word — rhymes like 'shul'.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دا شل افغانۍ دي",
+    "exSoft": "dā shəl afghānəi dī",
+    "exHard": "dā shəl afghānəi dī",
+    "exEn": "This is twenty afghanis.",
     "audioWord": "audio/words/n-20.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-20.mp3"
   },
   {
     "id": "n-30",
@@ -3532,12 +3532,12 @@
     ],
     "en": "Thirty (30)",
     "tip": "Handy for shopping and telling time!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "په میاشت کې دېرش ورځې دي",
+    "exSoft": "pə myāsht kē dērsh wradzē dī",
+    "exHard": "pə myāsht kē dērsh wradzē dī",
+    "exEn": "There are thirty days in a month.",
     "audioWord": "audio/words/n-30.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-30.mp3"
   },
   {
     "id": "n-50",
@@ -3555,12 +3555,12 @@
     ],
     "en": "Fifty (50)",
     "tip": "Starts with pindz (five)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "پنځوس روپۍ راکړئ",
+    "exSoft": "pindzōs rūpəi rākṛəi",
+    "exHard": "pindzōs rūpəi rākṛəi",
+    "exEn": "Please give me fifty rupees.",
     "audioWord": "audio/words/n-50.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-50.mp3"
   },
   {
     "id": "n-100",
@@ -3601,12 +3601,12 @@
     ],
     "en": "One thousand (1,000)",
     "tip": "Say زر مننه (zər manana) for 'a thousand thanks!'",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "د زر کلونو کیسه ده",
+    "exSoft": "də zər kalūnō kīsa da",
+    "exHard": "də zər kalūnō kīsa da",
+    "exEn": "It is a story of a thousand years.",
     "audioWord": "audio/words/n-1000.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/n-1000.mp3"
   },
   {
     "id": "day-sat",
@@ -3624,12 +3624,12 @@
     ],
     "en": "Saturday",
     "tip": "Many regions start the week on Saturday (shamba)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "نن د شنبې ورځ ده",
+    "exSoft": "nan də shambē wradz da",
+    "exHard": "nan də shambē wradz da",
+    "exEn": "Today is Saturday.",
     "audioWord": "audio/words/day-sat.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/day-sat.mp3"
   },
   {
     "id": "day-sun",
@@ -3647,12 +3647,12 @@
     ],
     "en": "Sunday",
     "tip": "yak (1) + shamba.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "یکشنبه زما د رخصتۍ ورځ ده",
+    "exSoft": "yakshamba zmā də rukhsatəi wradz da",
+    "exHard": "yakshamba zmā də rukhsatəi wradz da",
+    "exEn": "Sunday is my day off.",
     "audioWord": "audio/words/day-sun.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/day-sun.mp3"
   },
   {
     "id": "day-mon",
@@ -3670,12 +3670,12 @@
     ],
     "en": "Monday",
     "tip": "dō (2) + shamba.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دوشنبه ښوونځي ته ځم",
+    "exSoft": "dōshamba ṣhōwandzī ta dzam",
+    "exHard": "dōshamba khōwandzī ta dzam",
+    "exEn": "On Monday I go to school.",
     "audioWord": "audio/words/day-mon.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/day-mon.mp3"
   },
   {
     "id": "day-tue",
@@ -3693,12 +3693,12 @@
     ],
     "en": "Tuesday",
     "tip": "sē (3) + shamba.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "سه‌شنبه موږ درس لرو",
+    "exSoft": "sēshamba mūž dars larū",
+    "exHard": "sēshamba mūg dars larū",
+    "exEn": "On Tuesday we have a lesson.",
     "audioWord": "audio/words/day-tue.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/day-tue.mp3"
   },
   {
     "id": "day-wed",
@@ -3716,12 +3716,12 @@
     ],
     "en": "Wednesday",
     "tip": "chahār (4) + shamba.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "چهارشنبه بازار ته ځو",
+    "exSoft": "chahārshamba bāzār ta dzū",
+    "exHard": "chahārshamba bāzār ta dzū",
+    "exEn": "On Wednesday we go to the bazaar.",
     "audioWord": "audio/words/day-wed.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/day-wed.mp3"
   },
   {
     "id": "day-thu",
@@ -3739,12 +3739,12 @@
     ],
     "en": "Thursday",
     "tip": "panj (5) + shamba.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "پنجشنبه به مېلمانه راشي",
+    "exSoft": "panjshamba bə mēlmānə rāshī",
+    "exHard": "panjshamba bə mēlmānə rāshī",
+    "exEn": "On Thursday guests will come.",
     "audioWord": "audio/words/day-thu.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/day-thu.mp3"
   },
   {
     "id": "day-fri",
@@ -3762,12 +3762,12 @@
     ],
     "en": "Friday",
     "tip": "Day of gathering and warm family meals.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "جمعه مبارکه ورځ ده",
+    "exSoft": "jum'a mubāraka wradz da",
+    "exHard": "jum'a mubāraka wradz da",
+    "exEn": "Friday is a blessed day.",
     "audioWord": "audio/words/day-fri.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/day-fri.mp3"
   },
   {
     "id": "sea-spring",
@@ -3808,12 +3808,12 @@
     ],
     "en": "Summer",
     "tip": "Uses retroflex ړ — O-ray!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "په اوړي کې هوا ګرمه وي",
+    "exSoft": "pə ōṛī kē hawā garma wī",
+    "exHard": "pə ōṛī kē hawā garma wī",
+    "exEn": "In summer the weather is hot.",
     "audioWord": "audio/words/sea-summer.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/sea-summer.mp3"
   },
   {
     "id": "sea-autumn",
@@ -3831,12 +3831,12 @@
     ],
     "en": "Autumn / Fall",
     "tip": "When leaves turn yellow (زېړې پاڼې).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "په مني کې پاڼې ژېړې شي",
+    "exSoft": "pə manī kē pāṇē žēṛē shī",
+    "exHard": "pə manī kē pāṇē gēṛē shī",
+    "exEn": "In autumn the leaves turn yellow.",
     "audioWord": "audio/words/sea-autumn.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/sea-autumn.mp3"
   },
   {
     "id": "sea-winter",
@@ -3854,12 +3854,12 @@
     ],
     "en": "Winter",
     "tip": "Starts with the soft French 'zh' letter ژ!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "په ژمي کې واوره ورېږي",
+    "exSoft": "pə žəmī kē wāwra warēžī",
+    "exHard": "pə gəmī kē wāwra warēgī",
+    "exEn": "In winter it snows.",
     "audioWord": "audio/words/sea-winter.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/sea-winter.mp3"
   },
   {
     "id": "f-salt",
@@ -3877,12 +3877,12 @@
     ],
     "en": "Salt",
     "tip": "Uses the unique Pashto ګ (g)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "لږه مالګه راکړئ",
+    "exSoft": "ləža mālga rākṛəi",
+    "exHard": "ləga mālga rākṛəi",
+    "exEn": "Please pass me a little salt.",
     "audioWord": "audio/words/f-salt.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-salt.mp3"
   },
   {
     "id": "f-sugar",
@@ -3900,12 +3900,12 @@
     ],
     "en": "Sugar",
     "tip": "Ask for sweet tea with لږ بوره (a little sugar).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زما چای کې بوره کمه ده",
+    "exSoft": "zmā chāy kē būra kama da",
+    "exHard": "zmā chāy kē būra kama da",
+    "exEn": "There is little sugar in my tea.",
     "audioWord": "audio/words/f-sugar.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-sugar.mp3"
   },
   {
     "id": "f-honey",
@@ -3946,12 +3946,12 @@
     ],
     "en": "Butter",
     "tip": "Delicious on warm morning bread.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زه په ډوډۍ کوچ لګوم",
+    "exSoft": "zə pə ḍōḍəi kūch lagawam",
+    "exHard": "zə pə ḍōḍəi kūch lagawam",
+    "exEn": "I spread butter on bread.",
     "audioWord": "audio/words/f-butter.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-butter.mp3"
   },
   {
     "id": "f-yogurt",
@@ -3969,12 +3969,12 @@
     ],
     "en": "Yogurt",
     "tip": "Plural feminine — ends with long ې (ē)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دا ماستې ډېرې خوندورې دي",
+    "exSoft": "dā māstē ḍērē khwandawarē dī",
+    "exHard": "dā māstē ḍērē khwandawarē dī",
+    "exEn": "This yogurt is very delicious.",
     "audioWord": "audio/words/f-yogurt.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-yogurt.mp3"
   },
   {
     "id": "f-egg",
@@ -3992,12 +3992,12 @@
     ],
     "en": "Egg",
     "tip": "Ends with the feminine ۍ (əi)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زه سهار یوه هګۍ خورم",
+    "exSoft": "zə sahār yawa hagəi khōram",
+    "exHard": "zə sahār yawa hagəi khōram",
+    "exEn": "I eat one egg in the morning.",
     "audioWord": "audio/words/f-egg.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-egg.mp3"
   },
   {
     "id": "f-meat",
@@ -4015,12 +4015,12 @@
     ],
     "en": "Meat",
     "tip": "Soft: ghwaṣha · Hard: ghwakha!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "موږ توده غوښه پخوو",
+    "exSoft": "mūž tawda ghwaṣha pakhawū",
+    "exHard": "mūg tawda ghwakha pakhawū",
+    "exEn": "We cook warm meat.",
     "audioWord": "audio/words/f-meat.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-meat.mp3"
   },
   {
     "id": "f-veg",
@@ -4038,12 +4038,12 @@
     ],
     "en": "Vegetable",
     "tip": "Everyday bazaar word across the region.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "تازه سبزي د روغتیا لپاره ښه ده",
+    "exSoft": "tāza sabzī də rōghtyā lapāra ṣha da",
+    "exHard": "tāza sabzī də rōghtyā lapāra kha da",
+    "exEn": "Fresh vegetables are good for health.",
     "audioWord": "audio/words/f-veg.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-veg.mp3"
   },
   {
     "id": "f-pom",
@@ -4061,12 +4061,12 @@
     ],
     "en": "Pomegranate",
     "tip": "Kandahar is famous worldwide for ruby-red anār!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "د کندهار انار ډېر خواږه دي",
+    "exSoft": "də kandahār anār ḍēr khwāžə dī",
+    "exHard": "də kandahār anār ḍēr khwāgə dī",
+    "exEn": "Kandahar pomegranates are very sweet.",
     "audioWord": "audio/words/f-pom.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-pom.mp3"
   },
   {
     "id": "f-grape",
@@ -4084,12 +4084,12 @@
     ],
     "en": "Grapes",
     "tip": "Another prized Afghan orchard fruit!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "شنه انګور ډېر خوند لري",
+    "exSoft": "shnə angūr ḍēr khwand larī",
+    "exHard": "shnə angūr ḍēr khwand larī",
+    "exEn": "Green grapes taste very delicious.",
     "audioWord": "audio/words/f-grape.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-grape.mp3"
   },
   {
     "id": "f-spoon",
@@ -4107,12 +4107,12 @@
     ],
     "en": "Spoon",
     "tip": "Handy word at the dinner table.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "یوه پاکه قاشوغه راکړئ",
+    "exSoft": "yawa pāka qāshūgha rākṛəi",
+    "exHard": "yawa pāka qāshūgha rākṛəi",
+    "exEn": "Please give me a clean spoon.",
     "audioWord": "audio/words/f-spoon.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/f-spoon.mp3"
   },
   {
     "id": "f-cup",
@@ -4153,12 +4153,12 @@
     ],
     "en": "Market / Bazaar",
     "tip": "Heart of daily community life.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "مور او پلار بازار ته لاړل",
+    "exSoft": "mōr aw plār bāzār ta lāṛəl",
+    "exHard": "mōr aw plār bāzār ta lāṛəl",
+    "exEn": "Mother and father went to the bazaar.",
     "audioWord": "audio/words/tr-bazaar.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-bazaar.mp3"
   },
   {
     "id": "tr-car",
@@ -4176,12 +4176,12 @@
     ],
     "en": "Car",
     "tip": "Notice the retroflex ٹ/ټ sound!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زموږ موټر سپین دی",
+    "exSoft": "zmūž mōṭar spīn day",
+    "exHard": "zmūg mōṭar spīn day",
+    "exEn": "Our car is white.",
     "audioWord": "audio/words/tr-car.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-car.mp3"
   },
   {
     "id": "tr-bus",
@@ -4199,12 +4199,12 @@
     ],
     "en": "Bus",
     "tip": "Same word as English 'bus' (and also means 'enough!').",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زه په بس کې ښار ته ځم",
+    "exSoft": "zə pə bas kē ṣhār ta dzam",
+    "exHard": "zə pə bas kē khār ta dzam",
+    "exEn": "I go to the city by bus.",
     "audioWord": "audio/words/tr-bus.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-bus.mp3"
   },
   {
     "id": "tr-road",
@@ -4222,12 +4222,12 @@
     ],
     "en": "Street / Paved road",
     "tip": "Uses retroflex ړ!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دا سړک ډېر اوږد دی",
+    "exSoft": "dā saṛak ḍēr ūžd day",
+    "exHard": "dā saṛak ḍēr ūgd day",
+    "exEn": "This road is very long.",
     "audioWord": "audio/words/tr-road.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-road.mp3"
   },
   {
     "id": "tr-bridge",
@@ -4245,12 +4245,12 @@
     ],
     "en": "Bridge",
     "tip": "Short word: rhymes with 'pull'.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "د سیند پر سر نوی پل دی",
+    "exSoft": "də sīnd par sar nəway pul day",
+    "exHard": "də sīnd par sar nəway pul day",
+    "exEn": "There is a new bridge over the river.",
     "audioWord": "audio/words/tr-bridge.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-bridge.mp3"
   },
   {
     "id": "tr-city",
@@ -4268,12 +4268,12 @@
     ],
     "en": "City",
     "tip": "Classic Soft/Hard pair: ṣhār vs khār!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "کابل یو لوی ښار دی",
+    "exSoft": "kābul yaw lōy ṣhār day",
+    "exHard": "kābul yaw lōy khār day",
+    "exEn": "Kabul is a big city.",
     "audioWord": "audio/words/tr-city.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-city.mp3"
   },
   {
     "id": "tr-village",
@@ -4291,12 +4291,12 @@
     ],
     "en": "Village",
     "tip": "Ends in soft ی (ay).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زما کلی ډېر ښکلی دی",
+    "exSoft": "zmā kalay ḍēr ṣhkulay day",
+    "exHard": "zmā kalay ḍēr khkulay day",
+    "exEn": "My village is very beautiful.",
     "audioWord": "audio/words/tr-village.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-village.mp3"
   },
   {
     "id": "tr-mountain",
@@ -4337,12 +4337,12 @@
     ],
     "en": "River",
     "tip": "Rhymes with 'seen' + d.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "د سیند اوبه سړې دي",
+    "exSoft": "də sīnd ōbə saṛē dī",
+    "exHard": "də sīnd ōbə saṛē dī",
+    "exEn": "The river water is cold.",
     "audioWord": "audio/words/tr-river.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-river.mp3"
   },
   {
     "id": "tr-mosque",
@@ -4360,12 +4360,12 @@
     ],
     "en": "Mosque",
     "tip": "Common everyday place word.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "پلار جومات ته لاړ",
+    "exSoft": "plār jōmāt ta lāṛ",
+    "exHard": "plār jōmāt ta lāṛ",
+    "exEn": "Father went to the mosque.",
     "audioWord": "audio/words/tr-mosque.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-mosque.mp3"
   },
   {
     "id": "tr-pharm",
@@ -4383,12 +4383,12 @@
     ],
     "en": "Pharmacy",
     "tip": "درمل (medicine) + تون (place of).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "درملتون د سړک تر څنګ دی",
+    "exSoft": "darmaltūn də saṛak tar tsang day",
+    "exHard": "darmaltūn də saṛak tar tsang day",
+    "exEn": "The pharmacy is next to the road.",
     "audioWord": "audio/words/tr-pharm.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/tr-pharm.mp3"
   },
   {
     "id": "b-nose",
@@ -4406,12 +4406,12 @@
     ],
     "en": "Nose",
     "tip": "Great toddler game: point and say پزه!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "ماشوم خپله پزه وښوده",
+    "exSoft": "māshūm khpəla paza waṣhōda",
+    "exHard": "māshūm khpəla paza wakhōda",
+    "exEn": "The child pointed to his nose.",
     "audioWord": "audio/words/b-nose.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-nose.mp3"
   },
   {
     "id": "b-mouth",
@@ -4429,12 +4429,12 @@
     ],
     "en": "Mouth",
     "tip": "Same spelling as 'sweet tongue' proverb!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "خوله دې پاکه کړه",
+    "exSoft": "khōla dē pāka kṛa",
+    "exHard": "khōla dē pāka kṛa",
+    "exEn": "Clean your mouth.",
     "audioWord": "audio/words/b-mouth.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-mouth.mp3"
   },
   {
     "id": "b-tooth",
@@ -4452,12 +4452,12 @@
     ],
     "en": "Tooth",
     "tip": "Soft: ghāṣh · Hard: ghākh!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زه خپل غاښونه پاکوم",
+    "exSoft": "zə khpəl ghāṣhūna pākawam",
+    "exHard": "zə khpəl ghākhūna pākawam",
+    "exEn": "I clean my teeth.",
     "audioWord": "audio/words/b-tooth.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-tooth.mp3"
   },
   {
     "id": "b-foot",
@@ -4475,12 +4475,12 @@
     ],
     "en": "Foot / Leg",
     "tip": "Appears in Rahman Baba's 'Sow Flowers' couplet!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زما ښۍ پښه درد کوي",
+    "exSoft": "zmā ṣhəi pṣha dard kawī",
+    "exHard": "zmā khəi pkha dard kawī",
+    "exEn": "My right foot hurts.",
     "audioWord": "audio/words/b-foot.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-foot.mp3"
   },
   {
     "id": "b-stomach",
@@ -4498,12 +4498,12 @@
     ],
     "en": "Stomach / Belly",
     "tip": "Has both ګ (g) and retroflex ډ (ḍ)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "ماشوم وایي ګېډه مې ډکه ده",
+    "exSoft": "māshūm wāyī gēḍa mē ḍaka da",
+    "exHard": "māshūm wāyī gēḍa mē ḍaka da",
+    "exEn": "The child says my tummy is full.",
     "audioWord": "audio/words/b-stomach.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-stomach.mp3"
   },
   {
     "id": "b-doctor",
@@ -4521,12 +4521,12 @@
     ],
     "en": "Doctor",
     "tip": "Uses both ډ and ټ!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "ډاکټر ډېر مهربان دی",
+    "exSoft": "ḍākṭar ḍēr mehrabān day",
+    "exHard": "ḍākṭar ḍēr mehrabān day",
+    "exEn": "The doctor is very kind.",
     "audioWord": "audio/words/b-doctor.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-doctor.mp3"
   },
   {
     "id": "b-med",
@@ -4544,12 +4544,12 @@
     ],
     "en": "Medicine",
     "tip": "Also common in spoken Pashto: دوا (dawā).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "خپل درمل په وخت وخوره",
+    "exSoft": "khpəl darmal pə wakht wakhōra",
+    "exHard": "khpəl darmal pə wakht wakhōra",
+    "exEn": "Take your medicine on time.",
     "audioWord": "audio/words/b-med.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-med.mp3"
   },
   {
     "id": "b-fever",
@@ -4567,12 +4567,12 @@
     ],
     "en": "Fever",
     "tip": "Say تبه لرم (I have a fever).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "د ورور مې تبه ده",
+    "exSoft": "də wrōr mē taba da",
+    "exHard": "də wrōr mē taba da",
+    "exEn": "My brother has a fever.",
     "audioWord": "audio/words/b-fever.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-fever.mp3"
   },
   {
     "id": "b-pain",
@@ -4613,12 +4613,12 @@
     ],
     "en": "Healthy / Well",
     "tip": "Heard constantly in greetings: جوړ او روغ اوسې!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "خدای دې روغ لره",
+    "exSoft": "khudāy dē rōgh lara",
+    "exHard": "khudāy dē rōgh lara",
+    "exEn": "May God keep you healthy.",
     "audioWord": "audio/words/b-healthy.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/b-healthy.mp3"
   },
   {
     "id": "adj-fast",
@@ -4636,12 +4636,12 @@
     ],
     "en": "Fast / Quick",
     "tip": "Handy opposite of ورو (slow)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "اس ډېر چټک ځغلي",
+    "exSoft": "as ḍēr chaṭak dzaghlī",
+    "exHard": "as ḍēr chaṭak dzaghlī",
+    "exEn": "The horse runs very fast.",
     "audioWord": "audio/words/adj-fast.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-fast.mp3"
   },
   {
     "id": "adj-slow",
@@ -4659,12 +4659,12 @@
     ],
     "en": "Slow / Softly",
     "tip": "Say ورو ورو (slowly, slowly!).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "مهرباني وکړئ ورو خبرې وکړئ",
+    "exSoft": "mehrabānī wakṛəi wrō khabərē wakṛəi",
+    "exHard": "mehrabānī wakṛəi wrō khabərē wakṛəi",
+    "exEn": "Please speak slowly.",
     "audioWord": "audio/words/adj-slow.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-slow.mp3"
   },
   {
     "id": "adj-new",
@@ -4682,12 +4682,12 @@
     ],
     "en": "New",
     "tip": "Feminine form: نوې (nəwē).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "ما نوی کتاب واخیست",
+    "exSoft": "mā nəway kitāb wākhīst",
+    "exHard": "mā nəway kitāb wākhīst",
+    "exEn": "I bought a new book.",
     "audioWord": "audio/words/adj-new.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-new.mp3"
   },
   {
     "id": "adj-old",
@@ -4705,12 +4705,12 @@
     ],
     "en": "Old",
     "tip": "Uses retroflex ړ!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دا یو زوړ کور دی",
+    "exSoft": "dā yaw zōṛ kōr day",
+    "exHard": "dā yaw zōṛ kōr day",
+    "exEn": "This is an old house.",
     "audioWord": "audio/words/adj-old.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-old.mp3"
   },
   {
     "id": "adj-easy",
@@ -4751,12 +4751,12 @@
     ],
     "en": "Hard / Difficult",
     "tip": "Opposite of آسان (easy).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دا درس سخت نه دی",
+    "exSoft": "dā dars sakht na day",
+    "exHard": "dā dars sakht na day",
+    "exEn": "This lesson is not hard.",
     "audioWord": "audio/words/adj-hard.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-hard.mp3"
   },
   {
     "id": "adj-clean",
@@ -4774,12 +4774,12 @@
     ],
     "en": "Clean / Pure",
     "tip": "Very common family word.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زموږ کور پاک دی",
+    "exSoft": "zmūž kōr pāk day",
+    "exHard": "zmūg kōr pāk day",
+    "exEn": "Our house is clean.",
     "audioWord": "audio/words/adj-clean.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-clean.mp3"
   },
   {
     "id": "adj-sweet",
@@ -4797,12 +4797,12 @@
     ],
     "en": "Sweet",
     "tip": "Famous Soft/Hard pair: khōž vs khōg!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دا مڼه ډېره خوږه ده",
+    "exSoft": "dā maṇa ḍēra khōža da",
+    "exHard": "dā maṇa ḍēra khōga da",
+    "exEn": "This apple is very sweet.",
     "audioWord": "audio/words/adj-sweet.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-sweet.mp3"
   },
   {
     "id": "adj-near",
@@ -4820,12 +4820,12 @@
     ],
     "en": "Near / Close",
     "tip": "Soft: nəždē · Hard: nəgdē!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "ښوونځی زموږ کور ته نږدې دی",
+    "exSoft": "ṣhōwandzay zmūž kōr ta nəždē day",
+    "exHard": "khōwandzay zmūg kōr ta nəgdē day",
+    "exEn": "The school is near our house.",
     "audioWord": "audio/words/adj-near.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-near.mp3"
   },
   {
     "id": "adj-far",
@@ -4843,12 +4843,12 @@
     ],
     "en": "Far / Distant",
     "tip": "Opposite of نږدې (near).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "هغه غر ډېر لرې دی",
+    "exSoft": "haghə ghar ḍēr larē day",
+    "exHard": "haghə ghar ḍēr larē day",
+    "exEn": "That mountain is very far.",
     "audioWord": "audio/words/adj-far.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-far.mp3"
   },
   {
     "id": "adj-full",
@@ -4866,12 +4866,12 @@
     ],
     "en": "Full",
     "tip": "Starts with retroflex ډ!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "ګیلاس له اوبو ډک دی",
+    "exSoft": "gīlās lə ōbō ḍak day",
+    "exHard": "gīlās lə ōbō ḍak day",
+    "exEn": "The glass is full of water.",
     "audioWord": "audio/words/adj-full.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-full.mp3"
   },
   {
     "id": "adj-empty",
@@ -4889,12 +4889,12 @@
     ],
     "en": "Empty",
     "tip": "Opposite of ډک (full).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "کوټه اوس خالي ده",
+    "exSoft": "kōṭa ōs khālī da",
+    "exHard": "kōṭa ōs khālī da",
+    "exEn": "The room is empty now.",
     "audioWord": "audio/words/adj-empty.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/adj-empty.mp3"
   },
   {
     "id": "kn-baby",
@@ -4912,12 +4912,12 @@
     ],
     "en": "Child / Baby",
     "tip": "Sweet everyday word for a little one!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "ماشوم په خندا دی",
+    "exSoft": "māshūm pə khandā day",
+    "exHard": "māshūm pə khandā day",
+    "exEn": "The baby is laughing.",
     "audioWord": "audio/words/kn-baby.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-baby.mp3"
   },
   {
     "id": "kn-ball",
@@ -4935,12 +4935,12 @@
     ],
     "en": "Ball",
     "tip": "Classic toddler first-play word!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "راځئ له توپ سره لوبې وکړو",
+    "exSoft": "rādzəi lə tōp sara lōbē wakṛū",
+    "exHard": "rādzəi lə tōp sara lōbē wakṛū",
+    "exEn": "Let's play with the ball.",
     "audioWord": "audio/words/kn-ball.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-ball.mp3"
   },
   {
     "id": "kn-fish",
@@ -4958,12 +4958,12 @@
     ],
     "en": "Fish",
     "tip": "Plural: کبان (kabān).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "کب په اوبو کې لامبي",
+    "exSoft": "kab pə ōbō kē lāmbī",
+    "exHard": "kab pə ōbō kē lāmbī",
+    "exEn": "The fish swims in the water.",
     "audioWord": "audio/words/kn-fish.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-fish.mp3"
   },
   {
     "id": "kn-lion",
@@ -4981,12 +4981,12 @@
     ],
     "en": "Lion",
     "tip": "Appears in our new short story!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "زمری پیاوړی حیوان دی",
+    "exSoft": "zmaray pyāwəṛay haywān day",
+    "exHard": "zmaray pyāwəṛay haywān day",
+    "exEn": "The lion is a strong animal.",
     "audioWord": "audio/words/kn-lion.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-lion.mp3"
   },
   {
     "id": "kn-rabbit",
@@ -5004,12 +5004,12 @@
     ],
     "en": "Rabbit / Hare",
     "tip": "Clever hero of our folk tale!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "سپین سوی ګازره خوري",
+    "exSoft": "spīn sōyay gāzara khōrī",
+    "exHard": "spīn sōyay gāzara khōrī",
+    "exEn": "The white rabbit eats a carrot.",
     "audioWord": "audio/words/kn-rabbit.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-rabbit.mp3"
   },
   {
     "id": "kn-flower",
@@ -5050,12 +5050,12 @@
     ],
     "en": "Tree",
     "tip": "Rhymes like 'wuh-nuh'.",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "دا ونه ډېره لوړه ده",
+    "exSoft": "dā wana ḍēra lwaṛa da",
+    "exHard": "dā wana ḍēra lwaṛa da",
+    "exEn": "This tree is very tall.",
     "audioWord": "audio/words/kn-tree.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-tree.mp3"
   },
   {
     "id": "kn-leaf",
@@ -5073,12 +5073,12 @@
     ],
     "en": "Leaf",
     "tip": "Uses the unique Pashto retroflex ڼ!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "یوه شنه پاڼه پر ځمکه ده",
+    "exSoft": "yawa shna pāṇa par dzmaka da",
+    "exHard": "yawa shna pāṇa par dzmaka da",
+    "exEn": "A green leaf is on the ground.",
     "audioWord": "audio/words/kn-leaf.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-leaf.mp3"
   },
   {
     "id": "kn-cloud",
@@ -5096,12 +5096,12 @@
     ],
     "en": "Cloud",
     "tip": "Has both long ې and unique ځ (dz)!",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "سپینه ورېځ په اسمان کې ده",
+    "exSoft": "spīna wrēdz pə asmān kē da",
+    "exHard": "spīna wrēdz pə asmān kē da",
+    "exEn": "A white cloud is in the sky.",
     "audioWord": "audio/words/kn-cloud.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-cloud.mp3"
   },
   {
     "id": "kn-snow",
@@ -5119,12 +5119,12 @@
     ],
     "en": "Snow",
     "tip": "Say واوره ورېږي (it is snowing!).",
-    "exPs": "",
-    "exSoft": "",
-    "exHard": "",
-    "exEn": "",
+    "exPs": "پر غرونو سپینه واوره پرته ده",
+    "exSoft": "par gharūnō spīna wāwra prata da",
+    "exHard": "par gharūnō spīna wāwra prata da",
+    "exEn": "White snow lies on the mountains.",
     "audioWord": "audio/words/kn-snow.mp3",
-    "audioExample": null
+    "audioExample": "audio/examples/kn-snow.mp3"
   },
   {
     "id": "pp-zma",

@@ -1712,10 +1712,76 @@
     const cardPrint = document.getElementById('card-print-btn');
     if (cardPrint) cardPrint.onclick = () => printSheet('vocab');
 
-    // Backup, Print & Reset Tools modal (replaces removed App & Data tab)
+    // Offline Audio Pack Downloader (uses dedicated persistent Cache API store)
+    const OFFLINE_AUDIO_CACHE = 'pashto-buddy-offline-audio-v1';
+    let offlineAbort = null;
+
+    function collectAudioUrls(includeMale) {
+      const d = PB().getData();
+      const urls = new Set();
+      const addPair = (u) => {
+        if (!u || typeof u !== 'string' || !u.startsWith('audio/')) return;
+        urls.add(u);
+        if (includeMale && !u.startsWith('audio/dialogues/') && !u.startsWith('audio/stories/')) {
+          urls.add(u.replace(/^audio\//, 'audio_male/'));
+        }
+      };
+      const addActive = (u) => {
+        if (!u || typeof u !== 'string') return;
+        urls.add(includeMale ? u : PB().voiceUrl(u));
+        if (includeMale && u.startsWith('audio/') && !u.startsWith('audio/dialogues/') && !u.startsWith('audio/stories/')) {
+          urls.add(u.replace(/^audio\//, 'audio_male/'));
+        }
+      };
+      (d.ALPHABET || []).forEach((l) => { addActive(l.audioLetter); addActive(l.audioWord); });
+      (d.VOCAB || []).forEach((v) => { addActive(v.audioWord); addActive(v.audioExample); });
+      (d.SENTENCES || []).forEach((s) => addActive(s.audioSentence));
+      (d.GRAMMAR || []).forEach((g) => (g.examples || []).forEach((ex) => addActive(ex.audio)));
+      (d.DIALOGUES || []).forEach((dg) => (dg.lines || []).forEach((ln) => addPair(ln.audio)));
+      (d.POETRY || []).forEach((p) => (p.lines || []).forEach((ln) => addActive(ln.audio)));
+      (d.STORIES || []).forEach((st) => (st.lines || []).forEach((ln) => addPair(ln.audio)));
+      (d.VERBS || []).forEach((vb) => addActive(vb.sampleAudio));
+      return [...urls];
+    }
+
+    async function countCachedAudio() {
+      if (!('caches' in window)) return { supported: false, count: 0 };
+      try {
+        const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+        const keys = await cache.keys();
+        return { supported: true, count: keys.length };
+      } catch {
+        return { supported: false, count: 0 };
+      }
+    }
+
+    // Backup, Offline Audio, Print & Reset Tools modal
     function openToolsModal() {
-      openModal('Backup, Printable Sheets & Progress', `
+      const voiceLabel = PB().getState().voice === 'male' ? 'GulNawaz (male)' : 'Latifa (female)';
+      const activeUrls = collectAudioUrls(false);
+      const bothUrls = collectAudioUrls(true);
+      const meta = PB().getData().AUDIO_META;
+      const totalMb = meta?.totalBytes ? (meta.totalBytes / 1024 / 1024).toFixed(1) : '9.5';
+      const singleMb = PB().getState().voice === 'male' ? '4.0' : '5.5';
+
+      openModal('Offline Audio, Backup & Printable Sheets', `
         <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="spot-box">
+            <h4 style="margin:0 0 6px; font-size:0.94rem;">📶 Offline Audio Pack</h4>
+            <p style="margin:0 0 8px; font-size:0.82rem; color:var(--ink-muted);">
+              Pre-save studio MP3 clips on this device so every word, story, and dialogue plays without internet.
+              Audio uses standard Afghan Pashto (<span class="mono">Latifa</span> / <span class="mono">GulNawaz</span>); Soft/Hard toggle changes written phonetics only.
+            </p>
+            <div class="mono" id="tm-offline-status" style="font-size:0.78rem; color:var(--primary); margin-bottom:4px;">Checking cached audio…</div>
+            <div class="offline-bar-wrap hidden" id="tm-offline-bar-wrap"><div class="offline-bar-fill" id="tm-offline-bar"></div></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+              <button class="btn btn-sm btn-primary" id="tm-dl-active" type="button">⬇ Save ${PB().esc(voiceLabel.split(' ')[0])} (~${singleMb} MB)</button>
+              <button class="btn btn-sm" id="tm-dl-both" type="button">⬇ Save Both Voices (~${totalMb} MB)</button>
+              <button class="btn btn-sm hidden" id="tm-dl-stop" type="button">⏹ Stop</button>
+              <button class="btn btn-xs hidden" id="tm-dl-clear" type="button" style="color:var(--danger); margin-left:auto;">Clear Audio</button>
+            </div>
+          </div>
+
           <div class="spot-box">
             <h4 style="margin:0 0 6px; font-size:0.94rem;">💾 Backup &amp; Restore Progress</h4>
             <p style="margin:0 0 10px; font-size:0.82rem; color:var(--ink-muted);">Transfer your XP, streaks, heatmap, favorites, and SM-2 schedule between devices.</p>
@@ -1753,8 +1819,121 @@
           </div>
         </div>
       `, {
-        maxWidth: '560px',
+        maxWidth: '580px',
         onMount: (root) => {
+          const statusEl = root.querySelector('#tm-offline-status');
+          const barWrap = root.querySelector('#tm-offline-bar-wrap');
+          const barFill = root.querySelector('#tm-offline-bar');
+          const btnActive = root.querySelector('#tm-dl-active');
+          const btnBoth = root.querySelector('#tm-dl-both');
+          const btnStop = root.querySelector('#tm-dl-stop');
+          const btnClear = root.querySelector('#tm-dl-clear');
+
+          const refreshStatus = async () => {
+            const info = await countCachedAudio();
+            if (!statusEl.isConnected) return;
+            if (!info.supported) {
+              statusEl.textContent = 'Offline audio caching requires HTTPS (or localhost) with browser Cache API.';
+              btnActive.disabled = true;
+              btnBoth.disabled = true;
+              return;
+            }
+            const total = bothUrls.length;
+            if (info.count === 0) statusEl.textContent = `0 / ${total} clips saved offline yet`;
+            else if (info.count >= total) statusEl.textContent = `✓ All ${info.count} clips ready offline!`;
+            else statusEl.textContent = `${info.count} / ${total} clips saved offline`;
+            btnClear.classList.toggle('hidden', info.count === 0);
+            if (info.count > 0) {
+              barWrap.classList.remove('hidden');
+              const pct = Math.min(100, Math.round((info.count / Math.max(1, total)) * 100));
+              barFill.style.width = `${pct}%`;
+              barFill.classList.toggle('done', info.count >= activeUrls.length);
+            }
+          };
+          refreshStatus();
+
+          const startDownload = async (urls, label) => {
+            if (!('caches' in window)) return;
+            if (offlineAbort) offlineAbort.abort();
+            offlineAbort = new AbortController();
+            const signal = offlineAbort.signal;
+            btnActive.disabled = true;
+            btnBoth.disabled = true;
+            btnClear.classList.add('hidden');
+            btnStop.classList.remove('hidden');
+            barWrap.classList.remove('hidden');
+            barFill.classList.remove('done');
+            barFill.style.width = '0%';
+
+            const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+            let done = 0;
+            let skipped = 0;
+            let failed = 0;
+            let idx = 0;
+            const total = urls.length;
+            const update = () => {
+              if (!statusEl.isConnected) return;
+              const pct = Math.round((done / Math.max(1, total)) * 100);
+              barFill.style.width = `${pct}%`;
+              statusEl.textContent = `Saving ${label}: ${done} / ${total} (${pct}%)${skipped ? ` · ${skipped} already cached` : ''}`;
+            };
+            update();
+
+            const worker = async () => {
+              while (idx < total && !signal.aborted) {
+                const u = urls[idx++];
+                try {
+                  const existing = await cache.match(u);
+                  if (existing) { skipped++; done++; update(); continue; }
+                  const res = await fetch(u, { signal });
+                  if (res.ok && res.status === 200) {
+                    await cache.put(u, res.clone());
+                  } else {
+                    failed++;
+                  }
+                } catch (err) {
+                  if (signal.aborted) break;
+                  failed++;
+                }
+                done++;
+                if (done % 5 === 0 || done === total) update();
+              }
+            };
+
+            await Promise.all(Array.from({ length: 6 }, worker));
+            if (offlineAbort && offlineAbort.signal === signal) offlineAbort = null;
+            if (!statusEl.isConnected) return;
+            btnActive.disabled = false;
+            btnBoth.disabled = false;
+            btnStop.classList.add('hidden');
+            if (signal.aborted) {
+              statusEl.textContent = `Paused at ${done} / ${total} clips (already downloaded clips stay saved).`;
+            } else if (failed === 0) {
+              barFill.style.width = '100%';
+              barFill.classList.add('done');
+              statusEl.textContent = `✓ Saved ${total} ${label} clips offline!`;
+              PB().showToast(`📶 Offline ready! ${total} clips saved.`);
+            } else {
+              statusEl.textContent = `Saved ${done - failed} / ${total} (${failed} failed — retry anytime).`;
+            }
+            const info = await countCachedAudio();
+            btnClear.classList.toggle('hidden', info.count === 0);
+          };
+
+          btnActive.onclick = () => startDownload(activeUrls, voiceLabel.split(' ')[0]);
+          btnBoth.onclick = () => startDownload(bothUrls, 'all');
+          btnStop.onclick = () => { if (offlineAbort) offlineAbort.abort(); };
+          btnClear.onclick = async () => {
+            if (!('caches' in window)) return;
+            if (offlineAbort) offlineAbort.abort();
+            await caches.delete(OFFLINE_AUDIO_CACHE);
+            barFill.style.width = '0%';
+            barFill.classList.remove('done');
+            barWrap.classList.add('hidden');
+            PB().showToast('Cleared offline audio cache.');
+            refreshStatus();
+          };
+
           root.querySelector('#tm-export').onclick = exportJsonBackup;
           root.querySelector('#tm-code').onclick = copyShareCode;
           root.querySelector('#tm-paste').onclick = openPasteBackup;
@@ -1785,6 +1964,8 @@
 
     const homeToolsBtn = document.getElementById('home-tools-btn');
     if (homeToolsBtn) homeToolsBtn.onclick = openToolsModal;
+    const homeOfflineBtn = document.getElementById('home-offline-btn');
+    if (homeOfflineBtn) homeOfflineBtn.onclick = openToolsModal;
     const footerToolsBtn = document.getElementById('footer-tools-btn');
     if (footerToolsBtn) footerToolsBtn.onclick = openToolsModal;
 

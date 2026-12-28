@@ -1,7 +1,7 @@
 {
   "name": "Pashto Buddy — Learn Pashto from Baby Steps to Fluent",
   "short_name": "Pashto Buddy",
-  "description": "Interactive Pashto learning website and tutor bot with instant native audio for all 44 letters, 65 words, flashcards, quizzes, and proverbs.",
+  "description": "Interactive Pashto learning website and offline-ready PWA with dual-voice native audio for all 44 letters, 271 words & proverbs, 20 sentence builders, 7 grammar lessons, 8-verb conjugator, 4 short stories, 10 dialogues, 16 poems/tappas/folk songs, Visual Memory Tutor, letter tracing, voice shadowing, and SM-2 flashcards.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f9f5ee",
