@@ -125,3 +125,10 @@ Every JSON file in `data/` points directly to clean relative MP3 paths (`audio/.
 - **Capacitor (Fastest to Play Store / App Store):** wrap this static folder directly (`npx cap init`, `npx cap add android`, `npx cap add ios`, `npx cap sync`).
 - **Flutter:** copy `data/`, `audio/`, and `audio_male/` into `assets/` in `pubspec.yaml` and play clips via `just_audio` or `audioplayers`.
 - **React Native / Expo:** import the JSON files directly and play MP3s with `expo-av`.
+
+---
+
+## Developer
+
+- **Dr. Shamroz Tajmahal Sher Khan**
+- Email: [shamrozkay@gmail.com](mailto:shamrozkay@gmail.com)

@@ -1817,6 +1817,11 @@
               </span>
             </div>
           </div>
+
+          <div class="spot-box" style="font-size:0.82rem; color:var(--ink-muted);">
+            <strong style="color:var(--ink);">👨‍💻 Developer:</strong> Dr. Shamroz Tajmahal Sher Khan ·
+            <a href="mailto:shamrozkay@gmail.com">shamrozkay@gmail.com</a>
+          </div>
         </div>
       `, {
         maxWidth: '580px',

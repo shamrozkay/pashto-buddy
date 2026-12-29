@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pashto-buddy-v10';
+const CACHE_NAME = 'pashto-buddy-v11';
 const AUDIO_CACHE_NAME = 'pashto-buddy-offline-audio-v1';
 const CORE_ASSETS = [
   './',
